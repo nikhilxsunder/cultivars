@@ -8,8 +8,30 @@ Requirements
 ------------
 
 cultivars supports CPython 3.12, 3.13 and 3.14 on Linux, macOS and
-Windows. The numerical core needs only :mod:`numpy` and :mod:`scipy`.
-Dataframe export is optional and comes in through an extra:
+Windows. It is distributed as three packages that install together:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 48
+
+   * - Distribution
+     - Requires
+     - Holds
+   * - ``cultivars``
+     - the two below, and ns-sdn
+     - Every public model, test, filter and result.
+   * - ``cultivars-engine``
+     - numpy, scipy
+     - The private numerical layers. Each cultivars release pins one
+       engine release exactly.
+   * - ``cultivars-data``
+     - fedfred, edgar-sec, toros
+     - The data layer: provider clients re-exported under one import,
+       ``from cultivars_data import economic``.
+
+The models themselves run on :mod:`numpy` and :mod:`scipy` alone.
+:mod:`pandas` arrives with the data layer, and :mod:`polars` comes in
+through an extra:
 
 .. list-table::
    :header-rows: 1
@@ -19,28 +41,31 @@ Dataframe export is optional and comes in through an extra:
      - Installs
      - Switches on
    * - *(none)*
-     - numpy, scipy
+     - the three distributions above
      - Every model, test, filter and result. Inputs are array-likes;
        outputs are :class:`numpy.ndarray` and plain records.
    * - ``pandas``
      - pandas
-     - ``to_pandas()`` on results and summary tables.
+     - ``to_pandas()`` on results and summary tables. pandas is already
+       present through ``cultivars-data``; the extra is kept so that
+       existing install commands keep working.
    * - ``polars``
      - polars
      - ``to_polars()`` on results and summary tables.
 
 .. note::
 
-   Pre-releases currently also install ``fedfred`` and ``matplotlib``,
-   which the :doc:`examples <../auto_examples/index>` use to download
-   FRED data and draw figures. Nothing in the library itself imports
-   either.
+   The :doc:`examples <../auto_examples/index>` download FRED data
+   through ``cultivars_data.economic`` and draw figures with
+   ``matplotlib``. From ``1.0.0a7`` cultivars no longer installs
+   ``matplotlib``, so install it yourself to run the examples. Nothing
+   in the library itself imports the data layer or ``matplotlib``.
 
 Install a pre-release
 ---------------------
 
-The default install resolves to 0.0.3, a stable-channel republish of
-1.0.0a6 with identical code. To get later pre-releases as they ship,
+The default install resolves to 0.0.4, a stable-channel republish of
+1.0.0a7 with identical code. To get later pre-releases as they ship,
 installers must be asked for them explicitly.
 
 .. tab-set::
@@ -88,7 +113,8 @@ Data for the examples
 ---------------------
 
 The examples download their data from FRED through
-`fedfred <https://nikhilxsunder.github.io/fedfred/>`_, which needs a
+``cultivars_data.economic``, which is the
+`fedfred <https://nikhilxsunder.github.io/fedfred/>`_ client and needs a
 free API key from the
 `St. Louis Fed <https://fred.stlouisfed.org/docs/api/api_key.html>`_.
 Set it once in your shell:

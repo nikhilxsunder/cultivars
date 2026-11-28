@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nikhilxsunder.github.io/cultivars/stable/auto_examples/_fred.html" />
 <meta property="og:site_name" content="cultivars" />
-<meta property="og:description" content="Shared FRED access for the example gallery. Every example pulls its data live from FRED through fedfred. This helper does the three things each script would otherwise repeat: resolve the API key with an actionable error when it is missing, fetch a named set of series with one call, and align them..." />
+<meta property="og:description" content="Shared FRED access for the example gallery. Every example pulls its data live from FRED through fedfred, the client cultivars_data re-exports as economic. This helper does the three things each script would otherwise repeat: resolve the API key with an actionable error when it is missing, fetch a..." />
 <meta property="og:image" content="https://nikhilxsunder.github.io/cultivars/stable/_static/cultivars-logo.png" />
 <meta property="og:image:alt" content="cultivars" />
-<meta name="description" content="Shared FRED access for the example gallery. Every example pulls its data live from FRED through fedfred. This helper does the three things each script would otherwise repeat: resolve the API key with an actionable error when it is missing, fetch a named set of series with one call, and align them..." />
+<meta name="description" content="Shared FRED access for the example gallery. Every example pulls its data live from FRED through fedfred, the client cultivars_data re-exports as economic. This helper does the three things each script would otherwise repeat: resolve the API key with an actionable error when it is missing, fetch a..." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
@@ -60,7 +60,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=47de8214"></script>
+    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -86,7 +86,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/auto_examples/_fred.0c26f1f2-2d59-4957-912f-d3697d1de50b.js"></script>
+    <script defer="defer" src="../_static/tippy/auto_examples/_fred.cc57ae5e-7892-445c-8f6d-3296201777d6.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/_fred';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -106,7 +106,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0" />
+  <meta name="docsearch:version" content="1.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -463,13 +463,6 @@
         <li>
           <a
             class="nav-link dropdown-item nav-internal"
-            href="../api/generated/cultivars.data.html"
-            >cultivars.data</a
-          >
-        </li>
-        <li>
-          <a
-            class="nav-link dropdown-item nav-internal"
             href="../api/generated/cultivars.experimental.html"
             >cultivars.experimental</a
           >
@@ -479,7 +472,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.3/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
         >Engine reference</a
       >
     </li>
@@ -912,13 +905,6 @@
         <li>
           <a
             class="nav-link dropdown-item nav-internal"
-            href="../api/generated/cultivars.data.html"
-            >cultivars.data</a
-          >
-        </li>
-        <li>
-          <a
-            class="nav-link dropdown-item nav-internal"
             href="../api/generated/cultivars.experimental.html"
             >cultivars.experimental</a
           >
@@ -928,7 +914,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.3/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
         >Engine reference</a
       >
     </li>
@@ -1151,7 +1137,8 @@
 to download the full example code.</p>
 </div>
 <p class="sphx-glr-example-title" id="sphx-glr-auto-examples-fred-py">Shared FRED access for the example gallery.</p>
-<p>Every example pulls its data live from FRED through <code class="docutils literal notranslate"><span class="pre">fedfred</span></code>. This
+<p>Every example pulls its data live from FRED through <code class="docutils literal notranslate"><span class="pre">fedfred</span></code>, the client
+<code class="docutils literal notranslate"><span class="pre">cultivars_data</span></code> re-exports as <code class="docutils literal notranslate"><span class="pre">economic</span></code>. This
 helper does the three things each script would otherwise repeat: resolve
 the API key with an actionable error when it is missing, fetch a named
 set of series with one call, and align them on a single date index with
@@ -1177,18 +1164,18 @@ directory.</p>
 </span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="nn">.</span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-collections-abc sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="collections.abc.Mapping"><span class="n">Mapping</span></a><span class="w">
 </span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">fedfred</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://pandas.pydata.org/pandas-docs/stable/index.html#module-pandas"><span class="nn">pandas</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">economic</span><span class="w">
 </span><span class="w">
 </span><span class="n">_KEY_HELP</span> <span class="o">=</span> <span class="p">(</span><span class="w">
 </span>    <span class="s2">"</span><span class="s2">No FRED API key is configured. The examples download their data live, </span><span class="s2">"</span><span class="w">
 </span>    <span class="s2">"</span><span class="s2">so set the FRED_API_KEY environment variable (a free key is issued at </span><span class="s2">"</span><span class="w">
 </span>    <span class="s2">"</span><span class="s2">https://fred.stlouisfed.org/docs/api/api_key.html) or call </span><span class="s2">"</span><span class="w">
-</span>    <span class="s2">"</span><span class="s2">fedfred.set_api_key(...) before importing this module</span><span class="s2">'</span><span class="s2">s helpers.</span><span class="s2">"</span><span class="w">
+</span>    <span class="s2">"</span><span class="s2">economic.set_api_key(...) before importing this module</span><span class="s2">'</span><span class="s2">s helpers.</span><span class="s2">"</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
-</span><span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">cache</span></a><span class="p">:</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool"><span class="nb">bool</span></a> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-fedfred sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://nikhilxsunder.github.io/fedfred/api/_autosummary/fedfred.FredAPI.html#fedfred.FredAPI" title="fedfred.FredAPI"><span class="n">fedfred</span><span class="o">.</span><span class="n">FredAPI</span></a><span class="p">:</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">cache</span></a><span class="p">:</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool"><span class="nb">bool</span></a> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/fedfred/api/_autosummary/fedfred.FredAPI.html#fedfred.FredAPI" title="fedfred.clients.FredAPI"><span class="n">economic</span><span class="o">.</span><span class="n">FredAPI</span></a><span class="p">:</span><span class="w">
 </span><span class="w">    </span><span class="sd">"""Build a ``fedfred`` client from the configured key.
 
     Args:
@@ -1199,13 +1186,13 @@ directory.</p>
         A ready ``FredAPI`` instance.
 
     Raises:
-        RuntimeError: If neither ``fedfred.set_api_key`` nor the
+        RuntimeError: If neither ``economic.set_api_key`` nor the
             ``FRED_API_KEY`` environment variable supplies a key.
     """</span><span class="w">
-</span>    <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">key</span></a> <span class="o">=</span> <span class="n">fedfred</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">key</span></a> <span class="o">=</span> <span class="n">economic</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span>    <span class="k">if</span> <span class="ow">not</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">key</span></a><span class="p">:</span><span class="w">
 </span>        <span class="k">raise</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError"><span class="ne">RuntimeError</span></a><span class="p">(</span><span class="n">_KEY_HELP</span><span class="p">)</span><span class="w">
-</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-fedfred sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://nikhilxsunder.github.io/fedfred/api/_autosummary/fedfred.FredAPI.html#fedfred.FredAPI" title="fedfred.FredAPI"><span class="n">fedfred</span><span class="o">.</span><span class="n">FredAPI</span></a><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">key</span></a><span class="p">,</span> <span class="n">cache_mode</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">cache</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/fedfred/api/_autosummary/fedfred.FredAPI.html#fedfred.FredAPI" title="fedfred.clients.FredAPI"><span class="n">economic</span><span class="o">.</span><span class="n">FredAPI</span></a><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">key</span></a><span class="p">,</span> <span class="n">cache_mode</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">cache</span></a><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
 </span><span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="w">
@@ -1390,7 +1377,7 @@ directory.</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="../engine/index.html"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1411,7 +1398,7 @@ directory.</p>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==0.0.3</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1510,7 +1497,7 @@ directory.</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.3 &middot; built with
+          cultivars 1.0.0a7 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
