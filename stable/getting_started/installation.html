@@ -11,14 +11,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nikhilxsunder.github.io/cultivars/stable/getting_started/installation.html" />
 <meta property="og:site_name" content="cultivars" />
-<meta property="og:description" content="Requirements: cultivars supports CPython 3.12, 3.13 and 3.14 on Linux, macOS and Windows. The numerical core needs only numpy and scipy. Dataframe export is optional and comes in through an extra:,,, Extra, Installs, Switches on,,,(none), numpy, scipy, Every model, test, filter and result. Inputs..." />
+<meta property="og:description" content="Requirements: cultivars supports CPython 3.12, 3.13 and 3.14 on Linux, macOS and Windows. It is distributed as three packages that install together:,,, Distribution, Requires, Holds,,, cultivars, the two below, and ns-sdn, Every public model, test, filter and result.,, cultivars-engine, numpy, sc..." />
 <meta property="og:image" content="https://nikhilxsunder.github.io/cultivars/stable/_static/cultivars-logo.png" />
 <meta property="og:image:alt" content="cultivars" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-24T13:47:21+00:00" />
+    <meta property="article:modified_time" content="2026-11-28T16:32:54+00:00" />
     <title>Installation &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=47de8214"></script>
+    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/installation.05529cc4-3ccb-4271-8955-372ba743c69e.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/installation.206c1676-dd3a-45eb-833a-99917bb11873.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/installation';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -107,8 +107,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-11-24"/>
+  <meta name="docsearch:version" content="1.0" />
+    <meta name="docbuild:last-update" content="2026-11-28"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -465,13 +465,6 @@
         <li>
           <a
             class="nav-link dropdown-item nav-internal"
-            href="../api/generated/cultivars.data.html"
-            >cultivars.data</a
-          >
-        </li>
-        <li>
-          <a
-            class="nav-link dropdown-item nav-internal"
             href="../api/generated/cultivars.experimental.html"
             >cultivars.experimental</a
           >
@@ -481,7 +474,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.3/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
         >Engine reference</a
       >
     </li>
@@ -914,13 +907,6 @@
         <li>
           <a
             class="nav-link dropdown-item nav-internal"
-            href="../api/generated/cultivars.data.html"
-            >cultivars.data</a
-          >
-        </li>
-        <li>
-          <a
-            class="nav-link dropdown-item nav-internal"
             href="../api/generated/cultivars.experimental.html"
             >cultivars.experimental</a
           >
@@ -930,7 +916,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.3/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
         >Engine reference</a
       >
     </li>
@@ -1145,8 +1131,40 @@
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
 <p>cultivars supports CPython 3.12, 3.13 and 3.14 on Linux, macOS and
-Windows. The numerical core needs only <a class="reference external" href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code></a> and <a class="reference external" href="https://docs.scipy.org/doc/scipy/index.html#module-scipy" title="(in SciPy v1.18.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy</span></code></a>.
-Dataframe export is optional and comes in through an extra:</p>
+Windows. It is distributed as three packages that install together:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Distribution</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cultivars</span></code></p></td>
+<td><p>the two below, and ns-sdn</p></td>
+<td><p>Every public model, test, filter and result.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cultivars-engine</span></code></p></td>
+<td><p>numpy, scipy</p></td>
+<td><p>The private numerical layers. Each cultivars release pins one
+engine release exactly.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cultivars-data</span></code></p></td>
+<td><p>fedfred, edgar-sec, toros</p></td>
+<td><p>The data layer: provider clients re-exported under one import,
+<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">cultivars_data</span> <span class="pre">import</span> <span class="pre">economic</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The models themselves run on <a class="reference external" href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code></a> and <a class="reference external" href="https://docs.scipy.org/doc/scipy/index.html#module-scipy" title="(in SciPy v1.18.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy</span></code></a> alone.
+<a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/index.html#module-pandas" title="(in pandas v3.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pandas</span></code></a> arrives with the data layer, and <code class="xref py py-mod docutils literal notranslate"><span class="pre">polars</span></code> comes in
+through an extra:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 18.0%" />
@@ -1161,13 +1179,15 @@ Dataframe export is optional and comes in through an extra:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><em>(none)</em></p></td>
-<td><p>numpy, scipy</p></td>
+<td><p>the three distributions above</p></td>
 <td><p>Every model, test, filter and result. Inputs are array-likes;
 outputs are <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> and plain records.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pandas</span></code></p></td>
 <td><p>pandas</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">to_pandas()</span></code> on results and summary tables.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">to_pandas()</span></code> on results and summary tables. pandas is already
+present through <code class="docutils literal notranslate"><span class="pre">cultivars-data</span></code>; the extra is kept so that
+existing install commands keep working.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polars</span></code></p></td>
 <td><p>polars</p></td>
@@ -1178,16 +1198,17 @@ outputs are <a class="reference external" href="https://numpy.org/doc/stable/ref
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Pre-releases currently also install <code class="docutils literal notranslate"><span class="pre">fedfred</span></code> and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>,
-which the <a class="reference internal" href="../auto_examples/index.html"><span class="doc">examples</span></a> use to download
-FRED data and draw figures. Nothing in the library itself imports
-either.</p>
+<p>The <a class="reference internal" href="../auto_examples/index.html"><span class="doc">examples</span></a> download FRED data
+through <code class="docutils literal notranslate"><span class="pre">cultivars_data.economic</span></code> and draw figures with
+<code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>. From <code class="docutils literal notranslate"><span class="pre">1.0.0a7</span></code> cultivars no longer installs
+<code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, so install it yourself to run the examples. Nothing
+in the library itself imports the data layer or <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
 </div>
 </section>
 <section id="install-a-pre-release">
 <h2>Install a pre-release<a class="headerlink" href="#install-a-pre-release" title="Link to this heading">#</a></h2>
-<p>The default install resolves to 0.0.3, a stable-channel republish of
-1.0.0a6 with identical code. To get later pre-releases as they ship,
+<p>The default install resolves to 0.0.4, a stable-channel republish of
+1.0.0a7 with identical code. To get later pre-releases as they ship,
 installers must be asked for them explicitly.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
@@ -1209,7 +1230,7 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"cultivars
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
 Pinned</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<pre class="literal-block">pip install &quot;cultivars==0.0.3&quot;</pre>
+<pre class="literal-block">pip install &quot;cultivars==1.0.0a7&quot;</pre>
 <p>An exact pin needs no <code class="docutils literal notranslate"><span class="pre">--pre</span></code> flag.</p>
 </div>
 </div>
@@ -1231,7 +1252,8 @@ at <code class="docutils literal notranslate"><span class="pre">1.0.0b1</span></
 <section id="data-for-the-examples">
 <h2>Data for the examples<a class="headerlink" href="#data-for-the-examples" title="Link to this heading">#</a></h2>
 <p>The examples download their data from FRED through
-<a class="reference external" href="https://nikhilxsunder.github.io/fedfred/">fedfred</a>, which needs a
+<code class="docutils literal notranslate"><span class="pre">cultivars_data.economic</span></code>, which is the
+<a class="reference external" href="https://nikhilxsunder.github.io/fedfred/">fedfred</a> client and needs a
 free API key from the
 <a class="reference external" href="https://fred.stlouisfed.org/docs/api/api_key.html">St. Louis Fed</a>.
 Set it once in your shell:</p>
@@ -1408,7 +1430,7 @@ result’s array attributes directly.</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="../engine/index.html"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1429,7 +1451,7 @@ result’s array attributes directly.</p>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==0.0.3</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1528,7 +1550,7 @@ result’s array attributes directly.</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.3 &middot; updated 2026-11-24 &middot; built with
+          cultivars 1.0.0a7 &middot; updated 2026-11-28 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
