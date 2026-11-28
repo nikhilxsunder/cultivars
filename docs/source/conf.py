@@ -299,6 +299,7 @@ html_context: dict[str, object] = {
     "github_repo": "cultivars",
     "doc_path": "docs/source",
     "github_version": _DOCS_GIT_REF,
+    "engine_docs_url": _ENGINE_DOCS_URL,
     # Header menus, read by _templates/navbar-dropdowns.html. ``doc`` is the
     # page a section title links to; ``children`` are (target, label) pairs
     # shown in its dropdown, and an empty list renders a plain link. ``doc``
@@ -371,7 +372,6 @@ html_context: dict[str, object] = {
                 ("api/generated/cultivars.forecast", "cultivars.forecast"),
                 ("api/generated/cultivars.spectral", "cultivars.spectral"),
                 ("api/generated/cultivars.bayes", "cultivars.bayes"),
-                ("api/generated/cultivars.data", "cultivars.data"),
                 ("api/generated/cultivars.experimental", "cultivars.experimental"),
             ],
         },
@@ -639,12 +639,13 @@ def _skip_foreign_modules(
 ) -> bool | None:
     """Keep third-party modules re-exported by the public surface out of the reference.
 
-    ``cultivars.data`` re-exports ``fedfred`` as ``economic`` and lists it in
-    ``__all__``. autosummary would otherwise recurse into it as a submodule
-    and write a stub for every fedfred object under a module path
-    (``economic.FredAPI``) that autodoc cannot import, which is one failed
-    page per object. Those packages are documented at their own sites, as the
-    ``cultivars.data`` docstring says.
+    A public module that binds another distribution's module under a name in
+    ``__all__`` would be recursed into by autosummary, which writes a stub
+    for every object of that module under a path autodoc cannot import: one
+    failed page per object. ``cultivars.data`` did this with ``fedfred``
+    until data access moved to the ``cultivars-data`` distribution, and the
+    guard stays for any module that does the same. Those packages are
+    documented at their own sites.
     """
     if isinstance(obj, ModuleType) and obj.__name__.partition(".")[0] != project:
         return True

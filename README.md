@@ -15,7 +15,7 @@
 | **Usage**            | [![PyPI Downloads](https://static.pepy.tech/badge/cultivars)](https://pepy.tech/projects/cultivars)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | **Research / Index** | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23028870.svg)](https://doi.org/10.5281/zenodo.23028870)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
-> **Pre-release.** cultivars is at `1.0.0a5`. The modelling surface is complete and tested; the public API is settling toward `1.0.0` and module paths may still move between alphas. Install with `--pre` and pin the exact version in anything that must not change under you.
+> **Pre-release.** cultivars is at `1.0.0a7`. The modelling surface is complete and tested; the public API is settling toward `1.0.0` and module paths may still move between alphas. Install with `--pre` and pin the exact version in anything that must not change under you.
 
 ## Used by & Featured In
 
@@ -46,7 +46,15 @@ cultivars is a single, typed, dependency-light library for the econometric time-
 | **Forecasting**                                  | `cultivars.forecast`                                    | Backtesting, scoring rules, calibration, fan charts, conditional forecasts, model confidence sets, forecast comparison tests                                                                                                                                                                       |
 | **Diagnostics**                                  | `cultivars.diagnostics`                                 | Unit-root tests (ADF, DF-GLS, KPSS, Phillips-Perron, Ng-Perron), cointegration, structural breaks, stability, seasonality, nonlinearity, long memory                                                                                                                                               |
 
-Dependencies are `numpy`, `scipy` and [`fedfred`](https://github.com/nikhilxsunder/fedfred) (FRED data access). `pandas` and `polars` are optional and only used for the `to_pandas()` / `to_polars()` conveniences on results.
+cultivars is published as three distributions that install together. `pip install cultivars` brings all of them:
+
+| Distribution                                                            | Holds                                                                                                                | Requires                                                                                                   |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `cultivars`                                                             | Every public model, test, filter and result                                                                          | The two below, and [`ns-sdn`](https://nikhilxsunder.github.io/ns-sdn/stable/) for `cultivars.experimental` |
+| [`cultivars-engine`](https://github.com/nikhilxsunder/cultivars-engine) | The private numerical layers the public classes are built on. Each cultivars release pins one engine release exactly | `numpy`, `scipy`                                                                                           |
+| [`cultivars-data`](https://github.com/nikhilxsunder/cultivars-data)     | The data layer: provider clients under one import, such as `from cultivars_data import economic` for FRED            | [`fedfred`](https://github.com/nikhilxsunder/fedfred), `edgar-sec`, `toros`                                |
+
+The models run on `numpy` and `scipy` alone, and none of them imports the data layer. `pandas` arrives with the data layer; `polars` is optional and only used for `to_polars()` on results.
 
 ## Installation
 
@@ -68,7 +76,7 @@ With `uv`:
 uv add --prerelease allow cultivars
 ```
 
-For a reproducible research environment, pin the alpha explicitly: `cultivars==1.0.0a2`. A conda-forge package will follow the first stable release.
+For a reproducible research environment, pin the alpha explicitly: `cultivars==1.0.0a7`. A conda-forge package will follow the first stable release.
 
 ## Quick start
 
