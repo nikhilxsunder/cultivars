@@ -10,7 +10,7 @@
 - [Threat Model](#threat-model)
 - [Common Vulnerabilities and Mitigations](#common-vulnerabilities-and-mitigations)
   - [Compute-Library-Specific Vulnerabilities](#compute-library-specific-vulnerabilities)
-  - [Optional Data-Loader Extra](#optional-data-loader-extra)
+  - [Data Layer](#data-layer)
   - [General Python Vulnerabilities](#general-python-vulnerabilities)
 - [Security Measures](#security-measures)
 - [Third-Party Security Dependencies](#third-party-security-dependencies)
@@ -84,7 +84,8 @@ Once 1.0 ships, this table will be updated to track supported major lines.
 
 cultivars is a numerical/statistical **compute library**, not a network service or an API client. Its default operating mode reads in-memory arrays (`numpy`) and data frames (`pandas`), performs linear algebra, and returns typed result objects. This shapes the threat model:
 
-- **The core performs no network I/O, opens no sockets, and requires no credentials.** Network access exists only in the optional data-loader extra (see below), and only when explicitly installed and used.
+- **cultivars and its engine perform no network I/O, open no sockets, and require no credentials.** Network access exists only in the provider clients that the data layer installs alongside cultivars (see [Data Layer](#data-layer)). No model imports them; a request is made only when your own code calls a client.
+- **The numerical code is a separate, exactly pinned distribution.** `cultivars-engine` holds the private layers the public classes run on, and has [its own security policy](https://github.com/nikhilxsunder/cultivars-engine/blob/main/SECURITY.md). A fix there reaches users through an engine release and a cultivars release that pins it.
 - **The primary attack surface is data, not traffic.** The two highest-consequence risks are (1) deserializing an untrusted serialized model/result object, which — like all `pickle`/`joblib` deserialization — can execute arbitrary code, and (2) resource exhaustion from adversarially large model specifications.
 - **Inputs are validated at the `Spec` boundary.** An invalid specification cannot be constructed; validation (finite checks, shape/rank checks, bounded orders) happens before any computation.
 
@@ -114,22 +115,21 @@ The maintainer is familiar with the following vulnerability classes relevant to 
    - **Vulnerability**: Leaking input data values or environment details through logs or exception messages.
    - **Mitigation**: Log messages and exceptions describe _shapes, types, and conditions_ rather than echoing data payloads; custom exception types filter what they surface.
 
-### Optional Data-Loader Extra
+### Data Layer
 
-cultivars ships an **optional** data-loader extra that bridges to external data sources (e.g. a FRED adapter via `fedfred`). This is the only component with network and credential surface, and the following mitigations apply **only when that extra is installed and used**:
+cultivars depends on [`cultivars-data`](https://github.com/nikhilxsunder/cultivars-data), which re-exports provider clients: `fedfred` for FRED today, with `edgar-sec` and `toros` installed alongside it. These clients are the only components in an install of cultivars with network and credential surface. cultivars never imports them, so that surface is exercised only when your own code calls a client.
 
-1. **Insecure API Key Handling** — cultivars never stores API keys; keys are read from the environment or a secrets manager, and the documentation covers secure key management.
-2. **Certificate Verification Bypass** — TLS certificate verification is always enforced in the HTTP client; it is never disabled.
-3. **Injection / Unvalidated Parameters** — request parameters are validated before being sent upstream.
-4. **Insecure Response Handling** — upstream responses are strictly type-validated before entering the compute path.
+1. **API keys** — cultivars and cultivars-data never read, store or log a key. Each client reads its own, from an argument or from the environment. The FRED API takes the key as a request parameter, so a logged request URL contains it.
+2. **Transport** — requests are made by the client, over HTTPS.
+3. **Returned data** — what a provider returns is untrusted input. Reduce it to the arrays a question needs before handing it to a model, whose validators check shape and finiteness.
 
-If you do not install the data-loader extra, none of the above surface exists.
+The clients are installed whether or not you use them, so their dependency trees are part of what an install of cultivars brings in. They are covered by [cultivars-data's security policy](https://github.com/nikhilxsunder/cultivars-data/blob/main/SECURITY.md) and by each client's own.
 
 ### General Python Vulnerabilities
 
 1. **Dependency-Chain Vulnerabilities**
-   - **Vulnerability**: Security issues in dependencies (`numpy`, `scipy`, `pandas`, and any optional extras such as `jax`, `matplotlib`, or the data-loader stack).
-   - **Mitigation**: Regular dependency scanning with Dependabot and a deliberately minimal core dependency footprint (`numpy` + `scipy` only in the substrate). Heavy dependencies are quarantined behind optional extras.
+   - **Vulnerability**: Security issues in dependencies: `numpy` and `scipy` under the engine; the clients and their trees under the data layer (`fedfred`, `edgar-sec` and `toros`, with `pandas`, `geopandas` and `httpx`); and `ns-sdn` with `torch` under `cultivars.experimental`.
+   - **Mitigation**: Regular dependency scanning with Dependabot. The numerical layers import only `numpy` and `scipy`, and no model imports the data layer.
 
 2. **Regular Expression Denial of Service (ReDoS)**
    - **Vulnerability**: Catastrophic backtracking in regular expressions used for parsing or validation.
@@ -151,13 +151,13 @@ cultivars implements several security and quality measures:
 - Static security analysis using CodeQL
 - Dependency scanning and automated updates through GitHub Dependabot
 - Defensive input validation with specific exception classes throughout
-- Layered architecture with `import-linter`-enforced dependency boundaries (no backward imports; the substrate imports only `numpy` and `scipy`)
+- Layered architecture: the numerical layers are a separate distribution, `cultivars-engine`, which imports only `numpy` and `scipy` and never imports from `cultivars`
 - Deterministic, explicitly-seeded randomness (module-level `np.random.seed` is banned and enforced by lint)
 - Releases published via Trusted Publishing with digital attestations and signed git tags
 
 ## Third-Party Security Dependencies
 
-cultivars relies on a small set of third-party libraries (`numpy` and `scipy` at the core; additional libraries behind optional extras). We track and update these dependencies to incorporate their security fixes.
+cultivars' numerical code relies on `numpy` and `scipy`, through `cultivars-engine`. An install also brings the data layer's clients and `ns-sdn`, which the models do not import. We track and update these dependencies to incorporate their security fixes.
 
 ## Secure Software Delivery
 
@@ -228,15 +228,15 @@ Security updates will be announced via:
 
 cultivars follows established security design principles, adapted from Saltzer and Schroeder to the context of a scientific compute library:
 
-1. **Economy of mechanism**: A single state-space substrate, a strictly layered architecture, and a `numpy` + `scipy`-only core keep the trusted computing base small.
-2. **Fail-safe defaults**: Strict input validation, deterministic seeding, and — in the optional data loader — always-on TLS verification. No silent failure.
+1. **Economy of mechanism**: A single state-space substrate, a strictly layered architecture, and a numerical core on `numpy` and `scipy` alone keep the trusted computing base small.
+2. **Fail-safe defaults**: Strict input validation, deterministic seeding, and, in the data layer's clients, requests over HTTPS. No silent failure.
 3. **Complete mediation**: Every input is validated at the `Spec` boundary before any computation; an invalid `Spec` cannot be constructed.
 4. **Open design**: cultivars is MIT-licensed and fully open source. Security relies on correct design and verifiable provenance, never on obscurity; numerical correctness is validated by comparison against reference implementations.
-5. **Separation of privilege**: The core requires no credentials at all. Where the optional data loader needs an API key, that key lives in the environment, separate from application code.
-6. **Least privilege**: The core performs no network or filesystem I/O and holds no credentials. Capabilities that need more privilege (data loading, acceleration, plotting) are opt-in extras.
+5. **Separation of privilege**: The core requires no credentials at all. Where a data client needs an API key, that key lives in the environment, separate from application code.
+6. **Least privilege**: The core performs no network or filesystem I/O and holds no credentials. Data access is a separate distribution that no model imports, and a client acts only when your code calls it.
 7. **Least common mechanism**: A layered design with no backward imports minimizes shared state; randomness is threaded through explicit generators rather than a global seed.
 8. **Psychological acceptability**: A `statsmodels`-style, ergonomic API means the secure path is also the default, convenient path.
-9. **Limited attack surface**: A minimal core, optional heavy dependencies behind extras, and `import-linter`-enforced boundaries keep exposure small.
+9. **Limited attack surface**: A numerical core that performs no I/O, a data layer the models never import, and a package boundary between the public classes and the engine keep exposure small.
 10. **Input validation with allowlists**: All parameters are validated against explicit constraints — finite checks, shape and rank checks, and bounded model orders — before processing.
 
 ---

@@ -40,7 +40,10 @@ literal option sets (``Trend = "n" | "c" | "ct"`` and so on), and
 :mod:`cultivars.exceptions` holds the error hierarchy. A third,
 :mod:`cultivars.summary`, holds the two records every result renders
 through. :mod:`cultivars_engine` contains the private numerical layers;
-nothing in it is public API.
+nothing in it is public API. It is a separate distribution,
+``cultivars-engine``, and each cultivars release pins one release of it
+exactly. Data access is a third distribution, ``cultivars-data``,
+installed with cultivars and imported as ``cultivars_data``.
 
 Five kinds of objects
 ---------------------

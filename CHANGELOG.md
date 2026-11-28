@@ -9,6 +9,55 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [1.0.0a7] - 2026-11-28
+
+### Changed
+
+- Data access is now a separate distribution, `cultivars-data` (import
+  name `cultivars_data`), which this release pins at `0.0.1`.
+  `cultivars.data` is removed: `from cultivars.data import economic`
+  becomes `from cultivars_data import economic`, and `economic` is the
+  same `fedfred` module as before.
+- The engine pin moves to `cultivars-engine==0.0.4`. That release drops
+  the engine's unused `fedfred` and `matplotlib` requirements and
+  corrects its docstrings and metadata; see its changelog.
+- `fedfred` reaches an install through `cultivars-data`, which also
+  brings `edgar-sec` and `toros`. `matplotlib` is no longer installed
+  with cultivars; install it to run the examples.
+- The examples fetch FRED data through `cultivars_data.economic`.
+- Internal clean-up with no change in behavior: `VECMXResult._refuse` is
+  annotated `NoReturn` (#298), and unreachable branches are removed from
+  `FunctionalCoefficientVAR` (#213) and from `irf` and `fevd` on
+  `SignRestrictedSVARResult` (#453).
+- Docs: the installation page and the landing page describe the three
+  distributions and the stable-channel release alongside the
+  pre-release, and plain `pip install cultivars` no longer shows `--pre`.
+
+### Removed
+
+- `cultivars.data`, and its page in the API reference.
+
+### Fixed
+
+- `cultivars.diagnostics` imports its `stability` module and lists it in
+  `__all__` (#105).
+- `ShortRunSVAR.identify` and `MixedSVAR.identify` use the singular for a
+  count of one in the restriction sentence: "1 coefficient estimated" and
+  "1 cell fixed on impact", where they said "1 coefficients" and
+  "1 cells" (#482).
+- Docstrings name `MarkovSwitchingAR` where they still said `MSAR`, and
+  no longer point at the nonexistent `cultivars.univariate.ms_ar` (#24,
+  #100).
+- Docstrings cross-reference `cultivars_engine` where they named
+  `cultivars.engine`, `cultivars._core` or `cultivars._internals` (#218).
+- The GVAR weak-exogeneity regression is credited to Harbo, Johansen,
+  Nielsen and Rahbek (1998), not described as "Johansen-style" (#282).
+- Docs: the landing page and the footer link to the engine reference
+  site. They pointed at engine pages that were removed from this site in
+  1.0.0a6.
+- The `analyze` workflow lints, type-checks and scans `src/cultivars`. It
+  had pointed at `src/fedfred`.
+
 ## [0.0.3] - 2026-11-24
 
 Stable-channel republish of 1.0.0a6: the code is identical and only the
@@ -309,7 +358,8 @@ placeholder.
 
 - Initial file dump.
 
-[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.3...HEAD
+[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...HEAD
+[1.0.0a7]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7
 [0.0.3]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.2...v0.0.3
 [1.0.0a6]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a5...v1.0.0a6
 [1.0.0a5]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a4...v1.0.0a5

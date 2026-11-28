@@ -177,7 +177,7 @@ Which reduced forms are accepted
 
 A scheme reads only the propagation surface of the reduced form, defined
 by the ``ClosedSystemResult`` protocol in
-``cultivars/engine/_core/_protocols.py``: ``names``, ``nobs``,
+``cultivars_engine/_core/_protocols.py``: ``names``, ``nobs``,
 ``sigma_u``, ``resid``, ``coefficients``, ``k_endog`` and
 ``ma_representation(horizon)``. The constructor checks for these members
 (``k_endog`` aside) and raises
