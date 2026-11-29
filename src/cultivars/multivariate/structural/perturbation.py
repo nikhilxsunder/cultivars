@@ -146,6 +146,7 @@ Example:
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -793,6 +794,52 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
         """
         return self._state_space(np.asarray(theta, dtype=np.float64))
 
+    @staticmethod
+    def _validate_particles(n_particles: object) -> int:
+        """Check a particle count, warning on the one-particle degenerate case.
+
+        One particle is admissible: the filter collapses to a single-draw
+        Monte Carlo estimate of the likelihood, which is valid but has very
+        high variance, so it is allowed with a :class:`UserWarning`.
+
+        Args:
+            n_particles: The requested particle count.
+
+        Returns:
+            The count as an ``int``.
+
+        Raises:
+            SpecificationError: If ``n_particles`` is not an integer of at
+                least 1.
+
+        Warns:
+            UserWarning: If ``n_particles`` is 1.
+
+        Example:
+            >>> import warnings
+            >>> PerturbationDSGE._validate_particles(500)
+            500
+            >>> with warnings.catch_warnings(record=True) as caught:
+            ...     warnings.simplefilter("always")
+            ...     PerturbationDSGE._validate_particles(1)
+            1
+            >>> [w.category.__name__ for w in caught]
+            ['UserWarning']
+            >>> PerturbationDSGE._validate_particles(0)
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: n_particles must be >= 1; got 0.
+        """
+        count = _validate_order(n_particles, "n_particles", minimum=1)
+        if count == 1:
+            warnings.warn(
+                "n_particles=1 collapses the particle filter to a single-draw Monte "
+                "Carlo estimate of the likelihood, which has very high variance; use "
+                "many more particles for inference.",
+                UserWarning,
+                stacklevel=3,
+            )
+        return count
+
     def loglikelihood(
         self,
         theta: npt.ArrayLike,
@@ -815,7 +862,11 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
 
         Raises:
             SpecificationError: If the filter is ``"particle"`` and
-                ``n_particles`` is not an integer of at least 2.
+                ``n_particles`` is not an integer of at least 1.
+
+        Warns:
+            UserWarning: If the filter is ``"particle"`` and ``n_particles``
+                is 1, the single-draw degenerate case.
 
         Example:
             On a linear model the first-order exact likelihood, the
@@ -850,12 +901,12 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
             (True, True)
             >>> bool(poor < exact - 50)
             True
-            >>> second.loglikelihood([0.8, 0.5], filter="particle", n_particles=1)
+            >>> second.loglikelihood([0.8, 0.5], filter="particle", n_particles=0)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: n_particles must be >= 2; got 1.
+            cultivars_engine.exceptions.SpecificationError: n_particles must be >= 1; got 0.
         """
         if filter == "particle":
-            n_particles = _validate_order(n_particles, "n_particles", minimum=2)
+            n_particles = self._validate_particles(n_particles)
         return self._loglikelihood(
             np.asarray(theta, dtype=np.float64),
             filter_name=filter,
@@ -888,7 +939,11 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
         Raises:
             SpecificationError: If ``theta0`` is missing, the filter is
                 incompatible with the order, or the filter is ``"particle"``
-                and ``n_particles`` is not an integer of at least 2.
+                and ``n_particles`` is not an integer of at least 1.
+
+        Warns:
+            UserWarning: If the filter is ``"particle"`` and ``n_particles``
+                is 1, the single-draw degenerate case.
 
         Example:
             >>> import numpy as np
@@ -933,7 +988,7 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
                 "order=1 or choose 'extended', 'unscented', or 'particle'."
             )
         if filter == "particle":
-            n_particles = _validate_order(n_particles, "n_particles", minimum=2)
+            n_particles = self._validate_particles(n_particles)
         fit = self._fit_point(
             np.asarray(theta0, dtype=np.float64),
             filter_name=filter,
@@ -981,7 +1036,11 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
 
         Raises:
             SpecificationError: If ``n_particles`` is not an integer of at
-                least 2.
+                least 1.
+
+        Warns:
+            UserWarning: If ``n_particles`` is 1, the single-draw degenerate
+                case.
 
         Example:
             A short chain, far too short for inference, shows the shape of
@@ -1012,9 +1071,9 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
             (30, 100, True)
             >>> model.sample(res.theta, n_particles=0)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: n_particles must be >= 2; got 0.
+            cultivars_engine.exceptions.SpecificationError: n_particles must be >= 1; got 0.
         """
-        n_particles = _validate_order(n_particles, "n_particles", minimum=2)
+        n_particles = self._validate_particles(n_particles)
         fit = self._sample_chain(
             np.asarray(theta0, dtype=np.float64),
             n_particles=n_particles,

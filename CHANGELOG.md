@@ -12,10 +12,8 @@ listed under Changed.
 ### Fixed
 
 - `PerturbationDSGE.loglikelihood` and `fit` with `filter="particle"`, and
-  `sample`, now raise `SpecificationError` up front when `n_particles` is not
-  an integer of at least 2. A fractional count such as `2.5` was silently
-  truncated, and `sample` reported a too-small count as an inadmissible
-  `theta0`.
+  `sample`, raise `SpecificationError` up front when `n_particles` is not a
+  positive integer (#437), and warn when it is 1.
 
 ## [1.0.0a7] - 2026-11-28
 
