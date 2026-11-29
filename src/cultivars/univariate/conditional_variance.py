@@ -164,6 +164,7 @@ from cultivars_engine._core._defaults import (
     _DEFAULT_TRUNCATION,
     _SIMULATION_BURN,
 )
+from cultivars_engine._internals._assessments import _StabilityAssessment
 from cultivars_engine._internals._fits import (
     _FractionalVarianceFit,
     _ShortMemoryVarianceFit,
@@ -376,10 +377,12 @@ class GARCHResult(_ConditionalVarianceResult):
             \sum_i \alpha_i + \tfrac12 \sum_k \gamma_k + \sum_j \beta_j,
 
         its unconditional frequency under a symmetric innovation
-        distribution. For the log-variance family it is the
-        autoregressive root of the log variance alone, :math:`\sum_j
-        \beta_j`: the magnitude and sign terms are mean-zero innovations,
-        not persistence.
+        distribution. For the log-variance family only the ``beta`` block
+        persists -- the magnitude and sign terms are mean-zero innovations
+        -- and the log variance is an autoregression in it, so the decay
+        rate is the largest modulus of the companion eigenvalues of
+        :math:`1 - \sum_j \beta_j L^j`. That is :math:`|\beta_1|` at
+        ``q = 1``; :math:`\sum_j \beta_j` is not the decay rate beyond it.
 
         Example:
             >>> rng = np.random.default_rng(0)
@@ -389,9 +392,23 @@ class GARCHResult(_ConditionalVarianceResult):
             True
             >>> res.is_covariance_stationary
             True
+
+            For EGARCH with two lags the sum misleads in both directions:
+            ``(-0.5, 0.9)`` sums to 0.4 but is explosive, and ``(-1.2, -0.5)``
+            sums to -1.7 but decays:
+
+            >>> import dataclasses
+            >>> egarch = EGARCH(y, p=1, o=1, q=1).fit()
+            >>> bool(np.isclose(egarch.persistence, abs(egarch.beta[0])))
+            True
+            >>> for beta in ([-0.5, 0.9], [-1.2, -0.5]):
+            ...     two = dataclasses.replace(egarch, beta=np.array(beta))
+            ...     print(round(two.persistence, 3), two.is_covariance_stationary)
+            1.231 False
+            0.707 True
         """
         if self.vol == "EGARCH":
-            return float(self.beta.sum())
+            return float(_StabilityAssessment.assess_stability(self.beta).max_modulus)
         return float(self.alpha.sum() + 0.5 * self.gamma.sum() + self.beta.sum())
 
     @property
