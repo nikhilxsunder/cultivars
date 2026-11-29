@@ -246,7 +246,7 @@ If cultivars contributes to published work, cite the concept DOI, which resolves
 
 ```bibtex
 @software{sunder_cultivars,
-  author  = {Sunder, Nikhil},
+  author  = {Sunder, Nikhil and Bernardin, John},
   title   = {cultivars: Research-grade time series econometrics for Python},
   year    = {2026},
   doi     = {10.5281/zenodo.23028870},

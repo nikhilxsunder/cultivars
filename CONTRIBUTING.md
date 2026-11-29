@@ -116,7 +116,7 @@ cultivars is defensible because it is disciplined. A PR is expected to respect t
 - **Strategy-pattern composition.** Identification schemes, priors, regimes, and estimation backends are objects passed to a model — never new subclasses. No `BVAR_Minnesota_SV_Sign` class explosion.
 - **Substrate purity.** The numerical layers live in `cultivars-engine` (`cultivars_engine._core` and `cultivars_engine._internals`), which imports only `numpy` and `scipy` and never imports from `cultivars`. Public modules here hold specifications and result types and import from the engine, never the reverse. No model imports `cultivars_data`.
 - **File discipline.** Files stay under roughly 400 lines except where the mathematics genuinely requires more. `tests/` mirrors the package tree exactly.
-- **Module header.** Every `.py` file begins with the MIT header (copyright 2026 Nikhil Sunder, SPDX identifier) followed by the module docstring and `from __future__ import annotations`. See the template in `architecture.md`.
+- **Module header.** Every `.py` file begins with the MIT header (copyright 2026 Nikhil Sunder and John Bernardin, SPDX identifier) followed by the module docstring and `from __future__ import annotations`. See the template in `architecture.md`.
 
 ## Coding Standards
 
@@ -246,7 +246,7 @@ Release procedure:
 
 ## License
 
-By contributing to cultivars, you agree that your contributions will be licensed under the project's [MIT License](https://github.com/nikhilxsunder/cultivars/blob/main/LICENSE). Every source file carries the MIT header (copyright 2026 Nikhil Sunder).
+By contributing to cultivars, you agree that your contributions will be licensed under the project's [MIT License](https://github.com/nikhilxsunder/cultivars/blob/main/LICENSE). Every source file carries the MIT header (copyright 2026 Nikhil Sunder and John Bernardin).
 
 ## Security Vulnerability Reporting
 

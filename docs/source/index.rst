@@ -360,7 +360,7 @@ DOI will be attached at the first stable release.
 .. parsed-literal::
 
    @software{sunder_cultivars,
-     author  = {Sunder, Nikhil},
+     author  = {Sunder, Nikhil and Bernardin, John},
      title   = {cultivars: research-grade time series econometrics for Python},
      year    = {2026},
      version = {\ |release|\ },
