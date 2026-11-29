@@ -49,7 +49,7 @@ Release status
 
    :bdg-warning:`API: stable in shape, not frozen` :bdg-secondary:`numerics: settling`
 
-   ``0.0.2`` is a stable-channel republish of ``1.0.0a4``: the code is
+   ``0.0.4`` is a stable-channel republish of ``1.0.0a7``: the code is
    identical, so a plain ``pip install cultivars`` resolves to it without
    ``--pre``. The model-fit-result pattern, the subpackage layout and the
    names of the public classes will not change before 1.0.0. Argument
@@ -65,10 +65,10 @@ Release status
 Install
 -------
 
-Python 3.12 or newer. The core depends on :mod:`numpy`, :mod:`scipy`
-and :mod:`fedfred`; :mod:`pandas` and :mod:`polars` are optional and
-switch on dataframe input and ``to_pandas()`` / ``to_polars()`` on
-every result.
+Python 3.12 or newer. The models run on :mod:`numpy` and :mod:`scipy`.
+Installing cultivars also installs ``cultivars-data``, the data layer,
+and with it the :mod:`fedfred` client and :mod:`pandas`; :mod:`polars`
+is optional and switches on ``to_polars()`` on every result.
 
 .. tab-set::
 
@@ -236,7 +236,8 @@ A worked analysis
 The library is built for the workflow of an empirical macro paper, so the
 representative example is one. It pulls real GDP, the GDP deflator, the
 federal funds rate and the NBER recession indicator from FRED with
-:mod:`fedfred` (``pip install fedfred``; a free key from
+``cultivars_data.economic``, the :mod:`fedfred` client that is installed
+with cultivars (a free key from
 `fredaccount.stlouisfed.org <https://fredaccount.stlouisfed.org/apikeys>`_,
 read from the ``FRED_API_KEY`` environment variable), then runs one tool
 from each subpackage on the result.
@@ -245,7 +246,7 @@ from each subpackage on the result.
 
    import numpy as np
    import pandas as pd
-   import fedfred as fd
+   from cultivars_data import economic
 
    from cultivars.diagnostics.unit_roots import adf, kpss
    from cultivars.univariate.box_jenkins import ARIMA
@@ -256,7 +257,7 @@ from each subpackage on the result.
    from cultivars.spectral.filters import HamiltonFilter
    from cultivars.spectral.periodogram import MultitaperSpectrum
 
-   fred = fd.FredAPI(cache_mode=True)              # key from FRED_API_KEY
+   fred = economic.FredAPI(cache_mode=True)        # key from FRED_API_KEY
 
    def fetch(series_id: str, **kwargs) -> pd.Series:
        frame = fred.get_series_observations(series_id, observation_start="1960-01-01", **kwargs)
@@ -347,7 +348,7 @@ How the library is designed
       Each class docstring carries the model in notation, the estimator,
       the references with page numbers and a doctest that runs in CI. The
       :doc:`user guide <user_guide/index>` is where the families are
-      compared; the :doc:`engine pages <engine/index>` are where the
+      compared; the engine reference, linked in the header, is where the
       numerics are explained.
 
 Citing
@@ -378,5 +379,4 @@ a form GitHub and Zenodo read directly.
    user_guide/index
    auto_examples/index
    api/index
-   engine/index
    project/index

@@ -38,9 +38,9 @@ forms; structural identification schemes; state-space filters and smoothers;
 spectral methods; and the diagnostic tests and forecast-evaluation tools that
 surround them. Every fitted model returns an immutable result object that
 prints a uniform summary, states the assumptions its numbers depend on, and
-declines to report quantities those assumptions cannot support. The package
-depends only on NumPy and SciPy [@harris2020array; @virtanen2020scipy], is
-fully typed, and is released under the MIT license.
+declines to report quantities those assumptions cannot support. Its numerical
+code depends only on NumPy and SciPy [@harris2020array; @virtanen2020scipy]; the
+package is fully typed and released under the MIT license.
 
 # Statement of need
 
@@ -163,10 +163,11 @@ regime-count likelihood-ratio test whose asymptotics are non-standard.
 specifications and result types; the numerical work, including recursions,
 Kalman, extended, unscented, particle and Hamilton filters, smoothers,
 posterior samplers and prior machinery, lives in a private engine of roughly
-36,000 lines shared across model families. The same Gibbs components serve
+42,000 lines shared across model families, published as the separate
+distribution `cultivars-engine` and pinned exactly by each release. The same Gibbs components serve
 the hierarchical, independent Normal-Wishart, factor stochastic-volatility and
 time-varying-parameter VARs. We traded per-model speed tuning and accelerator
-backends (JAX, Numba) for a NumPy/SciPy-only dependency footprint that is
+backends (JAX, Numba) for an engine that depends on NumPy and SciPy alone and is
 easier to install, audit and reproduce; accelerated engines are planned
 behind a versioned engine contract that leaves the public API unchanged.
 
