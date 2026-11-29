@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/nuances.7bd17fd4-d5d0-4cd9-a31a-d10ac41a20a5.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/nuances.e1bc4702-f878-4bdf-aaae-1e31227eb581.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/nuances';</script>
@@ -1200,7 +1200,7 @@ the original positions. Drop the first <code class="docutils literal notranslate
 attaching them. See <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a>.</p>
 <p><strong>Comparisons need a common sample.</strong> <code class="docutils literal notranslate"><span class="pre">compare</span></code> and
 <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test</span></code> raise
-<a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> when two results have
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code> when two results have
 different <code class="docutils literal notranslate"><span class="pre">nobs</span></code>, as a VAR(1) and a VAR(2) on the same data do. Trim
 the data so both effective samples coincide. See <a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics and specification testing</span></a>.</p>
 <p><strong>Missing values are refused, not dropped.</strong> Only the state-space
@@ -1290,10 +1290,10 @@ attempt budget runs out with some but not all draws accepted, the result
 holds fewer draws and no warning is raised. Check <code class="docutils literal notranslate"><span class="pre">n_accepted</span></code> and
 <code class="docutils literal notranslate"><span class="pre">acceptance_rate</span></code> on the result. When no draw is
 accepted the sampler raises
-<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>. The remedies are to
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>. The remedies are to
 shorten the horizons, loosen a sign or raise <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code>.
 <code class="docutils literal notranslate"><span class="pre">SetIdentifiedSVAR</span></code> signals an empty set with
-<a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a> instead.</p>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code> instead.</p>
 <p><strong>Narrative events are indexed on the effective sample.</strong> Subtract the
 VAR order from the raw position of the event date. See
 <a class="reference internal" href="structural_identification.html"><span class="doc">Structural identification</span></a>.</p>
@@ -1685,7 +1685,7 @@ report anything not listed here.</p></li>
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
