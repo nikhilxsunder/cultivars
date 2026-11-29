@@ -10,15 +10,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nikhilxsunder.github.io/cultivars/stable/project/release_notes.html" />
 <meta property="og:site_name" content="cultivars" />
-<meta property="og:description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Changed: cultivar..." />
+<meta property="og:description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Fixed: Perturbati..." />
 <meta property="og:image" content="https://nikhilxsunder.github.io/cultivars/stable/_static/cultivars-logo.png" />
 <meta property="og:image:alt" content="cultivars" />
-<meta name="description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Changed: cultivar..." />
+<meta name="description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Fixed: Perturbati..." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T09:32:29+00:00" />
+    <meta property="article:modified_time" content="2026-11-29T09:48:40+00:00" />
     <title>Release notes &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/project/release_notes.5628a45c-b7c2-4214-9249-40275ea03b00.js"></script>
+    <script defer="defer" src="../_static/tippy/project/release_notes.443018e9-52c0-4b4e-8e5b-ac1599a3504b.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'project/release_notes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -1136,18 +1136,19 @@ Until 1.0.0, pre-releases may move public names between alphas; such moves are
 listed under Changed.</p>
 <section id="unreleased">
 <h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">cultivars.multivariate.structural.heteroskedacity</span></code> is renamed to
-<code class="docutils literal notranslate"><span class="pre">heteroskedasticity</span></code> (#389).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PerturbationDSGE.loglikelihood</span></code> and <code class="docutils literal notranslate"><span class="pre">fit</span></code> with <code class="docutils literal notranslate"><span class="pre">filter=&quot;particle&quot;</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">sample</span></code>, raise <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> up front when <code class="docutils literal notranslate"><span class="pre">n_particles</span></code> is not a
+positive integer (#437), and warn when it is 1.</p></li>
 </ul>
 </section>
 </section>
 <section id="a7-2026-11-28">
 <span id="100a7---2026-11-28"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7">1.0.0a7</a> - 2026-11-28<a class="headerlink" href="#a7-2026-11-28" title="Link to this heading">#</a></h2>
-<section id="id1">
-<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Data access is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-data</span></code> (import
 name <code class="docutils literal notranslate"><span class="pre">cultivars_data</span></code>), which this release pins at <code class="docutils literal notranslate"><span class="pre">0.0.1</span></code>.
@@ -1176,8 +1177,8 @@ pre-release, and plain <code class="docutils literal notranslate"><span class="p
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.data</span></code>, and its page in the API reference.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<section id="id1">
+<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.diagnostics</span></code> imports its <code class="docutils literal notranslate"><span class="pre">stability</span></code> module and lists it in
 <code class="docutils literal notranslate"><span class="pre">__all__</span></code> (#105).</p></li>
@@ -1209,7 +1210,7 @@ version string differs. <code class="docutils literal notranslate"><span class="
 fix that 0.0.2 did not have. The entries below are the parts an upgrade
 from 0.0.2 can notice; docs changes are listed under 1.0.0a6.</p>
 <section id="id3">
-<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The private engine is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-engine</span></code>
 (import name <code class="docutils literal notranslate"><span class="pre">cultivars_engine</span></code>), pinned at <code class="docutils literal notranslate"><span class="pre">0.0.3</span></code>. The
@@ -1225,7 +1226,7 @@ resolved.</p></li>
 </ul>
 </section>
 <section id="id4">
-<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<span id="fixed-2"></span><h3>Fixed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">scipy.stats.norm</span></code> is imported at module level in
 <code class="docutils literal notranslate"><span class="pre">cultivars.multivariate.structural.stochastic_volatility</span></code> (#472).</p></li>
@@ -1235,7 +1236,7 @@ resolved.</p></li>
 <section id="a6-2026-11-24">
 <span id="100a6---2026-11-24"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a5...v1.0.0a6">1.0.0a6</a> - 2026-11-24<a class="headerlink" href="#a6-2026-11-24" title="Link to this heading">#</a></h2>
 <section id="id5">
-<span id="changed-3"></span><h3>Changed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The private engine is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-engine</span></code>
 (import name <code class="docutils literal notranslate"><span class="pre">cultivars_engine</span></code>), which this release pins at <code class="docutils literal notranslate"><span class="pre">0.0.3</span></code>.
@@ -1274,7 +1275,7 @@ inventory.</p></li>
 </ul>
 </section>
 <section id="id7">
-<span id="fixed-2"></span><h3>Fixed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<span id="fixed-3"></span><h3>Fixed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Docs: generated reference pages no longer carry the full navigation
 tree of their section in the sidebar, which had pushed the GitHub Pages
@@ -1297,7 +1298,7 @@ the hooks and <code class="docutils literal notranslate"><span class="pre">*.pxd
 </ul>
 </section>
 <section id="id9">
-<span id="fixed-3"></span><h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<span id="fixed-4"></span><h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">VECMResult.normalized_alpha</span></code> raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> for an
 out-of-range or zero-loading <code class="docutils literal notranslate"><span class="pre">on</span></code>, matching <code class="docutils literal notranslate"><span class="pre">normalized_beta</span></code>; both
@@ -1322,7 +1323,7 @@ instead of a bare <code class="docutils literal notranslate"><span class="pre">V
 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">cultivars</span></code> resolves to it without <code class="docutils literal notranslate"><span class="pre">--pre</span></code>; pre-release
 installs keep resolving to 1.0.0a4 until 1.0.0a5.</p>
 <section id="id11">
-<span id="fixed-4"></span><h3>Fixed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<span id="fixed-5"></span><h3>Fixed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">VECMResult.normalized_alpha</span></code> raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> for an
 out-of-range or zero-loading <code class="docutils literal notranslate"><span class="pre">on</span></code>, matching <code class="docutils literal notranslate"><span class="pre">normalized_beta</span></code>; both
@@ -1372,7 +1373,7 @@ and the error hierarchy).</p></li>
 </ul>
 </section>
 <section id="id13">
-<span id="changed-4"></span><h3>Changed<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<span id="changed-3"></span><h3>Changed<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ns-sdn</span></code> is a runtime dependency, pinned to <code class="docutils literal notranslate"><span class="pre">1.0.0a1</span></code>. It depends on
 <code class="docutils literal notranslate"><span class="pre">torch</span></code>, so an install now pulls in PyTorch; a later release will move
@@ -1416,7 +1417,7 @@ backtests and forecast evaluation, built and executed with the docs.</p></li>
 </ul>
 </section>
 <section id="id15">
-<span id="changed-5"></span><h3>Changed<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<span id="changed-4"></span><h3>Changed<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The numerical core and internal layers moved from <code class="docutils literal notranslate"><span class="pre">cultivars._core</span></code> and
 <code class="docutils literal notranslate"><span class="pre">cultivars._internals</span></code> to <code class="docutils literal notranslate"><span class="pre">cultivars.engine._core</span></code> and
@@ -1430,7 +1431,7 @@ review, GPG import); prerelease publishing checks PyPI before upload.</p></li>
 </ul>
 </section>
 <section id="id16">
-<span id="fixed-5"></span><h3>Fixed<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<span id="fixed-6"></span><h3>Fixed<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pre-commit</span> <span class="pre">install</span></code> from a clean <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> (#495).</p></li>
 <li><p>Doctests that called renamed engine functions or used pre-move import
@@ -1458,7 +1459,7 @@ patterns each class supports.</p></li>
 </ul>
 </section>
 <section id="id18">
-<span id="changed-6"></span><h3>Changed<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<span id="changed-5"></span><h3>Changed<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Documentation builds no longer fail on warnings or on a failing gallery
 example; <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">strict</span></code> (and the workflow’s <code class="docutils literal notranslate"><span class="pre">strict</span></code> input) restore
@@ -1469,7 +1470,7 @@ subpackage <code class="docutils literal notranslate"><span class="pre">__init__
 </ul>
 </section>
 <section id="id19">
-<span id="fixed-6"></span><h3>Fixed<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<span id="fixed-7"></span><h3>Fixed<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">VARResult._from_fit</span></code> dropped the <code class="docutils literal notranslate"><span class="pre">posterior</span></code> and <code class="docutils literal notranslate"><span class="pre">prior_label</span></code> fields when
 building a result from a Bayesian (Minnesota-prior) fit, so a shrinkage
@@ -1528,7 +1529,7 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
 </ul>
 </section>
 <section id="id21">
-<span id="changed-7"></span><h3>Changed<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<span id="changed-6"></span><h3>Changed<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Requires Python 3.12 or later (PEP 695 type syntax).</p></li>
 <li><p>Runtime dependencies are <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code> and <code class="docutils literal notranslate"><span class="pre">fedfred</span></code>; <code class="docutils literal notranslate"><span class="pre">pandas</span></code> and
@@ -1588,13 +1589,13 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Release notes</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog">Changelog</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a7-2026-11-28">1.0.0a7 - 2026-11-28</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.0.3 - 2026-11-24</a><ul class="pst-show_toc_level nav section-nav flex-column">
