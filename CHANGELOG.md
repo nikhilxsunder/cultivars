@@ -9,10 +9,11 @@ listed under Changed.
 
 ## [Unreleased]
 
-### Changed
+### Fixed
 
-- `cultivars.multivariate.structural.heteroskedacity` is renamed to
-  `heteroskedasticity` (#389).
+- `PerturbationDSGE.loglikelihood` and `fit` with `filter="particle"`, and
+  `sample`, raise `SpecificationError` up front when `n_particles` is not a
+  positive integer (#437), and warn when it is 1.
 
 ## [1.0.0a7] - 2026-11-28
 
