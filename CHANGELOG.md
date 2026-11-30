@@ -9,6 +9,63 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-11-30
+
+Stable-channel republish of 1.0.0a8: the code is identical and only the
+version string differs. `pip install cultivars` resolves to it without
+`--pre`; pre-release installs keep resolving to 1.0.0a8. Relative to
+0.0.3 it carries everything listed under 1.0.0a7 and 1.0.0a8. There is
+no 0.0.4: the republish of 1.0.0a7 under that number was never
+published. The entries below are the parts an upgrade from 0.0.3 can
+notice; docs changes and internal clean-up are listed under 1.0.0a7 and
+1.0.0a8.
+
+### Changed
+
+- Data access is now a separate distribution, `cultivars-data` (import
+  name `cultivars_data`), pinned at `0.0.1`. `cultivars.data` is gone:
+  `from cultivars.data import economic` becomes
+  `from cultivars_data import economic`.
+- The engine pin moves from `cultivars-engine==0.0.3` to `0.0.5`. The
+  engine now has a warning hierarchy, `cultivars_engine.warnings`, which
+  holds `StabilityWarning` and `ExperimentalWarning`; neither is
+  importable from `cultivars_engine.exceptions` any longer. Its particle
+  filter and smoother accept a single particle. See the engine changelog
+  for 0.0.4 and 0.0.5.
+- `fedfred` is installed through `cultivars-data`, which also brings
+  `edgar-sec` and `toros`. `matplotlib` is no longer installed with
+  cultivars; install it to run the examples.
+- `cultivars.multivariate.structural.heteroskedacity` is renamed
+  `cultivars.multivariate.structural.heteroskedasticity` (#389). The
+  misspelled name is not kept as an alias.
+- `cultivars.exceptions`, `cultivars.summary` and `cultivars.typing` are
+  the `cultivars_engine` modules themselves, bound in
+  `cultivars/__init__.py`. `cultivars.exceptions.SpecificationError` and
+  `from cultivars import exceptions` work as before.
+  `from cultivars.exceptions import ...` raises `ModuleNotFoundError`,
+  and the same holds for `summary` and `typing`: import from
+  `cultivars_engine.exceptions`, `cultivars_engine.summary` and
+  `cultivars_engine.typing`.
+- John Bernardin joins Nikhil Sunder as maintainer and co-author. The
+  copyright notice, the package metadata and `CITATION.cff` name both.
+
+### Removed
+
+- `cultivars.data`.
+- The modules `cultivars/exceptions.py`, `cultivars/summary.py` and
+  `cultivars/typing.py`.
+- `cultivars.multivariate.structural.heteroskedacity`, renamed as above.
+
+### Fixed
+
+- `cultivars.diagnostics` imports its `stability` module and lists it in
+  `__all__` (#105).
+- `ShortRunSVAR.identify` and `MixedSVAR.identify` use the singular for a
+  count of one in the restriction sentence (#482).
+- `PerturbationDSGE.loglikelihood` and `fit` with `filter="particle"`, and
+  `sample`, raise `SpecificationError` up front when `n_particles` is not a
+  positive integer (#437), and warn when it is 1.
+
 ## [1.0.0a8] - 2026-11-29
 
 ### Changed
@@ -427,7 +484,9 @@ placeholder.
 
 - Initial file dump.
 
-[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...HEAD
+[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.5...HEAD
+[0.0.5]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.3...v0.0.5
+[1.0.0a8]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...v1.0.0a8
 [1.0.0a7]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7
 [0.0.3]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.2...v0.0.3
 [1.0.0a6]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a5...v1.0.0a6
