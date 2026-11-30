@@ -147,6 +147,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import numpy.typing as npt
 from cultivars_engine._core._matrices import _companion_matrix
+from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._mixins import (
     _ConvergenceMixin,
     _SummaryMixin,
@@ -865,7 +866,7 @@ class TVPSVARResult(_SummaryMixin, _ConvergenceMixin):
             shock ``j``, as of date ``t``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative or ``t`` out of
+            SpecificationError: If ``horizon`` is not a non-negative integer or ``t`` out of
                 range.
 
         Example:
@@ -886,10 +887,9 @@ class TVPSVARResult(_SummaryMixin, _ConvergenceMixin):
             True
             >>> svar.irf(-1, t=0)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be non-negative; got -1.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         stack = self.source.coefficients_at(t)
         k, p = len(self.names), self.source.order
         psi = np.empty((horizon + 1, k, k))

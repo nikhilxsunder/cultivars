@@ -136,7 +136,7 @@ from cultivars_engine._core._notes import (
     _UNIT_SHOCK_NOTE,
 )
 from cultivars_engine._core._protocols import ClosedSystemResult
-from cultivars_engine._core._validators import _validate_sign_patterns
+from cultivars_engine._core._validators import _validate_order, _validate_sign_patterns
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine._internals._models import _IdentificationModel
 from cultivars_engine.exceptions import SpecificationError
@@ -324,7 +324,7 @@ class SetIdentifiedSVARResult(_SummaryMixin):
             the box.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative.
+            SpecificationError: If ``horizon`` is not a non-negative integer.
             NumericalError: If no rotation column satisfies the restrictions
                 -- unreachable after a successful ``identify()``, which has
                 already evaluated the impact bounds.
@@ -359,10 +359,12 @@ class SetIdentifiedSVARResult(_SummaryMixin):
             True
             >>> sset.irf(-1)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be non-negative; got -1.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
+            >>> sset.irf(True)
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: horizon must be an integer; got True.
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         psi = self.source.ma_representation(horizon)
         loadings = np.einsum("hik,kl->hil", psi, self._factor)
         if cumulative:

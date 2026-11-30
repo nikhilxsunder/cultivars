@@ -136,10 +136,10 @@ from dataclasses import dataclass, field
 import numpy as np
 import numpy.typing as npt
 from cultivars_engine._core._types import Penalty
+from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._fits import _VectorSparseFit
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine._internals._models import _SparseVectorAutoRegressionModel
-from cultivars_engine.exceptions import SpecificationError
 from cultivars_engine.summary import SummaryTable
 
 __all__ = ["SparseVAR", "SparseVARResult"]
@@ -371,7 +371,7 @@ class SparseVARResult(_SummaryMixin):
             An array of shape ``(horizon + 1, k, k)`` with ``Psi_0 = I``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative.
+            SpecificationError: If ``horizon`` is not a non-negative integer.
 
         Example:
             >>> import numpy as np
@@ -387,10 +387,9 @@ class SparseVARResult(_SummaryMixin):
             True
             >>> res.ma_representation(-1)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be non-negative; got -1.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         k, p = self.k_endog, self.order
         psi = np.empty((horizon + 1, k, k))
         psi[0] = np.eye(k)
