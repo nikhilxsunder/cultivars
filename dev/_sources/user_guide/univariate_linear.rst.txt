@@ -580,7 +580,7 @@ Nuances and gotchas
 
   .. testcode::
 
-     from cultivars.exceptions import DimensionError
+     from cultivars_engine.exceptions import DimensionError
      try:
          css.compare(AR(y, order=3).fit())
      except DimensionError as err:

@@ -162,7 +162,7 @@ that is not 1%, 5% or 10% rather than interpolate:
 
 .. testcode::
 
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
 
    gls = dfgls(walk)
    print(gls.pvalue, gls.reject(alpha=0.05))
@@ -1096,7 +1096,7 @@ yourself:
 
 .. testcode::
 
-   from cultivars.exceptions import DimensionError
+   from cultivars_engine.exceptions import DimensionError
 
    long_fit = VAR(x, order=2, names=["x", "z"]).fit()
    try:

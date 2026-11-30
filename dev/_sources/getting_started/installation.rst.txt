@@ -64,8 +64,8 @@ through an extra:
 Install a pre-release
 ---------------------
 
-The default install resolves to 0.0.4, a stable-channel republish of
-1.0.0a7 with identical code. To get later pre-releases as they ship,
+The default install resolves to 0.0.5, a stable-channel republish of
+1.0.0a8 with identical code. To get later pre-releases as they ship,
 installers must be asked for them explicitly.
 
 .. tab-set::

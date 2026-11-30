@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T10:09:48+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T02:08:56+00:00" />
     <title>Architecture &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../_static/documentation_options.js?v=236b5726"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/architecture.23fdef11-9fb8-4357-84ed-8da064d8e044.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/architecture.c282b0da-a478-4b8f-91cb-96fb2a474465.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/architecture';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -108,7 +108,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-29"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -474,7 +474,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -916,7 +916,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1359,7 +1359,7 @@ construction. The message names the missing attribute, so you know
 which capability is absent rather than getting a traceback deep inside
 the computation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.html#module-cultivars.multivariate.large_dim.bayesian"><span class="nn">cultivars.multivariate.large_dim.bayesian</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a>
-<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
 
 <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><span class="n">bvar</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.fit.html#cultivars.multivariate.large_dim.bayesian.BVAR.fit" title="cultivars.multivariate.large_dim.bayesian.BVAR.fit"><span class="n">fit</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="k">try</span><span class="p">:</span>
@@ -1802,7 +1802,7 @@ brief.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1823,7 +1823,7 @@ brief.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1922,7 +1922,7 @@ brief.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-11-29 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T18:47:45+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T02:08:56+00:00" />
     <title>cultivars.experimental &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../../_static/documentation_options.js?v=236b5726"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.experimental.60c21df1-2716-48c7-904a-1fc99b42afc2.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.experimental.afe90c2e-310c-4b6d-90bc-f7e279387070.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.experimental';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -108,7 +108,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-29"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -474,7 +474,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -916,7 +916,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1614,10 +1614,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="cultivars.exceptions.html">cultivars.exceptions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="cultivars.exceptions.CultivarsError.html">exceptions.CultivarsError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cultivars.exceptions.DimensionError.html">exceptions.DimensionError</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cultivars.exceptions.ExperimentalWarning.html">exceptions.ExperimentalWarning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cultivars.exceptions.NumericalError.html">exceptions.NumericalError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cultivars.exceptions.SpecificationError.html">exceptions.SpecificationError</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cultivars.exceptions.StabilityWarning.html">exceptions.StabilityWarning</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="cultivars.typing.html">cultivars.typing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1744,7 +1742,7 @@ drift with a latent state.</p>
 <p>The warning is raised once, at import, and names its own class so
 that it can be silenced precisely:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/warnings.html#module-warnings"><span class="nn">warnings</span></a>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">ExperimentalWarning</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExperimentalWarning</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
 <span class="gp">... </span>    <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/warnings.html#warnings.simplefilter"><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span></a><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">ExperimentalWarning</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.experimental.spectral.html#module-cultivars.experimental.spectral"><span class="nn">cultivars.experimental.spectral</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.experimental.spectral.NSSDN.html#cultivars.experimental.spectral.NSSDN" title="ns_sdn.spectral_decomposition.NSSDN"><span class="n">NSSDN</span></a>
@@ -1870,7 +1868,7 @@ that it can be silenced precisely:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1891,7 +1889,7 @@ that it can be silenced precisely:</p>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1990,7 +1988,7 @@ that it can be silenced precisely:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-11-29 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

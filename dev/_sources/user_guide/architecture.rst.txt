@@ -180,7 +180,7 @@ the computation:
 .. testcode::
 
    from cultivars.multivariate.large_dim.bayesian import BVAR
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
 
    bvar = BVAR(y, order=1, names=names).fit(n_draws=200, seed=0)
    try:
