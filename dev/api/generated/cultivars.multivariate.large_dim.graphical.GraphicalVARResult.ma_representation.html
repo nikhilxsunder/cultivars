@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T18:19:07+00:00" />
     <title>GraphicalVARResult.ma_representation &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.graphical.GraphicalVARResult.ma_representation.b05ee5da-8b20-4f35-8847-9d54918bb4dd.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.graphical.GraphicalVARResult.ma_representation.7c3f3bd1-bd8b-42ab-81df-e4ba43532365.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.large_dim.graphical.GraphicalVARResult.ma_representation';</script>
@@ -1716,7 +1716,7 @@
 <h1>GraphicalVARResult.ma_representation<a class="headerlink" href="#graphicalvarresult-ma-representation" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="cultivars.multivariate.large_dim.graphical.GraphicalVARResult.ma_representation">
-<span class="sig-prename descclassname"><span class="pre">GraphicalVARResult.</span></span><span class="sig-name descname"><span class="pre">ma_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/large_dim/sparse.py#L360-L402"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.large_dim.graphical.GraphicalVARResult.ma_representation" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">GraphicalVARResult.</span></span><span class="sig-name descname"><span class="pre">ma_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/large_dim/sparse.py#L360-L401"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.large_dim.graphical.GraphicalVARResult.ma_representation" title="Link to this definition">#</a></dt>
 <dd><p>Moving-average matrices of the fitted system.</p>
 <p><span class="math notranslate nohighlight">\(\Psi_0 = I\)</span> and <span class="math notranslate nohighlight">\(\Psi_h = \sum_{i=1}^{\min(h, p)}
 A_i \Psi_{h-i}\)</span>, the response of <span class="math notranslate nohighlight">\(y_{t+h}\)</span> to a unit
@@ -1732,7 +1732,7 @@ reduced-form innovation at <span class="math notranslate nohighlight">\(t\)</spa
 <dd class="field-odd"><p>An array of shape <code class="docutils literal notranslate"><span class="pre">(horizon</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">k,</span> <span class="pre">k)</span></code> with <code class="docutils literal notranslate"><span class="pre">Psi_0</span> <span class="pre">=</span> <span class="pre">I</span></code>.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>SpecificationError</strong> – If <code class="docutils literal notranslate"><span class="pre">horizon</span></code> is negative.</p>
+<dd class="field-even"><p><strong>SpecificationError</strong> – If <code class="docutils literal notranslate"><span class="pre">horizon</span></code> is not a non-negative integer.</p>
 </dd>
 </dl>
 <div class="admonition-example admonition">
@@ -1750,7 +1750,7 @@ reduced-form innovation at <span class="math notranslate nohighlight">\(t\)</spa
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">res</span><span class="o">.</span><span class="n">ma_representation</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
-<span class="gr">cultivars_engine.exceptions.SpecificationError</span>: <span class="n">horizon must be non-negative; got -1.</span>
+<span class="gr">cultivars_engine.exceptions.SpecificationError</span>: <span class="n">horizon must be &gt;= 0; got -1.</span>
 </pre></div>
 </div>
 </div>

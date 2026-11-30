@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T18:19:07+00:00" />
     <title>QVARResult.ma_representation &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.nonlinear.quantile.QVARResult.ma_representation.53347465-3574-4d92-9f91-929f93119bf3.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.nonlinear.quantile.QVARResult.ma_representation.98d1fc3e-cf65-42f0-8850-a123e9968746.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.nonlinear.quantile.QVARResult.ma_representation';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -1714,7 +1714,7 @@
 <h1>QVARResult.ma_representation<a class="headerlink" href="#qvarresult-ma-representation" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="cultivars.multivariate.nonlinear.quantile.QVARResult.ma_representation">
-<span class="sig-prename descclassname"><span class="pre">QVARResult.</span></span><span class="sig-name descname"><span class="pre">ma_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantile</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/nonlinear/quantile.py#L530-L582"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.nonlinear.quantile.QVARResult.ma_representation" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">QVARResult.</span></span><span class="sig-name descname"><span class="pre">ma_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantile</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/nonlinear/quantile.py#L531-L582"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.nonlinear.quantile.QVARResult.ma_representation" title="Link to this definition">#</a></dt>
 <dd><p>Moving-average matrices of one level’s coefficient stack.</p>
 <p>The companion powers of <code class="docutils literal notranslate"><span class="pre">coefficients(quantile)</span></code> read back into
 <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">k)</span></code> blocks – the linear propagation the level’s system
@@ -1733,7 +1733,7 @@ would have if it were a law of motion.</p>
 <dd class="field-odd"><p>An array of shape <code class="docutils literal notranslate"><span class="pre">(horizon</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">k,</span> <span class="pre">k)</span></code> with <code class="docutils literal notranslate"><span class="pre">Psi_0</span> <span class="pre">=</span> <span class="pre">I</span></code>.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>SpecificationError</strong> – If <code class="docutils literal notranslate"><span class="pre">horizon</span></code> is negative or the level was
+<dd class="field-even"><p><strong>SpecificationError</strong> – If <code class="docutils literal notranslate"><span class="pre">horizon</span></code> is not a non-negative integer or the level was
     not estimated.</p>
 </dd>
 </dl>
@@ -1754,7 +1754,7 @@ would have if it were a law of motion.</p>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">res</span><span class="o">.</span><span class="n">ma_representation</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">quantile</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
-<span class="gr">cultivars_engine.exceptions.SpecificationError</span>: <span class="n">horizon must be non-negative; got -1.</span>
+<span class="gr">cultivars_engine.exceptions.SpecificationError</span>: <span class="n">horizon must be &gt;= 0; got -1.</span>
 </pre></div>
 </div>
 </div>
