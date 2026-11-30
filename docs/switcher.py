@@ -1,6 +1,6 @@
 # MIT License
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -45,6 +45,15 @@ Two commands::
 ``make preview`` (with a ``http://localhost:<port>/`` base). ``latest``
 prints the highest release tag without its ``v`` prefix, for scripts and
 shells; the deploy workflow does not need it.
+
+A tag is not proof that its documentation was published: a release can fail
+after the tag is pushed, and the oldest tags predate the per-version layout.
+``write --deployed FILE`` takes the directories actually present at the site
+root, one name per line, and leaves out every numbered release that has no
+directory there, so the menu never links to a page that does not exist. The
+deploy workflow passes the listing of the ``gh-pages`` branch; ``make
+preview`` passes nothing and lists every tag. The ``stable`` entry is kept
+either way, because its directory is built from ``main`` and not from a tag.
 
 Tags are read with ``git tag``; the checkout must have them (``fetch-depth: 0``
 or ``fetch-tags: true`` in CI). Only tags of the form ``v<PEP 440 version>``
@@ -102,12 +111,16 @@ def stable_release(releases: list[Release]) -> Release | None:
     return finals[0] if finals else releases[0]
 
 
-def entries(base_url: str, releases: list[Release]) -> list[dict[str, object]]:
+def entries(
+    base_url: str, releases: list[Release], deployed: set[str] | None = None
+) -> list[dict[str, object]]:
     """Build the switcher entries in display order.
 
     Before the first release there is no ``stable``; ``dev`` is then the
     preferred entry so the list stays valid and the theme has a canonical
-    version to point at.
+    version to point at. When ``deployed`` is given, a numbered release is
+    listed only if its label is in it; ``dev`` and ``stable`` are always
+    listed.
     """
     base = base_url.rstrip("/") + "/"
     dev: dict[str, object] = {"name": "dev", "version": "dev", "url": base + "dev/"}
@@ -127,9 +140,24 @@ def entries(base_url: str, releases: list[Release]) -> list[dict[str, object]]:
     rows.extend(
         {"name": r.label, "version": r.label, "url": f"{base}{r.label}/"}
         for r in releases
-        if r is not top
+        if r is not top and (deployed is None or r.label in deployed)
     )
     return rows
+
+
+def deployed_directories(listing: Path) -> set[str]:
+    """Read the names of the directories at the site root, one per line.
+
+    Blank lines and a trailing slash are ignored. A missing file is an error
+    rather than an empty set: an empty set would silently drop every numbered
+    release from the menu.
+    """
+    try:
+        text = listing.read_text(encoding="utf-8")
+    except OSError as error:
+        message = f"switcher: cannot read the deployed listing {listing}: {error}"
+        raise SystemExit(message) from error
+    return {line.strip().rstrip("/") for line in text.splitlines() if line.strip()}
 
 
 def validate(rows: list[dict[str, object]]) -> None:
@@ -153,6 +181,13 @@ def main(argv: list[str] | None = None) -> int:
     write = sub.add_parser("write", help="render switcher.json")
     write.add_argument("--base-url", required=True, help="site root, e.g. https://host/cultivars/")
     write.add_argument("--output", required=True, type=Path, help="where to write the JSON")
+    write.add_argument(
+        "--deployed",
+        type=Path,
+        default=None,
+        help="file naming the directories at the site root, one per line; "
+        "numbered releases without one are left out",
+    )
     sub.add_parser("latest", help="print the highest release tag without its v prefix")
     args = parser.parse_args(argv)
 
@@ -163,8 +198,19 @@ def main(argv: list[str] | None = None) -> int:
         print(releases[0].label)
         return 0
 
-    rows = entries(args.base_url, releases)
+    deployed = None if args.deployed is None else deployed_directories(args.deployed)
+    rows = entries(args.base_url, releases, deployed)
     validate(rows)
+    if deployed is not None:
+        listed = {row["version"] for row in rows}
+        top = stable_release(releases)
+        skipped = [r.label for r in releases if r is not top and r.label not in listed]
+        if skipped:
+            print(
+                f"switcher: left out {len(skipped)} tagged releases with no deployed "
+                f"directory: {', '.join(skipped)}",
+                file=sys.stderr,
+            )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
     print(f"switcher: wrote {len(rows)} entries to {args.output}")

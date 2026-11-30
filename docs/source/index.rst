@@ -49,7 +49,7 @@ Release status
 
    :bdg-warning:`API: stable in shape, not frozen` :bdg-secondary:`numerics: settling`
 
-   ``0.0.4`` is a stable-channel republish of ``1.0.0a7``: the code is
+   ``0.0.5`` is a stable-channel republish of ``1.0.0a8``: the code is
    identical, so a plain ``pip install cultivars`` resolves to it without
    ``--pre``. The model-fit-result pattern, the subpackage layout and the
    names of the public classes will not change before 1.0.0. Argument
@@ -360,7 +360,7 @@ DOI will be attached at the first stable release.
 .. parsed-literal::
 
    @software{sunder_cultivars,
-     author  = {Sunder, Nikhil},
+     author  = {Sunder, Nikhil and Bernardin, John},
      title   = {cultivars: research-grade time series econometrics for Python},
      year    = {2026},
      version = {\ |release|\ },

@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/structural/external_instruments.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -256,7 +256,7 @@ class ProxySVAR(_IdentificationModel[SVARResult]):
             cultivars_engine.exceptions.SpecificationError: unknown normalization variable 'q'; ...
         """
         super().__init__(result)
-        n = int(np.asarray(result.resid).shape[0])
+        n = result.resid.shape[0]
         z = np.asarray(instruments, dtype=np.float64)
         if z.ndim == 1:
             z = z[:, np.newaxis]
@@ -338,7 +338,7 @@ class ProxySVAR(_IdentificationModel[SVARResult]):
             Traceback (most recent call last):
             cultivars_engine.exceptions.NumericalError: the instrument has no first-stage ...
         """
-        resid = np.asarray(self.source.resid, dtype=np.float64)
+        resid = self.source.resid
         n = resid.shape[0]
         z = self._instruments
         m = self.k_instruments
@@ -357,7 +357,7 @@ class ProxySVAR(_IdentificationModel[SVARResult]):
         f_stat = (explained / m) / (residual / (n - m))
 
         relative = resid.T @ fitted / explained
-        sigma = np.asarray(self.source.sigma_u, dtype=np.float64)
+        sigma = self.source.sigma_u
         scale = float(relative @ np.linalg.solve(sigma, relative))
         column = (relative / np.sqrt(scale))[:, np.newaxis]
 

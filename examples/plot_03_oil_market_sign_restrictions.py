@@ -1,6 +1,6 @@
 # filepath: /examples/plot_03_oil_market_sign_restrictions.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -58,7 +58,7 @@ section says how.
 
 import matplotlib.pyplot as plt
 import numpy as np
-from cultivars.exceptions import SpecificationError
+from cultivars_engine.exceptions import SpecificationError
 
 from cultivars.multivariate.reduced_form.vector_autoregression import VAR
 from cultivars.multivariate.structural.set_identification import SetIdentifiedSVAR

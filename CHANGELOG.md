@@ -9,6 +9,75 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [1.0.0a8] - 2026-11-29
+
+### Changed
+
+- The engine pin moves to `cultivars-engine==0.0.5`. That release adds
+  `cultivars_engine.warnings`, moves `StabilityWarning` and
+  `ExperimentalWarning` into it, and lets the particle filter and
+  smoother run with a single particle; see its changelog.
+  `cultivars.experimental` imports `ExperimentalWarning` from its new
+  module.
+- `cultivars.multivariate.structural.heteroskedacity` is renamed
+  `cultivars.multivariate.structural.heteroskedasticity` (#389). The
+  misspelled name is not kept as an alias, so an import from the old
+  path raises `ModuleNotFoundError`. The user guide and example 4 use
+  the new path.
+- `cultivars.exceptions`, `cultivars.summary` and `cultivars.typing` are
+  the `cultivars_engine` modules themselves, bound in
+  `cultivars/__init__.py`, where each was a module of this package that
+  re-exported the engine's names. `cultivars.exceptions.SpecificationError`
+  and `from cultivars import exceptions` work as before and give the
+  same objects. `from cultivars.exceptions import ...` and
+  `import cultivars.exceptions` raise `ModuleNotFoundError`, and the
+  same holds for `summary` and `typing`: import from
+  `cultivars_engine.exceptions`, `cultivars_engine.summary` and
+  `cultivars_engine.typing`. The user guide and example 3 import the
+  exceptions from there.
+- John Bernardin joins Nikhil Sunder as maintainer and co-author. The
+  copyright notice names both in `LICENSE`, in every MIT file header and
+  in `__about__.__copyright__`; `__author__` and `__email__` list both;
+  and `pyproject.toml` gains a `maintainers` field.
+- `CITATION.cff` lists John Bernardin as second author, with his ORCID,
+  and the BibTeX entries in the README and on the documentation landing
+  page match it. The documentation's author, copyright line and
+  structured data name both authors, as does the author list of the
+  JOSS paper draft.
+- `.github/CODEOWNERS` assigns every path to both maintainers. The file
+  was empty.
+- Internal clean-up with no change in behavior: `ProxySVAR` drops
+  redundant `np.asarray` casts of its source result's `resid` and
+  `sigma_u` (#405, #518), and `TVPVARSV.fit` drops an unused
+  `# type: ignore[override]` (#257).
+
+### Removed
+
+- The modules `cultivars/exceptions.py`, `cultivars/summary.py` and
+  `cultivars/typing.py`.
+- `cultivars.multivariate.structural.heteroskedacity`, renamed as above.
+
+### Fixed
+
+- `PerturbationDSGE.loglikelihood` and `fit` with `filter="particle"`, and
+  `sample`, raise `SpecificationError` up front when `n_particles` is not a
+  positive integer (#437), and warn when it is 1.
+- The `# filepath:` header names the file it is in for five modules
+  where it named another (#376): `bayes/__init__.py`,
+  `multivariate/nonlinear/__init__.py`, `univariate/autoregression.py`,
+  `univariate/box_jenkins.py` and `univariate/regime_switching.py`.
+- `multivariate/reduced_form/__init__.py` and
+  `multivariate/regime_switching/__init__.py` carry the MIT header. They
+  had none.
+- Docs: the installation page and the landing page said that a plain
+  `pip install cultivars` resolves to 0.0.4. That stable-channel
+  republish of 1.0.0a7 was never published. The pages now name 0.0.5,
+  the republish of this release.
+- Docs: the version menu lists a numbered release only if its pages are
+  on the site. It listed every tag, so 1.0.0a1, 1.0.0a2, 1.0.0a5 and
+  0.0.1, which have no pages, were dead links, and a tag whose release
+  failed still appeared.
+
 ## [1.0.0a7] - 2026-11-28
 
 ### Changed

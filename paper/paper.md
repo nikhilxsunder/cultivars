@@ -14,10 +14,15 @@ authors:
     orcid: 0000-0000-0000-0000 # TODO: real ORCID
     corresponding: true
     affiliation: 1
+  - name: John Bernardin
+    orcid: 0009-0009-8157-2337
+    affiliation: 2 # TODO: set to 1 if also University of Miami
 affiliations:
   - name: University of Miami, United States
     index: 1
     ror: 02dgjyy92 # TODO: verify ROR id
+  - name: "TODO: affiliation for John Bernardin"
+    index: 2
 date: 11 October 2026 # TODO: set on submission
 bibliography: paper.bib
 ---

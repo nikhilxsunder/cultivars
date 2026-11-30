@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/nonlinear/time_varying.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -1220,7 +1220,7 @@ class TVPVARSV(TVPVAR):
 
     __slots__ = ()
 
-    def fit(  # type: ignore[override]
+    def fit(
         self,
         *,
         n_draws: int = 2000,

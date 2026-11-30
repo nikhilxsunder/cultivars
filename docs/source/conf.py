@@ -31,8 +31,8 @@ with open(_ROOT / "pyproject.toml", "rb") as _f:
 from cultivars.__about__ import __version__  # noqa: E402
 
 project: str = "cultivars"
-copyright: str = "2026, Nikhil Sunder"
-author: str = "Nikhil Sunder"
+copyright: str = "2026, Nikhil Sunder and John Bernardin"
+author: str = "Nikhil Sunder and John Bernardin"
 release: str = __version__
 version: str = ".".join(release.split(".")[:2])
 

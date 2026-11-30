@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/__about__.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -51,10 +51,10 @@ __description__ = (
     " identification, Bayesian and spectral methods."
 )
 __summary__ = "Research-grade time series econometrics."
-__version__ = "1.0.0a7"
-__copyright__ = "Copyright (c) 2026 Nikhil Sunder"
-__author__ = "Nikhil Sunder"
-__email__ = "nsunder724@gmail.com"
+__version__ = "1.0.0a8"
+__copyright__ = "Copyright (c) 2026 Nikhil Sunder and John Bernardin"
+__author__ = "Nikhil Sunder and John Bernardin"
+__email__ = "nsunder724@gmail.com, jbbernardin725@gmail.com"
 __license__ = "MIT"
 __repository__ = "https://github.com/nikhilxsunder/cultivars"
 __docs__ = "https://nikhilxsunder.github.io/cultivars"

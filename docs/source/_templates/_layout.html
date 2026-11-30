@@ -29,8 +29,14 @@ set clean_title = title | striptags | replace('"', '\\"') -%} {% block extrahead
         "isAccessibleForFree": true,
         "applicationCategory": "Econometrics",
         "keywords": "econometrics, time series, vector autoregression, structural VAR, state space, Bayesian, spectral analysis, forecasting",
-        "author": {"@id": "{{ site_url }}#author"},
-        "maintainer": {"@id": "{{ site_url }}#author"},
+        "author": [
+          {"@id": "{{ site_url }}#author"},
+          {"@id": "{{ site_url }}#author-jbbernardin"}
+        ],
+        "maintainer": [
+          {"@id": "{{ site_url }}#author"},
+          {"@id": "{{ site_url }}#author-jbbernardin"}
+        ],
         "downloadUrl": "https://pypi.org/project/cultivars/",
         "installUrl": "https://pypi.org/project/cultivars/",
         "softwareHelp": {"@id": "{{ site_url }}#website"},
@@ -50,6 +56,16 @@ set clean_title = title | striptags | replace('"', '\\"') -%} {% block extrahead
         "name": "Nikhil Sunder",
         "url": "https://github.com/nikhilxsunder",
         "sameAs": ["https://github.com/nikhilxsunder"]
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ site_url }}#author-jbbernardin",
+        "name": "John Bernardin",
+        "url": "https://github.com/jbbernardin",
+        "sameAs": [
+          "https://github.com/jbbernardin",
+          "https://orcid.org/0009-0009-8157-2337"
+        ]
       },
       {
         "@type": "WebSite",
@@ -77,7 +93,10 @@ set clean_title = title | striptags | replace('"', '\\"') -%} {% block extrahead
         "inLanguage": "en",
         "isPartOf": {"@id": "{{ site_url }}#website"},
         "about": {"@id": "{{ repo_url }}#software"},
-        "author": {"@id": "{{ site_url }}#author"},
+        "author": [
+          {"@id": "{{ site_url }}#author"},
+          {"@id": "{{ site_url }}#author-jbbernardin"}
+        ],
         "license": "https://opensource.org/license/mit",
         "version": "{{ release }}"{% if last_updated %},
         "dateModified": "{{ last_updated }}"{% endif %}{% if pagename != 'index' %},

@@ -536,7 +536,7 @@ than pinning :math:`\lambda_2` itself:
 
 .. testcode::
 
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
 
    try:
        BVAR(y, order=2, prior=MinnesotaPrior()).fit(n_draws=10)
