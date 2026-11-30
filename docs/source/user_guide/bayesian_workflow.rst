@@ -496,7 +496,7 @@ why the example fitted on a common sample:
 
 .. testcode::
 
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
 
    naive = BVAR(y, order=1).fit(n_draws=200, seed=0)
    try:

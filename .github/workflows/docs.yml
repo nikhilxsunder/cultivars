@@ -116,8 +116,13 @@ jobs:
           set -euo pipefail
           mkdir -p site-root
           cp docs/root/index.html docs/root/robots.txt site-root/
+          # The menu lists a release only if its directory is on the site:
+          # a tag whose release or docs build failed has none.
+          git fetch --quiet origin "+refs/heads/gh-pages:refs/remotes/origin/gh-pages"
+          git ls-tree -d --name-only origin/gh-pages > "${RUNNER_TEMP}/deployed.txt"
           uv run --no-sync python docs/switcher.py write \
-            --base-url "${DOCS_BASE_URL}" --output site-root/switcher.json
+            --base-url "${DOCS_BASE_URL}" --output site-root/switcher.json \
+            --deployed "${RUNNER_TEMP}/deployed.txt"
           echo "${INDEXNOW_KEY}" > "site-root/${INDEXNOW_KEY}.txt"
       - name: Deploy root
         uses: peaceiris/actions-gh-pages@v3

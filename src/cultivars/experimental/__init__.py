@@ -27,7 +27,7 @@ from a recent paper can be used, tested against its published results,
 and criticized before it earns that promise, and the price of that is
 that anything here may change or disappear in any minor release.
 Importing the package says so once, through
-:class:`~cultivars.exceptions.ExperimentalWarning`; filter that warning
+:class:`~cultivars_engine.warnings.ExperimentalWarning`; filter that warning
 with :mod:`warnings` if you have read this page and accept the terms.
 
 The rules a model here follows. It is not imported by the top-level
@@ -64,7 +64,7 @@ Example:
     that it can be silenced precisely:
 
     >>> import warnings
-    >>> from cultivars.exceptions import ExperimentalWarning
+    >>> from cultivars_engine.warnings import ExperimentalWarning
     >>> with warnings.catch_warnings():
     ...     warnings.simplefilter("ignore", ExperimentalWarning)
     ...     from cultivars.experimental.spectral import NSSDN
@@ -76,7 +76,7 @@ from __future__ import annotations
 
 import warnings
 
-from cultivars_engine.exceptions import ExperimentalWarning
+from cultivars_engine.warnings import ExperimentalWarning
 
 from . import spectral
 

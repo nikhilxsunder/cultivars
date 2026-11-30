@@ -2,7 +2,7 @@
 
 This document states what cultivars intends to do, and what it does not intend to do, over the next year. Releases are gated on exit criteria, not dates. Issue-level tracking lives in the [GitHub milestones](https://github.com/nikhilxsunder/cultivars/milestones); this file is the summary those milestones roll up to.
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 ## Status
 
@@ -10,7 +10,7 @@ Last updated: 2026-11-28
 | ------- | -------------------------------------------------------------------- | ------------------- |
 | 1.0.0a1 | First public prerelease: the full model surface                      | Released 2026-09-22 |
 | 1.0.0a6 | The numerical engine split out as `cultivars-engine`                 | Released 2026-11-24 |
-| 1.0.0a7 | Data access split out as `cultivars-data`                            | In progress         |
+| 1.0.0a7 | Data access split out as `cultivars-data`                            | Released 2026-11-28 |
 | 1.0.0b1 | Validated core: tests, reference fixtures, doctests, narrative docs  | In progress         |
 | 1.0.0   | Stable: API guarantee on the validated core                          | Planned             |
 | 1.1.0b1 | Pluggable compute engines: MLX and CuPy behind a versioned contract  | Planned             |

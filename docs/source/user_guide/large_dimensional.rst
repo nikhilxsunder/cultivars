@@ -521,7 +521,7 @@ network, fit the point-estimate path with the same prior:
 .. testcode::
 
    from cultivars.bayes.priors import NormalInverseWishartPrior
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
    from cultivars.multivariate.large_dim.bayesian import BVAR
    from cultivars.multivariate.reduced_form.vector_autoregression import VAR
 

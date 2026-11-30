@@ -194,7 +194,7 @@ In practice:
 
 .. testcode::
 
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
    from cultivars.multivariate.large_dim.bayesian import BVAR
 
    bvar = BVAR(y, order=1, names=("rate", "output")).fit()
@@ -833,7 +833,7 @@ positive and that anchors the first stage (default: the first variable).
 
 .. testcode::
 
-   from cultivars.exceptions import DimensionError
+   from cultivars_engine.exceptions import DimensionError
    from cultivars.multivariate.structural.external_instruments import ProxySVAR
 
    rng = np.random.default_rng(7)

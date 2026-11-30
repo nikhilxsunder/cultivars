@@ -9,8 +9,16 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [1.0.0a8] - 2026-11-29
+
 ### Changed
 
+- The engine pin moves to `cultivars-engine==0.0.5`. That release adds
+  `cultivars_engine.warnings`, moves `StabilityWarning` and
+  `ExperimentalWarning` into it, and lets the particle filter and
+  smoother run with a single particle; see its changelog.
+  `cultivars.experimental` imports `ExperimentalWarning` from its new
+  module.
 - `cultivars.multivariate.structural.heteroskedacity` is renamed
   `cultivars.multivariate.structural.heteroskedasticity` (#389). The
   misspelled name is not kept as an alias, so an import from the old
@@ -25,7 +33,8 @@ listed under Changed.
   `import cultivars.exceptions` raise `ModuleNotFoundError`, and the
   same holds for `summary` and `typing`: import from
   `cultivars_engine.exceptions`, `cultivars_engine.summary` and
-  `cultivars_engine.typing`.
+  `cultivars_engine.typing`. The user guide and example 3 import the
+  exceptions from there.
 - John Bernardin joins Nikhil Sunder as maintainer and co-author. The
   copyright notice names both in `LICENSE`, in every MIT file header and
   in `__about__.__copyright__`; `__author__` and `__email__` list both;
@@ -60,6 +69,14 @@ listed under Changed.
 - `multivariate/reduced_form/__init__.py` and
   `multivariate/regime_switching/__init__.py` carry the MIT header. They
   had none.
+- Docs: the installation page and the landing page said that a plain
+  `pip install cultivars` resolves to 0.0.4. That stable-channel
+  republish of 1.0.0a7 was never published. The pages now name 0.0.5,
+  the republish of this release.
+- Docs: the version menu lists a numbered release only if its pages are
+  on the site. It listed every tag, so 1.0.0a1, 1.0.0a2, 1.0.0a5 and
+  0.0.1, which have no pages, were dead links, and a tag whose release
+  failed still appeared.
 
 ## [1.0.0a7] - 2026-11-28
 

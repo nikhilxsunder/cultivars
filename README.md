@@ -15,7 +15,7 @@
 | **Usage**            | [![PyPI Downloads](https://static.pepy.tech/badge/cultivars)](https://pepy.tech/projects/cultivars)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | **Research / Index** | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23028870.svg)](https://doi.org/10.5281/zenodo.23028870)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
-> **Pre-release.** cultivars is at `1.0.0a7`. The modelling surface is complete and tested; the public API is settling toward `1.0.0` and module paths may still move between alphas. Install with `--pre` and pin the exact version in anything that must not change under you.
+> **Pre-release.** cultivars is at `1.0.0a8`. The modelling surface is complete and tested; the public API is settling toward `1.0.0` and module paths may still move between alphas. Install with `--pre` and pin the exact version in anything that must not change under you.
 
 ## Used by & Featured In
 
@@ -76,7 +76,7 @@ With `uv`:
 uv add --prerelease allow cultivars
 ```
 
-For a reproducible research environment, pin the alpha explicitly: `cultivars==1.0.0a7`. A conda-forge package will follow the first stable release.
+For a reproducible research environment, pin the alpha explicitly: `cultivars==1.0.0a8`. A conda-forge package will follow the first stable release.
 
 ## Quick start
 
