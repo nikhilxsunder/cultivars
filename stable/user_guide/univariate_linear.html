@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-10-13T21:01:40+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
     <title>Univariate linear models &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../_static/documentation_options.js?v=236b5726"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/univariate_linear.733310f4-59f7-4fa3-a7b6-18f54c47058b.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/univariate_linear.77008810-89ab-476c-bd13-318c8d920c47.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/univariate_linear';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-10-13"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1282,7 +1282,7 @@ terms alone.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">trend</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">"n"</span></code> (none), <code class="docutils literal notranslate"><span class="pre">"c"</span></code> (constant, default) or <code class="docutils literal notranslate"><span class="pre">"ct"</span></code> (constant and
 linear trend). <code class="docutils literal notranslate"><span class="pre">"ct"</span></code> is available under CSS only; combining it
 with <code class="docutils literal notranslate"><span class="pre">method="exact"</span></code> raises
-<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a> at construction.</p>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code> at construction.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">method</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">"css"</span></code> (OLS, <span class="math notranslate nohighlight">\(n - p\)</span> observations) or <code class="docutils literal notranslate"><span class="pre">"exact"</span></code> (exact ML,
 <span class="math notranslate nohighlight">\(n\)</span> observations).</p>
@@ -1583,7 +1583,7 @@ when the component is absent), plus <code class="docutils literal notranslate"><
 <li><p>Smoothed paths <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">level_std</span></code>, <code class="docutils literal notranslate"><span class="pre">slope</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle</span></code>,
 <code class="docutils literal notranslate"><span class="pre">seasonal</span></code>, <code class="docutils literal notranslate"><span class="pre">signal</span></code> (everything but the irregular) and
 <code class="docutils literal notranslate"><span class="pre">irregular</span></code>. Asking for a component the specification lacks raises
-<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>.</p></li>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">forecast(steps)</span></code> returning a <code class="docutils literal notranslate"><span class="pre">(mean,</span> <span class="pre">std)</span></code> pair of arrays; the
 standard errors include state uncertainty and the irregular, not
 parameter uncertainty.</p></li>
@@ -1601,7 +1601,7 @@ not from the diffuse prior.</p></li>
 <p>Every result on this page shares one comparison surface.
 <code class="docutils literal notranslate"><span class="pre">information_criteria</span></code> is a named tuple <code class="docutils literal notranslate"><span class="pre">(aic,</span> <span class="pre">bic,</span> <span class="pre">hqic)</span></code> computed
 from <code class="docutils literal notranslate"><span class="pre">llf</span></code>, <code class="docutils literal notranslate"><span class="pre">nobs</span></code> and <code class="docutils literal notranslate"><span class="pre">n_params</span></code>. <code class="docutils literal notranslate"><span class="pre">compare(*others,</span>
-<span class="pre">criterion="aic")</span></code> returns a ranked <a class="reference internal" href="../api/generated/cultivars.summary.SummaryTable.html#cultivars.summary.SummaryTable" title="cultivars.summary.SummaryTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">SummaryTable</span></code></a>
+<span class="pre">criterion="aic")</span></code> returns a ranked <code class="xref py py-class docutils literal notranslate"><span class="pre">SummaryTable</span></code>
 (columns <code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">llf</span></code>, <code class="docutils literal notranslate"><span class="pre">k</span></code>, the criterion and its gap to the
 best); there are deliberately no <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> / <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> operators.
 <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test(unrestricted)</span></code> treats the caller as the
@@ -1731,10 +1731,10 @@ errors, t-statistics or confidence intervals; each summary says
 shorten it; the exact likelihood uses every differenced observation),
 <span class="math notranslate nohighlight">\(n\)</span> for ARFIMA and <code class="docutils literal notranslate"><span class="pre">UnobservedComponents</span></code>. <code class="docutils literal notranslate"><span class="pre">compare</span></code> and
 <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test</span></code> raise
-<a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> on differing <code class="docutils literal notranslate"><span class="pre">nobs</span></code>, so
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code> on differing <code class="docutils literal notranslate"><span class="pre">nobs</span></code>, so
 AR orders fitted by CSS cannot be ranked against each other: use
 <code class="docutils literal notranslate"><span class="pre">method="exact"</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">css</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">AR</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">())</span>
 <span class="k">except</span> <span class="n">DimensionError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
@@ -1820,7 +1820,7 @@ samples; keep <code class="docutils literal notranslate"><span class="pre">order
 A result with regressors refuses <code class="docutils literal notranslate"><span class="pre">simulate</span></code>.</p></li>
 <li><p><strong>Linear trend under exact ML is refused.</strong>
 <code class="docutils literal notranslate"><span class="pre">AR(y,</span> <span class="pre">order=p,</span> <span class="pre">trend="ct",</span> <span class="pre">method="exact")</span></code> raises
-<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>.</p></li>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>.</p></li>
 <li><p><strong>Unobserved-components likelihoods are approximate-diffuse.</strong> <code class="docutils literal notranslate"><span class="pre">llf</span></code>
 is comparable across specifications on one sample, not with software
 that uses an exact-diffuse initialization. The result has no <code class="docutils literal notranslate"><span class="pre">params</span></code>
@@ -1982,7 +1982,7 @@ unobserved components.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -2003,7 +2003,7 @@ unobserved components.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -2094,7 +2094,7 @@ unobserved components.</p></li>
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
@@ -2102,7 +2102,7 @@ unobserved components.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-10-13 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

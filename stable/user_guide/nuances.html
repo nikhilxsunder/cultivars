@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../_static/documentation_options.js?v=236b5726"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/nuances.09138717-fb2b-407f-be09-d391b8956a80.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/nuances.ddb52967-ecc4-44ef-b1f5-08b6ac321bde.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/nuances';</script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1200,7 +1200,7 @@ the original positions. Drop the first <code class="docutils literal notranslate
 attaching them. See <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a>.</p>
 <p><strong>Comparisons need a common sample.</strong> <code class="docutils literal notranslate"><span class="pre">compare</span></code> and
 <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test</span></code> raise
-<a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> when two results have
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code> when two results have
 different <code class="docutils literal notranslate"><span class="pre">nobs</span></code>, as a VAR(1) and a VAR(2) on the same data do. Trim
 the data so both effective samples coincide. See <a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics and specification testing</span></a>.</p>
 <p><strong>Missing values are refused, not dropped.</strong> Only the state-space
@@ -1290,10 +1290,10 @@ attempt budget runs out with some but not all draws accepted, the result
 holds fewer draws and no warning is raised. Check <code class="docutils literal notranslate"><span class="pre">n_accepted</span></code> and
 <code class="docutils literal notranslate"><span class="pre">acceptance_rate</span></code> on the result. When no draw is
 accepted the sampler raises
-<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>. The remedies are to
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>. The remedies are to
 shorten the horizons, loosen a sign or raise <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code>.
 <code class="docutils literal notranslate"><span class="pre">SetIdentifiedSVAR</span></code> signals an empty set with
-<a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a> instead.</p>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code> instead.</p>
 <p><strong>Narrative events are indexed on the effective sample.</strong> Subtract the
 VAR order from the raw position of the event date. See
 <a class="reference internal" href="structural_identification.html"><span class="doc">Structural identification</span></a>.</p>
@@ -1573,7 +1573,7 @@ report anything not listed here.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1594,7 +1594,7 @@ report anything not listed here.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1685,7 +1685,7 @@ report anything not listed here.</p></li>
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
@@ -1693,7 +1693,7 @@ report anything not listed here.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-11-24 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-24 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

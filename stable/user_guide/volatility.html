@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-10-13T21:01:40+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
     <title>Volatility models &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../_static/documentation_options.js?v=236b5726"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/volatility.5d615ba5-d122-4bfc-a8fe-ebc95b09d6e9.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/volatility.195b6ebd-9cb4-4137-9fdc-fb9225aa3fa1.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/volatility';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-10-13"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1707,9 +1707,9 @@ applies the mean on top; <code class="docutils literal notranslate"><span class=
 <code class="docutils literal notranslate"><span class="pre">SVResult.simulate</span></code> and <code class="docutils literal notranslate"><span class="pre">SVPosterior.simulate</span></code> start the log variance
 from its stationary law. <code class="docutils literal notranslate"><span class="pre">FIGARCHResult.simulate</span></code> (and the ARMA
 variant) always raises
-<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>, because no finite
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>, because no finite
 burn-in makes a long-memory variance forget its start.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
 
 <span class="n">sim</span> <span class="o">=</span> <span class="n">garch</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#round"><span class="nb">round</span></a><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">var</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
@@ -1789,7 +1789,7 @@ front with an AR mean (<code class="docutils literal notranslate"><span class="p
 and <span class="math notranslate nohighlight">\(n\)</span> otherwise; <code class="docutils literal notranslate"><span class="pre">conditional_variance</span></code>, <code class="docutils literal notranslate"><span class="pre">resid</span></code> and
 <code class="docutils literal notranslate"><span class="pre">fittedvalues</span></code> are aligned with the last <code class="docutils literal notranslate"><span class="pre">nobs</span></code> observations, and
 <code class="docutils literal notranslate"><span class="pre">compare</span></code> refuses to rank fits with different <code class="docutils literal notranslate"><span class="pre">nobs</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">garch</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">DimensionError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
@@ -1981,7 +1981,7 @@ checks for the SV posteriors.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -2002,7 +2002,7 @@ checks for the SV posteriors.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -2093,7 +2093,7 @@ checks for the SV posteriors.</p></li>
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
@@ -2101,7 +2101,7 @@ checks for the SV posteriors.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-10-13 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

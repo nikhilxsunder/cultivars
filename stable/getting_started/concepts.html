@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-28T14:33:32+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
     <title>Core concepts &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../_static/documentation_options.js?v=236b5726"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/concepts.0b5e78dd-5c4c-46b2-83ef-74836691a6e0.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/concepts.af73d915-b216-4188-af58-598184a5135f.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/concepts';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -108,7 +108,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-28"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -474,7 +474,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -916,7 +916,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1182,7 +1182,7 @@ exactly as it was.</p>
 </section>
 <section id="summaries-state-their-assumptions">
 <h2>Summaries state their assumptions<a class="headerlink" href="#summaries-state-their-assumptions" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">summary()</span></code> returns a <a class="reference internal" href="../api/generated/cultivars.summary.SummaryTable.html#cultivars.summary.SummaryTable" title="cultivars.summary.SummaryTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">SummaryTable</span></code></a>, a
+<p><code class="docutils literal notranslate"><span class="pre">summary()</span></code> returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">SummaryTable</span></code>, a
 record with four parts:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">title</span></code>: the specification;</p></li>
@@ -1283,7 +1283,7 @@ dataframe are not read, and without <code class="docutils literal notranslate"><
 to per-observation output, pass them when exporting, for example
 <code class="docutils literal notranslate"><span class="pre">result.to_pandas(index=dates)</span></code>.</p></li>
 <li><p><strong>Missing values.</strong> Non-finite values are refused with a
-<a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a> rather than dropped or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code> rather than dropped or
 filled silently. Handle gaps before fitting, so that the choice is
 yours and visible.</p></li>
 </ul>
@@ -1299,7 +1299,7 @@ seed in anything you intend to publish.</p>
 <section id="when-something-is-wrong">
 <h2>When something is wrong<a class="headerlink" href="#when-something-is-wrong" title="Link to this heading">#</a></h2>
 <p>Every error cultivars raises on purpose derives from
-<a class="reference internal" href="../api/generated/cultivars.exceptions.CultivarsError.html#cultivars.exceptions.CultivarsError" title="cultivars.exceptions.CultivarsError"><code class="xref py py-class docutils literal notranslate"><span class="pre">CultivarsError</span></code></a>. The class tells you what
+<code class="xref py py-class docutils literal notranslate"><span class="pre">CultivarsError</span></code>. The class tells you what
 to fix, and the message names the argument and the values it accepts:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
@@ -1314,17 +1314,17 @@ to fix, and the message names the argument and the values it accepts:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a></p></td>
+<tr class="row-even"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
 <td><p>An input has the wrong shape, rank or length.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
 <td><p>An option is outside its allowed values, an order is too small,
 the sample is too short for what was asked, or a set of
 restrictions cannot be satisfied.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a></p></td>
+<tr class="row-even"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code></p></td>
 <td><p>The arithmetic fails: non-finite data, a covariance that is not
 positive semidefinite, a singular system.</p></td>
@@ -1332,7 +1332,7 @@ positive semidefinite, a singular system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">CultivarsError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">CultivarsError</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="n">ARIMA</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
@@ -1493,7 +1493,7 @@ is listed in the <a class="reference internal" href="../project/release_notes.ht
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1514,7 +1514,7 @@ is listed in the <a class="reference internal" href="../project/release_notes.ht
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1605,7 +1605,7 @@ is listed in the <a class="reference internal" href="../project/release_notes.ht
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
@@ -1613,7 +1613,7 @@ is listed in the <a class="reference internal" href="../project/release_notes.ht
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-11-28 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

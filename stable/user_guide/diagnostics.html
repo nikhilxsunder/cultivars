@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-10-13T21:01:40+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
     <title>Diagnostics and specification testing &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="../_static/documentation_options.js?v=236b5726"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/diagnostics.886b9048-713c-4e64-8fd8-b640fd56cc9b.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/diagnostics.ccaeaef2-4013-453d-a573-022c7cb11ce1.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/diagnostics';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-10-13"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1302,7 +1302,7 @@ diagnostics (see <a class="reference internal" href="bayesian_workflow.html"><sp
 <a class="reference internal" href="../api/generated/cultivars.diagnostics.hypothesis.HypothesisTest.html#cultivars.diagnostics.hypothesis.HypothesisTest" title="cultivars.diagnostics.hypothesis.HypothesisTest"><code class="xref py py-class docutils literal notranslate"><span class="pre">HypothesisTest</span></code></a>, which holds
 two fields, <code class="docutils literal notranslate"><span class="pre">statistic</span></code> and <code class="docutils literal notranslate"><span class="pre">pvalue</span></code> (possibly <code class="docutils literal notranslate"><span class="pre">None</span></code>), and two
 methods: <code class="docutils literal notranslate"><span class="pre">reject(*,</span> <span class="pre">alpha=0.05)</span></code> and <code class="docutils literal notranslate"><span class="pre">summary()</span></code>. <code class="docutils literal notranslate"><span class="pre">summary()</span></code>
-returns a <a class="reference internal" href="../api/generated/cultivars.summary.SummaryTable.html#cultivars.summary.SummaryTable" title="cultivars.summary.SummaryTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">SummaryTable</span></code></a> (<code class="docutils literal notranslate"><span class="pre">to_text</span></code>,
+returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">SummaryTable</span></code> (<code class="docutils literal notranslate"><span class="pre">to_text</span></code>,
 <code class="docutils literal notranslate"><span class="pre">to_pandas</span></code>, <code class="docutils literal notranslate"><span class="pre">to_polars</span></code>); <code class="docutils literal notranslate"><span class="pre">print(record)</span></code> renders that table and
 <code class="docutils literal notranslate"><span class="pre">repr(record)</span></code> is a one-line verdict. A study that collects a dozen
 verdicts therefore holds one kind of object.</p>
@@ -1346,7 +1346,7 @@ False False
 <p>A record known only through three tabulated critical values has
 <code class="docutils literal notranslate"><span class="pre">pvalue=None</span></code>. Its <code class="docutils literal notranslate"><span class="pre">reject</span></code> reads the table, and refuses any level
 that is not 1%, 5% or 10% rather than interpolate:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
 
 <span class="n">gls</span> <span class="o">=</span> <span class="n">dfgls</span><span class="p">(</span><span class="n">walk</span><span class="p">)</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">gls</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">gls</span><span class="o">.</span><span class="n">reject</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">))</span>
@@ -2278,7 +2278,7 @@ WaldTest(statistic=5.4301, df=1, pvalue=0.01979, reject at 5%: 'z does not Grang
 <p>A likelihood-ratio test across lag orders needs the shorter model
 estimated on the longer model’s sample; drop the leading observations
 yourself:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions"><span class="nn">cultivars.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
 
 <span class="n">long_fit</span> <span class="o">=</span> <span class="n">VAR</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="k">try</span><span class="p">:</span>
@@ -2678,7 +2678,7 @@ these tests choose between.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -2699,7 +2699,7 @@ these tests choose between.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -2790,7 +2790,7 @@ these tests choose between.</p></li>
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
@@ -2798,7 +2798,7 @@ these tests choose between.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-10-13 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

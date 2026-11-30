@@ -559,7 +559,7 @@ burn-in makes a long-memory variance forget its start.
 
 .. testcode::
 
-   from cultivars.exceptions import SpecificationError
+   from cultivars_engine.exceptions import SpecificationError
 
    sim = garch.simulate(20000, seed=0)
    print(sim.shape, round(sim.var(), 2))
@@ -640,7 +640,7 @@ Nuances and gotchas
 
   .. testcode::
 
-     from cultivars.exceptions import DimensionError
+     from cultivars_engine.exceptions import DimensionError
      try:
          garch.compare(plain)
      except DimensionError as err:

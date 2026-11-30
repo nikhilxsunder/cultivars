@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-28T16:32:54+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T14:17:57+00:00" />
     <title>cultivars &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=cb71f4e4"></script>
+    <script src="_static/documentation_options.js?v=236b5726"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="_static/tippy/index.a1814ce7-4a0f-4efd-b056-356ae84c00be.js"></script>
+    <script defer="defer" src="_static/tippy/index.0c910d96-a4c4-4ab5-9c4c-abf25dc5ff3f.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -107,7 +107,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-28"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -473,7 +473,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -917,7 +917,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
         >Engine reference</a
       >
     </li>
@@ -1128,9 +1128,9 @@ API reference</div>
 <section id="release-status">
 <h2>Release status<a class="headerlink" href="#release-status" title="Link to this heading">#</a></h2>
 <div class="warning admonition">
-<p class="admonition-title">cultivars 1.0.0a7 is an early release</p>
+<p class="admonition-title">cultivars 1.0.0a8 is an early release</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API: stable in shape, not frozen</span> <span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">numerics: settling</span></p>
-<p><code class="docutils literal notranslate"><span class="pre">0.0.4</span></code> is a stable-channel republish of <code class="docutils literal notranslate"><span class="pre">1.0.0a7</span></code>: the code is
+<p><code class="docutils literal notranslate"><span class="pre">0.0.5</span></code> is a stable-channel republish of <code class="docutils literal notranslate"><span class="pre">1.0.0a8</span></code>: the code is
 identical, so a plain <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">cultivars</span></code> resolves to it without
 <code class="docutils literal notranslate"><span class="pre">--pre</span></code>. The model-fit-result pattern, the subpackage layout and the
 names of the public classes will not change before 1.0.0. Argument
@@ -1138,7 +1138,7 @@ names, result fields and summary wording may still be renamed; each
 rename is listed in the <a class="reference internal" href="project/release_notes.html"><span class="doc">release notes</span></a>.
 The public API freezes at <code class="docutils literal notranslate"><span class="pre">1.0.0b1</span></code>, after which only fixes land.
 Pin the exact version in anything that must not move:</p>
-<pre class="literal-block">pip install "cultivars==1.0.0a7"</pre>
+<pre class="literal-block">pip install "cultivars==1.0.0a8"</pre>
 </div>
 </section>
 <section id="install">
@@ -1420,11 +1420,11 @@ are anything <a class="reference external" href="https://numpy.org/doc/stable/re
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Refusals, not silent failure</div>
-<p class="sd-card-text">Malformed shapes raise <a class="reference internal" href="api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a>,
+<p class="sd-card-text">Malformed shapes raise <code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code>,
 inconsistent specifications
-<a class="reference internal" href="api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>, and estimators
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>, and estimators
 that cannot certify their answer
-<a class="reference internal" href="api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a>, each with the numbers
+<code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code>, each with the numbers
 that triggered it.</p>
 </div>
 </div>
@@ -1461,10 +1461,10 @@ numerics are explained.</p>
 <p>If cultivars contributes to published work, cite the software; a Zenodo
 DOI will be attached at the first stable release.</p>
 <pre class="literal-block">@software{sunder_cultivars,
-  author  = {Sunder, Nikhil},
+  author  = {Sunder, Nikhil and Bernardin, John},
   title   = {cultivars: research-grade time series econometrics for Python},
   year    = {2026},
-  version = {1.0.0a7},
+  version = {1.0.0a8},
   url     = {<a class="github reference external" href="https://github.com/nikhilxsunder/cultivars">nikhilxsunder/cultivars</a>},
   license = {MIT}
 }</pre>
@@ -1592,7 +1592,7 @@ a form GitHub and Zenodo read directly.</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.4/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1613,7 +1613,7 @@ a form GitHub and Zenodo read directly.</p>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a7</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a8</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1704,7 +1704,7 @@ a form GitHub and Zenodo read directly.</p>
 
       <div class="cv-footer__legal">
         <p>
-          &copy; 2026, Nikhil Sunder. Released under the
+          &copy; 2026, Nikhil Sunder and John Bernardin. Released under the
           <a href="https://github.com/nikhilxsunder/cultivars/blob/dev/LICENSE"
             >MIT License</a
           >. cultivars is an independent open-source project and is not
@@ -1712,7 +1712,7 @@ a form GitHub and Zenodo read directly.</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a7 &middot; updated 2026-11-28 &middot; built with
+          cultivars 1.0.0a8 &middot; updated 2026-11-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
