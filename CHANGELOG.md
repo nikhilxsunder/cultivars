@@ -9,6 +9,12 @@ listed under Changed.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ARMAGARCHResult._summary_table` now gates the half-life note on
+  `math.isfinite`, so non-stationary fits no longer print
+  `half-life inf periods` (#41).
+
 ## [0.0.5] - 2026-11-30
 
 Stable-channel republish of 1.0.0a8: the code is identical and only the

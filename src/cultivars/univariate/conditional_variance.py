@@ -155,6 +155,7 @@ Example:
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -1167,7 +1168,11 @@ class ARMAGARCHResult(GARCHResult, _StationarityMixin, _InvertibilityMixin):
         notes.append(
             f"Variance: persistence {self.persistence:.4f}, covariance stationary "
             f"{self.is_covariance_stationary}"
-            + (f", half-life {self.half_life:.2f} periods." if self.half_life else ".")
+            + (
+                f", half-life {self.half_life:.2f} periods."
+                if math.isfinite(self.half_life)
+                else "."
+            )
         )
         if self.unconditional_variance is not None:
             notes.append(f"Unconditional variance: {self.unconditional_variance:.6f}.")
