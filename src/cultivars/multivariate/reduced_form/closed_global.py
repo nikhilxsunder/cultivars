@@ -648,7 +648,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
             >>> mixed.exogeneity_table().metadata[1:3]
             (('Tested', '1'), ('Rejections', '0'))
             >>> mixed.exogeneity_table().notes[-1]
-            "Units fitted in levels and therefore untestable: ('unit1',)."
+            "Untestable units fitted in levels or at rank zero: ('unit1',)."
         """
         rows: list[tuple[str, ...]] = []
         skipped: list[str] = []
@@ -687,7 +687,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
                 "decomposition from this system should not be read as they stand.",
             )
         if skipped:
-            notes.append(f"Units fitted in levels and therefore untestable: {tuple(skipped)}.")
+            notes.append(f"Untestable units fitted in levels or at rank zero: {tuple(skipped)}.")
         return SummaryTable(
             title="Weak exogeneity of the foreign variables",
             metadata=(
