@@ -14,6 +14,16 @@ listed under Changed.
 - `ARMAGARCHResult._summary_table` now gates the half-life note on
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
+- A boolean or fractional `horizon` raises `SpecificationError` (#517).
+  The checks only compared it with its lower bound, so `True` could pass
+  as 1 and `2.5` was truncated or failed later with a `TypeError`. This
+  covers the impulse-response and moving-average methods of the
+  Bayesian, sparse, quantile, time-varying, functional-coefficient,
+  VARMA and set-identified SVAR results, `Spillover`,
+  `PerturbationDSGEResult.impulse_responses` and
+  `ForecastComparison.compute`. A horizon below the minimum now reads
+  `horizon must be >= 0; got -1.` or, where the minimum is 1,
+  `horizon must be >= 1; got 0.`
 
 ## [0.0.5] - 2026-11-30
 
