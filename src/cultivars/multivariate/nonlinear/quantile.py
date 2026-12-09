@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/nonlinear/quantile.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -133,6 +133,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import numpy.typing as npt
 from cultivars_engine._core._matrices import _companion_matrix
+from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._fits import _VectorQuantileFit
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine._internals._models import _QuantileVectorAutoRegressionModel
@@ -542,7 +543,7 @@ class QVARResult(_SummaryMixin):
             An array of shape ``(horizon + 1, k, k)`` with ``Psi_0 = I``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative or the level was
+            SpecificationError: If ``horizon`` is not a non-negative integer or the level was
                 not estimated.
 
         Example:
@@ -561,10 +562,9 @@ class QVARResult(_SummaryMixin):
             True
             >>> res.ma_representation(-1, quantile=0.5)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be non-negative; got -1.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         stack = self.coefficients(quantile)
         k, p = self.k_endog, self.order
         out = np.empty((horizon + 1, k, k))
@@ -606,7 +606,7 @@ class QVARResult(_SummaryMixin):
             perturbation of equation ``j``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative or the level was
+            SpecificationError: If ``horizon`` is not a non-negative integer or the level was
                 not estimated.
 
         Example:

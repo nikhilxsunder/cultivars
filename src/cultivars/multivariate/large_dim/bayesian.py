@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/large_dim/bayesian.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -98,6 +98,7 @@ import numpy as np
 import numpy.typing as npt
 from cultivars_engine._core._matrices import _companion_matrix
 from cultivars_engine._core._types import Trend
+from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._fits import _VectorConjugateFit
 from cultivars_engine._internals._mixins import (
     _ConvergenceMixin,
@@ -780,7 +781,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
             ``j``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative.
+            SpecificationError: If ``horizon`` is not a non-negative integer.
 
         Example:
             >>> import numpy as np
@@ -793,8 +794,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
             >>> np.allclose(draws[:, 0], np.eye(2))
             True
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         k, p, n_kept = self.k_endog, self.order, self.n_kept
         out = np.empty((n_kept, horizon + 1, k, k))
         for s in range(n_kept):
@@ -877,7 +877,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
             lower-triangular, when it is.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative.
+            SpecificationError: If ``horizon`` is not a non-negative integer.
 
         Warning:
             With ``orthogonalized=True`` the column order of ``endog`` is
@@ -982,7 +982,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
             ``i`` at lead ``h`` to shock ``j``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative.
+            SpecificationError: If ``horizon`` is not a non-negative integer.
 
         Example:
             >>> import numpy as np

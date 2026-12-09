@@ -207,7 +207,7 @@ to fix, and the message names the argument and the values it accepts:
 
 .. testcode::
 
-   from cultivars.exceptions import CultivarsError
+   from cultivars_engine.exceptions import CultivarsError
 
    try:
        ARIMA(y, order=(1, 1))

@@ -2,13 +2,15 @@
 
 This document states what cultivars intends to do, and what it does not intend to do, over the next year. Releases are gated on exit criteria, not dates. Issue-level tracking lives in the [GitHub milestones](https://github.com/nikhilxsunder/cultivars/milestones); this file is the summary those milestones roll up to.
 
-Last updated: 2026-10-01
+Last updated: 2026-11-29
 
 ## Status
 
 | Release | Theme                                                                | State               |
 | ------- | -------------------------------------------------------------------- | ------------------- |
 | 1.0.0a1 | First public prerelease: the full model surface                      | Released 2026-09-22 |
+| 1.0.0a6 | The numerical engine split out as `cultivars-engine`                 | Released 2026-11-24 |
+| 1.0.0a7 | Data access split out as `cultivars-data`                            | Released 2026-11-28 |
 | 1.0.0b1 | Validated core: tests, reference fixtures, doctests, narrative docs  | In progress         |
 | 1.0.0   | Stable: API guarantee on the validated core                          | Planned             |
 | 1.1.0b1 | Pluggable compute engines: MLX and CuPy behind a versioned contract  | Planned             |
@@ -19,9 +21,19 @@ Last updated: 2026-10-01
 
 1. **Validation before breadth.** No new model classes land until the 1.0 core is validated.
 2. **Correctness by comparison.** A model is stable only when it reproduces a reference implementation or a published table within a documented tolerance.
-3. **Two runtime dependencies.** numpy and scipy. Everything else, including accelerated engines and dataframe support, is optional.
+3. **A numerical core on numpy and scipy.** The models and the engine beneath them import nothing else. Data access is a separate distribution, `cultivars-data`, that installs with cultivars and that no model imports. Accelerated engines are optional plugins.
 4. **Scoped stability.** Semantic Versioning guarantees apply to the stable core. Everything else is marked experimental and may change in any minor release.
 5. **Criteria, not dates.** A release ships when its exit criteria are met.
+
+## Distributions
+
+cultivars ships as three distributions. This roadmap covers the public package; the other two have their own.
+
+| Distribution       | Role                                                                                           | Roadmap                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `cultivars`        | Public models, results and tests                                                               | This file                                                                                  |
+| `cultivars-engine` | The private numerical layers, pinned exactly by each cultivars release                         | [cultivars-engine](https://github.com/nikhilxsunder/cultivars-engine/blob/main/ROADMAP.md) |
+| `cultivars-data`   | The data layer: provider clients today, a provider-neutral way to fetch an aligned panel later | [cultivars-data](https://github.com/nikhilxsunder/cultivars-data/blob/main/ROADMAP.md)     |
 
 ## 1.0.0b1: validated core
 
@@ -31,7 +43,7 @@ The alpha shipped the model surface. The beta is the evidence that the core of i
 
 **Work**
 
-- Test tree: `tests/` mirrors `src/`, with unit tests and Hypothesis property tests on the `_core` primitives (companion roots, difference and undifference round trips, validator failure paths).
+- Test tree: `tests/` mirrors `src/`. The unit tests and Hypothesis property tests on the `_core` primitives (companion roots, difference and undifference round trips, validator failure paths) belong to `cultivars-engine`, where the primitives now live; [its roadmap](https://github.com/nikhilxsunder/cultivars-engine/blob/main/ROADMAP.md) states what the engine delivers for this milestone.
 - Reference fixtures: pinned outputs so comparisons run in CI without the external dependency.
 
   | Models                                                                           | Oracle                            |
@@ -51,7 +63,7 @@ The alpha shipped the model surface. The beta is the evidence that the core of i
 - Docs: install, quickstart, one "which model when" page per subpackage, and three notebooks executed in CI.
 - Housekeeping: README, CHANGELOG, and CONTRIBUTING consistent with the package as shipped.
 
-**Exit criteria.** All of the above, with coverage at the CONTRIBUTING floor: 90% on the core and 100% branch coverage on the `_core` primitives.
+**Exit criteria.** All of the above, with coverage at the CONTRIBUTING floor: 90% on the core here, and 100% branch coverage on the `_core` primitives in the engine release this beta pins.
 
 ## 1.0.0: stable
 
@@ -63,11 +75,11 @@ From 1.0.0 onward, a breaking change to the stable core requires a major version
 
 ## 1.1.0b1: compute engines
 
-GPU and multi-backend execution behind a versioned engine contract. The NumPy reference engine stays in core as the default and the fallback; accelerated engines ship as optional plugin distributions and are selected explicitly. The public model API does not change.
+GPU and multi-backend execution behind a versioned engine contract. The NumPy reference engine stays in `cultivars-engine` as the default and the fallback; accelerated engines ship as optional plugin distributions and are selected explicitly. The public model API does not change.
 
 **Sequence**
 
-1. Engine contract in core: `Engine` protocol, capability flags, entry-point registry, and an integer contract version that the registry enforces. The existing NumPy engine moves behind it with numerically identical results.
+1. Engine contract in `cultivars-engine`: `Engine` protocol, capability flags, entry-point registry, and an integer contract version that the registry enforces. The existing NumPy engine moves behind it with numerically identical results.
 2. Public conformance suite, run against the NumPy reference with documented per-dtype tolerances.
 3. MLX engine for Apple Silicon, with float64 and linear algebra routed by capability flags.
 4. CuPy engine: one code path for CUDA and ROCm. ROCm is best-effort until hardware CI exists.

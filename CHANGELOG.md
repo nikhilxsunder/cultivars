@@ -12,6 +12,227 @@ listed under Changed.
 ### Added
 
 - `unconditional_mean` on `ARMAGARCHResult` and `ARMAFIGARCHResult` (#54).
+- `SetIdentifiedSVARResult.zeros` (#446).
+
+### Fixed
+
+- `SetIdentifiedSVARResult` summary lists the zero restrictions (#446).
+- `ARMAGARCHResult._summary_table` now gates the half-life note on
+  `np.isfinite`, so non-stationary fits no longer print
+  `half-life inf periods` (#41).
+- A boolean or fractional `horizon` raises `SpecificationError` (#517).
+  The checks only compared it with its lower bound, so `True` could pass
+  as 1 and `2.5` was truncated or failed later with a `TypeError`. This
+  covers the impulse-response and moving-average methods of the
+  Bayesian, sparse, quantile, time-varying, functional-coefficient,
+  VARMA and set-identified SVAR results, `Spillover`,
+  `PerturbationDSGEResult.impulse_responses` and
+  `ForecastComparison.compute`. A horizon below the minimum now reads
+  `horizon must be >= 0; got -1.` or, where the minimum is 1,
+  `horizon must be >= 1; got 0.`
+
+## [0.0.5] - 2026-11-30
+
+Stable-channel republish of 1.0.0a8: the code is identical and only the
+version string differs. `pip install cultivars` resolves to it without
+`--pre`; pre-release installs keep resolving to 1.0.0a8. Relative to
+0.0.3 it carries everything listed under 1.0.0a7 and 1.0.0a8. There is
+no 0.0.4: the republish of 1.0.0a7 under that number was never
+published. The entries below are the parts an upgrade from 0.0.3 can
+notice; docs changes and internal clean-up are listed under 1.0.0a7 and
+1.0.0a8.
+
+### Changed
+
+- Data access is now a separate distribution, `cultivars-data` (import
+  name `cultivars_data`), pinned at `0.0.1`. `cultivars.data` is gone:
+  `from cultivars.data import economic` becomes
+  `from cultivars_data import economic`.
+- The engine pin moves from `cultivars-engine==0.0.3` to `0.0.5`. The
+  engine now has a warning hierarchy, `cultivars_engine.warnings`, which
+  holds `StabilityWarning` and `ExperimentalWarning`; neither is
+  importable from `cultivars_engine.exceptions` any longer. Its particle
+  filter and smoother accept a single particle. See the engine changelog
+  for 0.0.4 and 0.0.5.
+- `fedfred` is installed through `cultivars-data`, which also brings
+  `edgar-sec` and `toros`. `matplotlib` is no longer installed with
+  cultivars; install it to run the examples.
+- `cultivars.multivariate.structural.heteroskedacity` is renamed
+  `cultivars.multivariate.structural.heteroskedasticity` (#389). The
+  misspelled name is not kept as an alias.
+- `cultivars.exceptions`, `cultivars.summary` and `cultivars.typing` are
+  the `cultivars_engine` modules themselves, bound in
+  `cultivars/__init__.py`. `cultivars.exceptions.SpecificationError` and
+  `from cultivars import exceptions` work as before.
+  `from cultivars.exceptions import ...` raises `ModuleNotFoundError`,
+  and the same holds for `summary` and `typing`: import from
+  `cultivars_engine.exceptions`, `cultivars_engine.summary` and
+  `cultivars_engine.typing`.
+- John Bernardin joins Nikhil Sunder as maintainer and co-author. The
+  copyright notice, the package metadata and `CITATION.cff` name both.
+
+### Removed
+
+- `cultivars.data`.
+- The modules `cultivars/exceptions.py`, `cultivars/summary.py` and
+  `cultivars/typing.py`.
+- `cultivars.multivariate.structural.heteroskedacity`, renamed as above.
+
+### Fixed
+
+- `cultivars.diagnostics` imports its `stability` module and lists it in
+  `__all__` (#105).
+- `ShortRunSVAR.identify` and `MixedSVAR.identify` use the singular for a
+  count of one in the restriction sentence (#482).
+- `PerturbationDSGE.loglikelihood` and `fit` with `filter="particle"`, and
+  `sample`, raise `SpecificationError` up front when `n_particles` is not a
+  positive integer (#437), and warn when it is 1.
+
+## [1.0.0a8] - 2026-11-29
+
+### Changed
+
+- The engine pin moves to `cultivars-engine==0.0.5`. That release adds
+  `cultivars_engine.warnings`, moves `StabilityWarning` and
+  `ExperimentalWarning` into it, and lets the particle filter and
+  smoother run with a single particle; see its changelog.
+  `cultivars.experimental` imports `ExperimentalWarning` from its new
+  module.
+- `cultivars.multivariate.structural.heteroskedacity` is renamed
+  `cultivars.multivariate.structural.heteroskedasticity` (#389). The
+  misspelled name is not kept as an alias, so an import from the old
+  path raises `ModuleNotFoundError`. The user guide and example 4 use
+  the new path.
+- `cultivars.exceptions`, `cultivars.summary` and `cultivars.typing` are
+  the `cultivars_engine` modules themselves, bound in
+  `cultivars/__init__.py`, where each was a module of this package that
+  re-exported the engine's names. `cultivars.exceptions.SpecificationError`
+  and `from cultivars import exceptions` work as before and give the
+  same objects. `from cultivars.exceptions import ...` and
+  `import cultivars.exceptions` raise `ModuleNotFoundError`, and the
+  same holds for `summary` and `typing`: import from
+  `cultivars_engine.exceptions`, `cultivars_engine.summary` and
+  `cultivars_engine.typing`. The user guide and example 3 import the
+  exceptions from there.
+- John Bernardin joins Nikhil Sunder as maintainer and co-author. The
+  copyright notice names both in `LICENSE`, in every MIT file header and
+  in `__about__.__copyright__`; `__author__` and `__email__` list both;
+  and `pyproject.toml` gains a `maintainers` field.
+- `CITATION.cff` lists John Bernardin as second author, with his ORCID,
+  and the BibTeX entries in the README and on the documentation landing
+  page match it. The documentation's author, copyright line and
+  structured data name both authors, as does the author list of the
+  JOSS paper draft.
+- `.github/CODEOWNERS` assigns every path to both maintainers. The file
+  was empty.
+- Internal clean-up with no change in behavior: `ProxySVAR` drops
+  redundant `np.asarray` casts of its source result's `resid` and
+  `sigma_u` (#405, #518), and `TVPVARSV.fit` drops an unused
+  `# type: ignore[override]` (#257).
+
+### Removed
+
+- The modules `cultivars/exceptions.py`, `cultivars/summary.py` and
+  `cultivars/typing.py`.
+- `cultivars.multivariate.structural.heteroskedacity`, renamed as above.
+
+### Fixed
+
+- `PerturbationDSGE.loglikelihood` and `fit` with `filter="particle"`, and
+  `sample`, raise `SpecificationError` up front when `n_particles` is not a
+  positive integer (#437), and warn when it is 1.
+- The `# filepath:` header names the file it is in for five modules
+  where it named another (#376): `bayes/__init__.py`,
+  `multivariate/nonlinear/__init__.py`, `univariate/autoregression.py`,
+  `univariate/box_jenkins.py` and `univariate/regime_switching.py`.
+- `multivariate/reduced_form/__init__.py` and
+  `multivariate/regime_switching/__init__.py` carry the MIT header. They
+  had none.
+- Docs: the installation page and the landing page said that a plain
+  `pip install cultivars` resolves to 0.0.4. That stable-channel
+  republish of 1.0.0a7 was never published. The pages now name 0.0.5,
+  the republish of this release.
+- Docs: the version menu lists a numbered release only if its pages are
+  on the site. It listed every tag, so 1.0.0a1, 1.0.0a2, 1.0.0a5 and
+  0.0.1, which have no pages, were dead links, and a tag whose release
+  failed still appeared.
+
+## [1.0.0a7] - 2026-11-28
+
+### Changed
+
+- Data access is now a separate distribution, `cultivars-data` (import
+  name `cultivars_data`), which this release pins at `0.0.1`.
+  `cultivars.data` is removed: `from cultivars.data import economic`
+  becomes `from cultivars_data import economic`, and `economic` is the
+  same `fedfred` module as before.
+- The engine pin moves to `cultivars-engine==0.0.4`. That release drops
+  the engine's unused `fedfred` and `matplotlib` requirements and
+  corrects its docstrings and metadata; see its changelog.
+- `fedfred` reaches an install through `cultivars-data`, which also
+  brings `edgar-sec` and `toros`. `matplotlib` is no longer installed
+  with cultivars; install it to run the examples.
+- The examples fetch FRED data through `cultivars_data.economic`.
+- Internal clean-up with no change in behavior: `VECMXResult._refuse` is
+  annotated `NoReturn` (#298), and unreachable branches are removed from
+  `FunctionalCoefficientVAR` (#213) and from `irf` and `fevd` on
+  `SignRestrictedSVARResult` (#453).
+- Docs: the installation page and the landing page describe the three
+  distributions and the stable-channel release alongside the
+  pre-release, and plain `pip install cultivars` no longer shows `--pre`.
+
+### Removed
+
+- `cultivars.data`, and its page in the API reference.
+
+### Fixed
+
+- `cultivars.diagnostics` imports its `stability` module and lists it in
+  `__all__` (#105).
+- `ShortRunSVAR.identify` and `MixedSVAR.identify` use the singular for a
+  count of one in the restriction sentence: "1 coefficient estimated" and
+  "1 cell fixed on impact", where they said "1 coefficients" and
+  "1 cells" (#482).
+- Docstrings name `MarkovSwitchingAR` where they still said `MSAR`, and
+  no longer point at the nonexistent `cultivars.univariate.ms_ar` (#24,
+  #100).
+- Docstrings cross-reference `cultivars_engine` where they named
+  `cultivars.engine`, `cultivars._core` or `cultivars._internals` (#218).
+- The GVAR weak-exogeneity regression is credited to Harbo, Johansen,
+  Nielsen and Rahbek (1998), not described as "Johansen-style" (#282).
+- Docs: the landing page and the footer link to the engine reference
+  site. They pointed at engine pages that were removed from this site in
+  1.0.0a6.
+- The `analyze` workflow lints, type-checks and scans `src/cultivars`. It
+  had pointed at `src/fedfred`.
+
+## [0.0.3] - 2026-11-24
+
+Stable-channel republish of 1.0.0a6: the code is identical and only the
+version string differs. `pip install cultivars` resolves to it without
+`--pre`; pre-release installs keep resolving to 1.0.0a6. Relative to
+0.0.2 it carries everything listed under 1.0.0a6 plus the one 1.0.0a5
+fix that 0.0.2 did not have. The entries below are the parts an upgrade
+from 0.0.2 can notice; docs changes are listed under 1.0.0a6.
+
+### Changed
+
+- The private engine is now a separate distribution, `cultivars-engine`
+  (import name `cultivars_engine`), pinned at `0.0.3`. The
+  `cultivars.engine` subpackage is gone: imports of
+  `cultivars.engine._core` or `cultivars.engine._internals` become
+  `cultivars_engine._core` or `cultivars_engine._internals`. No public
+  model, result or test was renamed. See 1.0.0a6 for the re-exported
+  modules and the names a traceback now prints.
+- `numpy`, `scipy`, `fedfred` and `matplotlib` are no longer declared by
+  this package and are installed through `cultivars-engine`.
+- `ns-sdn` is no longer pinned to `1.0.0a1`; the stable `1.0.0` is
+  resolved.
+
+### Fixed
+
+- `scipy.stats.norm` is imported at module level in
+  `cultivars.multivariate.structural.stochastic_volatility` (#472).
 
 ## [1.0.0a6] - 2026-11-24
 
@@ -82,6 +303,27 @@ listed under Changed.
   instead of a bare `ValueError` (#81, #494).
 - `scipy.stats.norm` imported inside volatility_bands (#472).
 - sphinx engine reference templates.
+
+## [0.0.2] - 2026-10-29
+
+First release on the stable channel: 1.0.0a4 plus the fixes below.
+`pip install cultivars` resolves to it without `--pre`; pre-release
+installs keep resolving to 1.0.0a4 until 1.0.0a5.
+
+### Fixed
+
+- `VECMResult.normalized_alpha` raises `SpecificationError` for an
+  out-of-range or zero-loading `on`, matching `normalized_beta`; both
+  methods validate through one shared helper (#286).
+- The "declare at least one narrative event" error from
+  `NarrativeSignRestrictedSVAR` names `SignRestrictedSVAR` instead of the
+  pre-a2 `SignSVAR` (#497).
+- `cultivars.multivariate.structural.sign_restrictions.__all__` lists
+  `NarrativeSignRestrictedSVAR`, so star imports and the API reference
+  see it (#452, #496).
+- `ARMA` validates `order` before unpacking it, so a wrong-length or
+  non-integer order raises `SpecificationError` naming `p` and `q`
+  instead of a bare `ValueError` (#81, #494).
 
 ## [1.0.0a4] - 2026-10-13
 
@@ -264,9 +506,14 @@ placeholder.
 
 - Initial file dump.
 
-[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...HEAD
+[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.5...HEAD
+[0.0.5]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.3...v0.0.5
+[1.0.0a8]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...v1.0.0a8
+[1.0.0a7]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7
+[0.0.3]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.2...v0.0.3
 [1.0.0a6]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a5...v1.0.0a6
 [1.0.0a5]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a4...v1.0.0a5
+[0.0.2]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a4...v0.0.2
 [1.0.0a4]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a3...v1.0.0a4
 [1.0.0a3]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a2...v1.0.0a3
 [1.0.0a2]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a1...v1.0.0a2

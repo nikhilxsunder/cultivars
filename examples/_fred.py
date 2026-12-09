@@ -1,6 +1,6 @@
 # filepath: /examples/_fred.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +21,8 @@
 # SOFTWARE.
 """Shared FRED access for the example gallery.
 
-Every example pulls its data live from FRED through ``fedfred``. This
+Every example pulls its data live from FRED through ``fedfred``, the client
+``cultivars_data`` re-exports as ``economic``. This
 helper does the three things each script would otherwise repeat: resolve
 the API key with an actionable error when it is missing, fetch a named
 set of series with one call, and align them on a single date index with
@@ -47,18 +48,18 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-import fedfred
 import pandas as pd
+from cultivars_data import economic
 
 _KEY_HELP = (
     "No FRED API key is configured. The examples download their data live, "
     "so set the FRED_API_KEY environment variable (a free key is issued at "
     "https://fred.stlouisfed.org/docs/api/api_key.html) or call "
-    "fedfred.set_api_key(...) before importing this module's helpers."
+    "economic.set_api_key(...) before importing this module's helpers."
 )
 
 
-def client(*, cache: bool = True) -> fedfred.FredAPI:
+def client(*, cache: bool = True) -> economic.FredAPI:
     """Build a ``fedfred`` client from the configured key.
 
     Args:
@@ -69,13 +70,13 @@ def client(*, cache: bool = True) -> fedfred.FredAPI:
         A ready ``FredAPI`` instance.
 
     Raises:
-        RuntimeError: If neither ``fedfred.set_api_key`` nor the
+        RuntimeError: If neither ``economic.set_api_key`` nor the
             ``FRED_API_KEY`` environment variable supplies a key.
     """
-    key = fedfred.get_api_key()
+    key = economic.get_api_key()
     if not key:
         raise RuntimeError(_KEY_HELP)
-    return fedfred.FredAPI(api_key=key, cache_mode=cache)
+    return economic.FredAPI(api_key=key, cache_mode=cache)
 
 
 def fetch(

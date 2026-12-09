@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/univariate/conditional_variance.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -1195,7 +1195,7 @@ class ARMAGARCHResult(GARCHResult, _StationarityMixin, _InvertibilityMixin):
         notes.append(
             f"Variance: persistence {self.persistence:.4f}, covariance stationary "
             f"{self.is_covariance_stationary}"
-            + (f", half-life {self.half_life:.2f} periods." if self.half_life else ".")
+            + (f", half-life {self.half_life:.2f} periods." if np.isfinite(self.half_life) else ".")
         )
         if self.unconditional_variance is not None:
             notes.append(f"Unconditional variance: {self.unconditional_variance:.6f}.")

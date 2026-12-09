@@ -8,6 +8,7 @@ Before writing code, please read [`architecture.md`](.docs/architecture.md). It 
 
 - [How to Contribute](#how-to-contribute)
   - [Reporting Issues](#reporting-issues)
+- [Where a Change Belongs](#where-a-change-belongs)
 - [Development Setup](#development-setup)
 - [Architecture Compliance](#architecture-compliance)
 - [Coding Standards](#coding-standards)
@@ -44,6 +45,32 @@ Before opening a new issue:
   - Relevant tracebacks or error messages. For numerical discrepancies, include the reference implementation and values you compared against.
 - Tag the issue appropriately (bug, enhancement, documentation, etc.).
 
+## Where a Change Belongs
+
+cultivars ships as three distributions, each with its own repository. Most changes belong to exactly one of them.
+
+| The change                                                                                   | Repository                                                                                                                             |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| A public model, result, test or forecast function: its arguments, its summary, its docstring | cultivars                                                                                                                              |
+| A numerical primitive, validator, sampler, filter, smoother, objective, solver or record     | [cultivars-engine](https://github.com/nikhilxsunder/cultivars-engine), with the cultivars change that uses it in a paired pull request |
+| `cultivars.exceptions`, `cultivars.summary`, `cultivars.typing`                              | Defined in cultivars-engine and re-exported here. A change follows cultivars' stability policy                                         |
+| Which data providers are available, fetching and aligning series                             | [cultivars-data](https://github.com/nikhilxsunder/cultivars-data), or the client it re-exports                                         |
+| A user-facing bug whose cause you have not located                                           | An issue here. It is transferred if the cause turns out to be elsewhere                                                                |
+
+cultivars pins the engine exactly (`cultivars-engine==X.Y.Z` in `pyproject.toml`), because almost every name it imports from the engine is private. A change that needs both repositories is two pull requests: the engine change first, then a cultivars pull request that adapts to it and moves the pin. Neither is merged until both are approved.
+
+To run cultivars against an engine working tree that sits beside this checkout:
+
+```bash
+uv sync --group dev
+uv pip install -e ../cultivars-engine
+
+# --no-sync keeps uv from reinstalling the pinned release
+uv run --no-sync pytest --doctest-modules src/cultivars
+```
+
+A plain `uv run` re-syncs the environment and puts the pinned engine back, so keep `--no-sync` on every command until you are done.
+
 ## Development Setup
 
 cultivars uses [uv](https://docs.astral.sh/uv/) for environment and dependency management.
@@ -78,7 +105,7 @@ cultivars uses [uv](https://docs.astral.sh/uv/) for environment and dependency m
    uv sync --extra all      # everything
    ```
 
-   Only the optional data-loader extra needs credentials (a FRED API key) — and only when running its integration tests. The core library performs no network I/O and requires no configuration.
+   Only the example gallery needs credentials: a FRED API key, read by the `fedfred` client that `cultivars-data` installs. The library itself performs no network I/O and requires no configuration.
 
 ## Architecture Compliance
 
@@ -87,9 +114,9 @@ cultivars is defensible because it is disciplined. A PR is expected to respect t
 - **Layer boundaries.** The four layers (state-space substrate → reduced-form estimators → model classes → composition) depend only downward. No upward or backward imports. `import cultivars.state_space` must not pull in higher layers. This is enforced by `import-linter`.
 - **Three-object discipline.** Every model decomposes into an immutable `Spec`, a transient `Estimator`, and a frozen `Result`. One `Spec`, one `Estimator`, one `Result` per file.
 - **Strategy-pattern composition.** Identification schemes, priors, regimes, and estimation backends are objects passed to a model — never new subclasses. No `BVAR_Minnesota_SV_Sign` class explosion.
-- **Substrate purity.** `cultivars/core/` and `cultivars/state_space/` import only `numpy` and `scipy`. Heavy or optional dependencies are lazy-loaded behind extras and `TYPE_CHECKING`.
+- **Substrate purity.** The numerical layers live in `cultivars-engine` (`cultivars_engine._core` and `cultivars_engine._internals`), which imports only `numpy` and `scipy` and never imports from `cultivars`. Public modules here hold specifications and result types and import from the engine, never the reverse. No model imports `cultivars_data`.
 - **File discipline.** Files stay under roughly 400 lines except where the mathematics genuinely requires more. `tests/` mirrors the package tree exactly.
-- **Module header.** Every `.py` file begins with the MIT header (copyright 2026 Nikhil Sunder, SPDX identifier) followed by the module docstring and `from __future__ import annotations`. See the template in `architecture.md`.
+- **Module header.** Every `.py` file begins with the MIT header (copyright 2026 Nikhil Sunder and John Bernardin, SPDX identifier) followed by the module docstring and `from __future__ import annotations`. See the template in `architecture.md`.
 
 ## Coding Standards
 
@@ -98,7 +125,7 @@ cultivars is defensible because it is disciplined. A PR is expected to respect t
 - Write **Google-style docstrings** with doctest examples where they clarify behavior. Document parameters, return values, and every exception raised. Mathematical content uses inline LaTeX in the description.
 - Use meaningful names; keep functions focused. Avoid unnecessary complexity and deep nesting.
 - Practice defensive programming: explicit key/shape/finiteness checks, specific exception classes from `cultivars.exceptions`, and comprehensive error messages. No silent failure, no bare `except:`.
-- Thread randomness through explicit `np.random.Generator` instances routed via `cultivars._internal.random`. Module-level `np.random.seed(...)` is banned (enforced by `ruff NPY002`).
+- Thread randomness through explicit `np.random.Generator` instances: an entry point takes a `seed`, builds a generator with `np.random.default_rng(seed)` and passes it down, and the engine's primitives take it as an `rng` argument. Module-level `np.random.seed(...)` is banned (enforced by `ruff NPY002`).
 
 ## Static Analysis
 
@@ -120,7 +147,7 @@ Security-focused static analysis is covered by ruff's `S` (flake8-bandit) rulese
 
 ## Testing
 
-All new functionality and every bug fix must be accompanied by tests. Tests live under `tests/`, mirroring the package tree exactly — `cultivars/core/lag.py` is tested by `tests/core/test_lag.py`. Test both success and failure paths, and include edge and boundary conditions. Run the suite with:
+All new functionality and every bug fix must be accompanied by tests. Tests live under `tests/`, mirroring the package tree exactly — `cultivars/univariate/box_jenkins.py` is tested by `tests/univariate/test_box_jenkins.py`. Tests of the numerical primitives belong in cultivars-engine. Test both success and failure paths, and include edge and boundary conditions. Run the suite with:
 
 ```bash
 uv run pytest
@@ -129,7 +156,7 @@ uv run pytest
 ### Coverage Requirements
 
 - The project floor is **90% coverage** (`--cov-fail-under=90`); PRs that drop below it will not merge.
-- The `cultivars/core/` primitives (`lag`, `companion`, `stability`, `transforms`) require **100% branch coverage** — a defect there is a silent defect in every model that composes through them.
+- The `_core` primitives (companion roots, differencing, transforms, validators) require **100% branch coverage**. They live in `cultivars-engine` and are tested there — a defect in one is a silent defect in every model that composes through it.
 
 ```bash
 uv run pytest --cov=cultivars --cov-report=term-missing
@@ -212,14 +239,14 @@ cultivars follows [Semantic Versioning](https://semver.org/): MAJOR for incompat
 
 Release procedure:
 
-1. Open a PR with the version bump and `CHANGELOG` updates.
+1. Open a PR with the version bump and `CHANGELOG` updates. If the release needs a newer engine or data layer, that release is published first, and the same PR moves the exact pin (`cultivars-engine==X.Y.Z` or `cultivars-data==X.Y.Z`).
 2. Label it `release-candidate` to trigger the full dynamic-analysis and benchmark suite.
 3. Review the results, including property-based and reference-comparison tests.
 4. After merge, tag the release with a **signed** tag (`git tag -s vX.Y.Z`). A GitHub Actions workflow then publishes to PyPI via **Trusted Publishing (OIDC)** with PEP 740 digital attestations — no long-lived upload tokens exist. The conda-forge feedstock picks up the new release automatically.
 
 ## License
 
-By contributing to cultivars, you agree that your contributions will be licensed under the project's [MIT License](https://github.com/nikhilxsunder/cultivars/blob/main/LICENSE). Every source file carries the MIT header (copyright 2026 Nikhil Sunder).
+By contributing to cultivars, you agree that your contributions will be licensed under the project's [MIT License](https://github.com/nikhilxsunder/cultivars/blob/main/LICENSE). Every source file carries the MIT header (copyright 2026 Nikhil Sunder and John Bernardin).
 
 ## Security Vulnerability Reporting
 

@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/reduced_form/closed_global.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -648,7 +648,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
             >>> mixed.exogeneity_table().metadata[1:3]
             (('Tested', '1'), ('Rejections', '0'))
             >>> mixed.exogeneity_table().notes[-1]
-            "Units fitted in levels and therefore untestable: ('unit1',)."
+            "Untestable units fitted in levels or at rank zero: ('unit1',)."
         """
         rows: list[tuple[str, ...]] = []
         skipped: list[str] = []
@@ -687,7 +687,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
                 "decomposition from this system should not be read as they stand.",
             )
         if skipped:
-            notes.append(f"Units fitted in levels and therefore untestable: {tuple(skipped)}.")
+            notes.append(f"Untestable units fitted in levels or at rank zero: {tuple(skipped)}.")
         return SummaryTable(
             title="Weak exogeneity of the foreign variables",
             metadata=(

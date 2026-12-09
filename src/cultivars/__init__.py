@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/__init__.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -65,10 +65,14 @@ linear-Gaussian, switching and nonlinear engines both build on.
 :mod:`~cultivars.spectral` the frequency-domain views and filters, and
 :mod:`~cultivars.bayes` the priors, chain diagnostics, posterior checks,
 evidence and combination that surround a sampler.
-:mod:`~cultivars.typing` holds the categorical option aliases,
+:mod:`~cultivars.typing` holds the categorical option aliases and
 :mod:`~cultivars.exceptions` the error hierarchy every module raises
-from, and :mod:`~cultivars_engine` exposes the private ``_core`` and
-``_internals`` layers for anyone extending the package.
+from. The numerical layers beneath all of this, ``_core`` and
+``_internals``, are private and ship as a separate distribution,
+:mod:`cultivars_engine`, which each release of this package pins
+exactly. Data access is a third distribution, :mod:`cultivars_data`,
+installed with this one: ``from cultivars_data import economic`` is
+the FRED client.
 
 Example:
     Diagnose, difference, fit, and evaluate, each step from its leaf
@@ -95,24 +99,21 @@ Example:
 
 from __future__ import annotations
 
+from cultivars_engine import exceptions, summary, typing
+
 from . import (
     bayes,
-    data,
     diagnostics,
-    exceptions,
     experimental,
     forecast,
     multivariate,
     spectral,
     state_space,
-    summary,
-    typing,
     univariate,
 )
 
 __all__ = [
     "bayes",
-    "data",
     "diagnostics",
     "exceptions",
     "experimental",

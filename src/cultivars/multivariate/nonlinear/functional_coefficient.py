@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/nonlinear/functional_coefficient.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -141,6 +141,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import numpy.typing as npt
 from cultivars_engine._core._matrices import _companion_matrix
+from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._fits import _VectorFunctionalFit
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine._internals._models import _FunctionalCoefficientVectorAutoRegressionModel
@@ -619,7 +620,7 @@ class FunctionalCoefficientVARResult(_SummaryMixin):
             as of state ``u``.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative or ``u`` is
+            SpecificationError: If ``horizon`` is not a non-negative integer or ``u`` is
                 outside the estimated range.
 
         Example:
@@ -646,10 +647,9 @@ class FunctionalCoefficientVARResult(_SummaryMixin):
             True
             >>> res.irf(-1, u=0.0)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be non-negative; got -1.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         stack = self.coefficients_at(u)
         k, p = self.k_endog, self.order
         psi = np.empty((horizon + 1, k, k))

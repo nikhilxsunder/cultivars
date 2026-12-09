@@ -1,6 +1,6 @@
 # filepath: /examples/plot_04_heteroskedasticity_and_proxy.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -55,7 +55,7 @@ import numpy as np
 
 from cultivars.multivariate.reduced_form.vector_autoregression import VAR
 from cultivars.multivariate.structural.external_instruments import ProxySVAR
-from cultivars.multivariate.structural.heteroskedacity import HeteroskedasticSVAR
+from cultivars.multivariate.structural.heteroskedasticity import HeteroskedasticSVAR
 from cultivars.multivariate.structural.zero_restrictions import RecursiveSVAR
 
 from _fred import fetch

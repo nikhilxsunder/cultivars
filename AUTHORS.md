@@ -3,6 +3,7 @@
 This project is maintained by:
 
 - Nikhil Sunder (@nikhilxsunder)
+- John Bernardin (@jbbernardin)
 
 ## Contributors
 

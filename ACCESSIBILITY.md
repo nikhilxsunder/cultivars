@@ -23,6 +23,8 @@ This is a statement of current behavior, not a conformance claim. cultivars has 
 | Documentation site      | `docs/source`, built with Sphinx and `pydata-sphinx-theme`  | Partial; see below                                          |
 | Example gallery         | `examples/plot_*.py`, rendered by `sphinx-gallery`          | Not audited                                                 |
 
+The report record, the exception hierarchy and most error messages are defined in `cultivars-engine` and re-exported here. [Its accessibility statement](https://github.com/nikhilxsunder/cultivars-engine/blob/main/ACCESSIBILITY.md) lists the known gaps in them; fixes land there and reach cultivars through the engine release it pins.
+
 The library itself draws no figures. `fan_chart` and similar functions return NumPy arrays and leave plotting to the caller, so the accessibility of any chart you build from cultivars output is in your hands. See [Plotting Your Own Results](#plotting-your-own-results) for suggestions.
 
 ## Library Output

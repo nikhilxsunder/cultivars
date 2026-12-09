@@ -1,6 +1,6 @@
 # filepath: /src/cultivars/multivariate/reduced_form/moving_average.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -140,7 +140,7 @@ from cultivars_engine._core._notes import (
     _VARMA_IDENTIFICATION_NOTE,
 )
 from cultivars_engine._core._types import Trend
-from cultivars_engine._core._validators import _validate_order_tuple
+from cultivars_engine._core._validators import _validate_order, _validate_order_tuple
 from cultivars_engine._internals._assessments import _StabilityAssessment
 from cultivars_engine._internals._mixins import (
     _ComparisonMixin,
@@ -361,7 +361,7 @@ class VARMAResult(
             identity.
 
         Raises:
-            SpecificationError: If ``horizon`` is negative.
+            SpecificationError: If ``horizon`` is not a non-negative integer.
 
         Example:
             >>> import numpy as np
@@ -378,10 +378,9 @@ class VARMAResult(
             True
             >>> res.ma_representation(-1)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be non-negative; got -1.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
         """
-        if horizon < 0:
-            raise SpecificationError(f"horizon must be non-negative; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon")
         k, p, q = self.k_endog, self.order, self.ma_order
         psi = np.zeros((horizon + 1, k, k), dtype=np.float64)
         psi[0] = np.eye(k)

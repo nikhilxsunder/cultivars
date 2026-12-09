@@ -35,7 +35,8 @@ If there **are** API changes, describe them clearly (including any breaking chan
 - [ ] Respects layer boundaries — no upward/backward imports (`import-linter` passes)
 - [ ] Follows the three-object discipline (one `Spec`, one `Estimator`, one `Result` per file)
 - [ ] Composition via strategy objects, not new subclasses (no `BVAR_Minnesota_SV_*` classes)
-- [ ] Substrate purity preserved (`core/` and `state_space/` import only `numpy` + `scipy`)
+- [ ] Numerical machinery stays in `cultivars-engine`: this PR adds none to `cultivars`, and no model imports `cultivars_data`
+- [ ] If it needs an engine change, the paired `cultivars-engine` PR is linked and the `cultivars-engine==X.Y.Z` pin moves in this PR
 - [ ] MIT header present on any new `.py` file
 - [ ] N/A — this PR does not touch library code
 
@@ -48,7 +49,7 @@ If there **are** API changes, describe them clearly (including any breaking chan
 uv run pytest
 
 # Targeted, e.g. a specific module or property tests
-uv run pytest tests/core -k stability
+uv run pytest tests/multivariate -k var
 uv run pytest -k property --hypothesis-show-statistics
 
 # Coverage
@@ -61,7 +62,7 @@ cd docs && make html
 ## Checklist
 
 - [ ] Tests added/updated and pass locally
-- [ ] Coverage ≥ 90% overall (100% branch on `core/` if touched)
+- [ ] Coverage ≥ 90% overall
 - [ ] Reference-comparison test added/updated if this adds or changes an estimator (vs. statsmodels / R / analytic values)
 - [ ] `uv run mypy src/cultivars/`, `uv run ruff check`, `uv run ruff format --check`, and `uv run import-linter` all pass
 - [ ] Docs updated (Google-style docstrings and/or Sphinx) if behavior or API changed
