@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:34:33+00:00" />
+    <meta property="article:modified_time" content="2026-12-09T19:58:16+00:00" />
     <title>GARCHResult.persistence &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.conditional_variance.GARCHResult.persistence.ef024cf8-6106-4d39-9d3e-30d802820540.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.conditional_variance.GARCHResult.persistence.07a913bf-188c-4c81-b591-bb07523080c7.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.conditional_variance.GARCHResult.persistence';</script>
@@ -1713,17 +1713,19 @@
 <h1>GARCHResult.persistence<a class="headerlink" href="#garchresult-persistence" title="Link to this heading">#</a></h1>
 <dl class="py property">
 <dt class="sig sig-object py" id="cultivars.univariate.conditional_variance.GARCHResult.persistence">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">GARCHResult.</span></span><span class="sig-name descname"><span class="pre">persistence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/conditional_variance.py#L367-L395"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.conditional_variance.GARCHResult.persistence" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">GARCHResult.</span></span><span class="sig-name descname"><span class="pre">persistence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/conditional_variance.py#L368-L412"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.conditional_variance.GARCHResult.persistence" title="Link to this definition">#</a></dt>
 <dd><p>The decay rate of a shock to the conditional variance.</p>
 <p>For the level families this sums the coefficients with the asymmetry
 block at half weight,</p>
 <div class="math notranslate nohighlight">
 \[\sum_i \alpha_i + \tfrac12 \sum_k \gamma_k + \sum_j \beta_j,\]</div>
 <p>its unconditional frequency under a symmetric innovation
-distribution. For the log-variance family it is the
-autoregressive root of the log variance alone, <span class="math notranslate nohighlight">\(\sum_j
-\beta_j\)</span>: the magnitude and sign terms are mean-zero innovations,
-not persistence.</p>
+distribution. For the log-variance family only the <code class="docutils literal notranslate"><span class="pre">beta</span></code> block
+persists – the magnitude and sign terms are mean-zero innovations
+– and the log variance is an autoregression in it, so the decay
+rate is the largest modulus of the companion eigenvalues of
+<span class="math notranslate nohighlight">\(1 - \sum_j \beta_j L^j\)</span>. That is <span class="math notranslate nohighlight">\(|\beta_1|\)</span> at
+<code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">1</span></code>; <span class="math notranslate nohighlight">\(\sum_j \beta_j\)</span> is not the decay rate beyond it.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -1733,6 +1735,20 @@ not persistence.</p>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">res</span><span class="o">.</span><span class="n">is_covariance_stationary</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+<p>For EGARCH with two lags the sum misleads in both directions:
+<code class="docutils literal notranslate"><span class="pre">(-0.5,</span> <span class="pre">0.9)</span></code> sums to 0.4 but is explosive, and <code class="docutils literal notranslate"><span class="pre">(-1.2,</span> <span class="pre">-0.5)</span></code>
+sums to -1.7 but decays:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/dataclasses.html#module-dataclasses"><span class="nn">dataclasses</span></a>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">egarch</span> <span class="o">=</span> <span class="n">EGARCH</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">o</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#bool"><span class="nb">bool</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">egarch</span><span class="o">.</span><span class="n">persistence</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#abs"><span class="nb">abs</span></a><span class="p">(</span><span class="n">egarch</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">])))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">beta</span> <span class="ow">in</span> <span class="p">([</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">]):</span>
+<span class="gp">... </span>    <span class="n">two</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/dataclasses.html#dataclasses.replace"><span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span></a><span class="p">(</span><span class="n">egarch</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">beta</span><span class="p">))</span>
+<span class="gp">... </span>    <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#round"><span class="nb">round</span></a><span class="p">(</span><span class="n">two</span><span class="o">.</span><span class="n">persistence</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">two</span><span class="o">.</span><span class="n">is_covariance_stationary</span><span class="p">)</span>
+<span class="go">1.231 False</span>
+<span class="go">0.707 True</span>
 </pre></div>
 </div>
 </div>

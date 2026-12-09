@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-09T19:58:16+00:00" />
     <title>Volatility models &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/volatility.cb9aa0f4-3a92-45d4-956d-3aa9635953a9.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/volatility.95e00dc2-b4cf-4786-b1e3-0d771e1f90ec.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/volatility';</script>
@@ -1397,8 +1397,9 @@ unconstrained, so a negative estimate is reported as reverse asymmetry.</p>
 None 0.966
 </pre></div>
 </div>
-<p>For EGARCH, <code class="docutils literal notranslate"><span class="pre">persistence</span></code> is <span class="math notranslate nohighlight">\(\sum_j \beta_j\)</span> (the AR root of the
-log variance) and <code class="docutils literal notranslate"><span class="pre">unconditional_variance</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>: the stationary
+<p>For EGARCH, <code class="docutils literal notranslate"><span class="pre">persistence</span></code> is the largest modulus of the companion
+eigenvalues of <span class="math notranslate nohighlight">\(1 - \sum_j \beta_j L^j\)</span> (<span class="math notranslate nohighlight">\(|\beta_1|\)</span> at
+<code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">1</span></code>) and <code class="docutils literal notranslate"><span class="pre">unconditional_variance</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>: the stationary
 level is the mean of a lognormal and has no closed form in the reported
 parameters. For the level families <code class="docutils literal notranslate"><span class="pre">persistence</span></code> is
 <span class="math notranslate nohighlight">\(\sum\alpha_i + \tfrac12\sum\gamma_k + \sum\beta_j\)</span>.</p>
