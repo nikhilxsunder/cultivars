@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-04T19:19:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-09T19:23:18+00:00" />
     <title>Release notes &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/project/release_notes.0f27a3ba-7a2a-4960-b5eb-c0864a35e333.js"></script>
+    <script defer="defer" src="../_static/tippy/project/release_notes.f24a7bcb-7b5a-4e58-aa93-37970393ab3b.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'project/release_notes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -107,7 +107,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-04"/>
+    <meta name="docbuild:last-update" content="2026-12-09"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1142,6 +1142,16 @@ listed under Changed.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ARMAGARCHResult._summary_table</span></code> now gates the half-life note on
 <code class="docutils literal notranslate"><span class="pre">np.isfinite</span></code>, so non-stationary fits no longer print
 <code class="docutils literal notranslate"><span class="pre">half-life</span> <span class="pre">inf</span> <span class="pre">periods</span></code> (#41).</p></li>
+<li><p>A boolean or fractional <code class="docutils literal notranslate"><span class="pre">horizon</span></code> raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> (#517).
+The checks only compared it with its lower bound, so <code class="docutils literal notranslate"><span class="pre">True</span></code> could pass
+as 1 and <code class="docutils literal notranslate"><span class="pre">2.5</span></code> was truncated or failed later with a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. This
+covers the impulse-response and moving-average methods of the
+Bayesian, sparse, quantile, time-varying, functional-coefficient,
+VARMA and set-identified SVAR results, <code class="docutils literal notranslate"><span class="pre">Spillover</span></code>,
+<code class="docutils literal notranslate"><span class="pre">PerturbationDSGEResult.impulse_responses</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ForecastComparison.compute</span></code>. A horizon below the minimum now reads
+<code class="docutils literal notranslate"><span class="pre">horizon</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">&gt;=</span> <span class="pre">0;</span> <span class="pre">got</span> <span class="pre">-1.</span></code> or, where the minimum is 1,
+<code class="docutils literal notranslate"><span class="pre">horizon</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">&gt;=</span> <span class="pre">1;</span> <span class="pre">got</span> <span class="pre">0.</span></code></p></li>
 </ul>
 </section>
 </section>
@@ -1992,7 +2002,7 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-04 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
