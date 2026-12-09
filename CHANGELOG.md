@@ -11,6 +11,7 @@ listed under Changed.
 
 ### Added
 
+- `unconditional_mean` on `ARMAGARCHResult` and `ARMAFIGARCHResult` (#54).
 - `SetIdentifiedSVARResult.zeros` (#446).
 
 ### Fixed
