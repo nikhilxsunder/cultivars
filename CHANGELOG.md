@@ -9,8 +9,13 @@ listed under Changed.
 
 ## [Unreleased]
 
+### Added
+
+- `SetIdentifiedSVARResult.zeros` (#446).
+
 ### Fixed
 
+- `SetIdentifiedSVARResult` summary lists the zero restrictions (#446).
 - `ARMAGARCHResult._summary_table` now gates the half-life note on
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
