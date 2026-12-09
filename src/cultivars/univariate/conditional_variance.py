@@ -1866,7 +1866,8 @@ class EGARCH(_ShortMemoryVarianceModel[GARCHResult]):
 
     See Also:
         * :class:`GARCHResult` -- what :meth:`fit` returns; its
-          ``persistence`` is :math:`\sum_j \beta_j` for this family.
+          ``persistence`` is the largest companion-root modulus of
+          ``beta`` for this family.
         * :class:`GJR` -- leverage in a level recursion, with a closed-form
           unconditional variance.
         * :class:`ARMAEGARCH` -- the same variance under an ARMA mean.
