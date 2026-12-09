@@ -157,6 +157,12 @@ notice; docs changes and internal clean-up are listed under 1.0.0a7 and
   0.0.1, which have no pages, were dead links, and a tag whose release
   failed still appeared.
 
+### Fixed
+
+- EGARCH `persistence`, and with it `is_covariance_stationary` and
+  `half_life`, use the largest companion-root modulus of `beta` rather than
+  `sum(beta)` (#38).
+
 ## [1.0.0a7] - 2026-11-28
 
 ### Changed
