@@ -10,15 +10,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nikhilxsunder.github.io/cultivars/stable/project/release_notes.html" />
 <meta property="og:site_name" content="cultivars" />
-<meta property="og:description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Added: unconditio..." />
+<meta property="og:description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Changed: Static t..." />
 <meta property="og:image" content="https://nikhilxsunder.github.io/cultivars/stable/_static/cultivars-logo.png" />
 <meta property="og:image:alt" content="cultivars" />
-<meta name="description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Added: unconditio..." />
+<meta name="description" content="Changelog: All notable changes to cultivars will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning. Until 1.0.0, pre-releases may move public names between alphas; such moves are listed under Changed. Unreleased: Changed: Static t..." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:58:16+00:00" />
+    <meta property="article:modified_time" content="2026-12-10T23:16:43+00:00" />
     <title>Release notes &#8212; cultivars</title>
   
   
@@ -38,8 +38,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -56,10 +56,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=282f96c0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,10 +87,10 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/project/release_notes.d9d8b781-30f2-4fe4-ae74-b776b45a7bd7.js"></script>
+    <script defer="defer" src="../_static/tippy/project/release_notes.286eae39-1333-4c7a-8c17-54c754d3607a.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'project/release_notes';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -107,7 +107,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-10"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1136,6 +1136,15 @@ Until 1.0.0, pre-releases may move public names between alphas; such moves are
 listed under Changed.</p>
 <section id="unreleased">
 <h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v0.0.5...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Static type checking moves from mypy to <a class="reference external" href="https://docs.astral.sh/ty/">ty</a>:
+the <code class="docutils literal notranslate"><span class="pre">lint</span></code> dependency group, the pre-commit hook, the <code class="docutils literal notranslate"><span class="pre">analyze</span></code> workflow
+and the contributor docs now run <code class="docutils literal notranslate"><span class="pre">ty</span> <span class="pre">check</span></code>, configured under <code class="docutils literal notranslate"><span class="pre">[tool.ty]</span></code>
+in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>. Suppressions are written as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">ty:</span> <span class="pre">ignore[rule]</span></code>.</p></li>
+</ul>
+</section>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -1173,8 +1182,8 @@ no 0.0.4: the republish of 1.0.0a7 under that number was never
 published. The entries below are the parts an upgrade from 0.0.3 can
 notice; docs changes and internal clean-up are listed under 1.0.0a7 and
 1.0.0a8.</p>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<section id="id2">
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Data access is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-data</span></code> (import
 name <code class="docutils literal notranslate"><span class="pre">cultivars_data</span></code>), pinned at <code class="docutils literal notranslate"><span class="pre">0.0.1</span></code>. <code class="docutils literal notranslate"><span class="pre">cultivars.data</span></code> is gone:
@@ -1213,8 +1222,8 @@ copyright notice, the package metadata and <code class="docutils literal notrans
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.multivariate.structural.heteroskedacity</span></code>, renamed as above.</p></li>
 </ul>
 </section>
-<section id="id2">
-<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.diagnostics</span></code> imports its <code class="docutils literal notranslate"><span class="pre">stability</span></code> module and lists it in
 <code class="docutils literal notranslate"><span class="pre">__all__</span></code> (#105).</p></li>
@@ -1228,8 +1237,8 @@ positive integer (#437), and warn when it is 1.</p></li>
 </section>
 <section id="a8-2026-11-29">
 <span id="100a8---2026-11-29"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...v1.0.0a8">1.0.0a8</a> - 2026-11-29<a class="headerlink" href="#a8-2026-11-29" title="Link to this heading">#</a></h2>
-<section id="id3">
-<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id4">
+<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The engine pin moves to <code class="docutils literal notranslate"><span class="pre">cultivars-engine==0.0.5</span></code>. That release adds
 <code class="docutils literal notranslate"><span class="pre">cultivars_engine.warnings</span></code>, moves <code class="docutils literal notranslate"><span class="pre">StabilityWarning</span></code> and
@@ -1270,16 +1279,16 @@ redundant <code class="docutils literal notranslate"><span class="pre">np.asarra
 <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">type:</span> <span class="pre">ignore[override]</span></code> (#257).</p></li>
 </ul>
 </section>
-<section id="id4">
-<span id="removed-1"></span><h3>Removed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id5">
+<span id="removed-1"></span><h3>Removed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The modules <code class="docutils literal notranslate"><span class="pre">cultivars/exceptions.py</span></code>, <code class="docutils literal notranslate"><span class="pre">cultivars/summary.py</span></code> and
 <code class="docutils literal notranslate"><span class="pre">cultivars/typing.py</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.multivariate.structural.heteroskedacity</span></code>, renamed as above.</p></li>
 </ul>
 </section>
-<section id="id5">
-<span id="fixed-2"></span><h3>Fixed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id6">
+<span id="fixed-2"></span><h3>Fixed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">PerturbationDSGE.loglikelihood</span></code> and <code class="docutils literal notranslate"><span class="pre">fit</span></code> with <code class="docutils literal notranslate"><span class="pre">filter=&quot;particle&quot;</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">sample</span></code>, raise <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> up front when <code class="docutils literal notranslate"><span class="pre">n_particles</span></code> is not a
@@ -1301,8 +1310,8 @@ on the site. It listed every tag, so 1.0.0a1, 1.0.0a2, 1.0.0a5 and
 failed still appeared.</p></li>
 </ul>
 </section>
-<section id="id6">
-<span id="fixed-3"></span><h3>Fixed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id7">
+<span id="fixed-3"></span><h3>Fixed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>EGARCH <code class="docutils literal notranslate"><span class="pre">persistence</span></code>, and with it <code class="docutils literal notranslate"><span class="pre">is_covariance_stationary</span></code> and
 <code class="docutils literal notranslate"><span class="pre">half_life</span></code>, use the largest companion-root modulus of <code class="docutils literal notranslate"><span class="pre">beta</span></code> rather than
@@ -1312,8 +1321,8 @@ failed still appeared.</p></li>
 </section>
 <section id="a7-2026-11-28">
 <span id="100a7---2026-11-28"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7">1.0.0a7</a> - 2026-11-28<a class="headerlink" href="#a7-2026-11-28" title="Link to this heading">#</a></h2>
-<section id="id7">
-<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id8">
+<span id="changed-3"></span><h3>Changed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Data access is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-data</span></code> (import
 name <code class="docutils literal notranslate"><span class="pre">cultivars_data</span></code>), which this release pins at <code class="docutils literal notranslate"><span class="pre">0.0.1</span></code>.
@@ -1336,14 +1345,14 @@ distributions and the stable-channel release alongside the
 pre-release, and plain <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">cultivars</span></code> no longer shows <code class="docutils literal notranslate"><span class="pre">--pre</span></code>.</p></li>
 </ul>
 </section>
-<section id="id8">
-<span id="removed-2"></span><h3>Removed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id9">
+<span id="removed-2"></span><h3>Removed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.data</span></code>, and its page in the API reference.</p></li>
 </ul>
 </section>
-<section id="id9">
-<span id="fixed-4"></span><h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id10">
+<span id="fixed-4"></span><h3>Fixed<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.diagnostics</span></code> imports its <code class="docutils literal notranslate"><span class="pre">stability</span></code> module and lists it in
 <code class="docutils literal notranslate"><span class="pre">__all__</span></code> (#105).</p></li>
@@ -1366,16 +1375,16 @@ had pointed at <code class="docutils literal notranslate"><span class="pre">src/
 </ul>
 </section>
 </section>
-<section id="id10">
-<span id="003---2026-11-24"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v0.0.2...v0.0.3">0.0.3</a> - 2026-11-24<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<section id="id11">
+<span id="003---2026-11-24"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v0.0.2...v0.0.3">0.0.3</a> - 2026-11-24<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
 <p>Stable-channel republish of 1.0.0a6: the code is identical and only the
 version string differs. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">cultivars</span></code> resolves to it without
 <code class="docutils literal notranslate"><span class="pre">--pre</span></code>; pre-release installs keep resolving to 1.0.0a6. Relative to
 0.0.2 it carries everything listed under 1.0.0a6 plus the one 1.0.0a5
 fix that 0.0.2 did not have. The entries below are the parts an upgrade
 from 0.0.2 can notice; docs changes are listed under 1.0.0a6.</p>
-<section id="id11">
-<span id="changed-3"></span><h3>Changed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<section id="id12">
+<span id="changed-4"></span><h3>Changed<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The private engine is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-engine</span></code>
 (import name <code class="docutils literal notranslate"><span class="pre">cultivars_engine</span></code>), pinned at <code class="docutils literal notranslate"><span class="pre">0.0.3</span></code>. The
@@ -1390,8 +1399,8 @@ this package and are installed through <code class="docutils literal notranslate
 resolved.</p></li>
 </ul>
 </section>
-<section id="id12">
-<span id="fixed-5"></span><h3>Fixed<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<section id="id13">
+<span id="fixed-5"></span><h3>Fixed<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">scipy.stats.norm</span></code> is imported at module level in
 <code class="docutils literal notranslate"><span class="pre">cultivars.multivariate.structural.stochastic_volatility</span></code> (#472).</p></li>
@@ -1400,8 +1409,8 @@ resolved.</p></li>
 </section>
 <section id="a6-2026-11-24">
 <span id="100a6---2026-11-24"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a5...v1.0.0a6">1.0.0a6</a> - 2026-11-24<a class="headerlink" href="#a6-2026-11-24" title="Link to this heading">#</a></h2>
-<section id="id13">
-<span id="changed-4"></span><h3>Changed<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<section id="id14">
+<span id="changed-5"></span><h3>Changed<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The private engine is now a separate distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-engine</span></code>
 (import name <code class="docutils literal notranslate"><span class="pre">cultivars_engine</span></code>), which this release pins at <code class="docutils literal notranslate"><span class="pre">0.0.3</span></code>.
@@ -1427,20 +1436,20 @@ cross-references into the engine resolve against that release’s
 inventory.</p></li>
 </ul>
 </section>
-<section id="id14">
-<span id="added-1"></span><h3>Added<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<section id="id15">
+<span id="added-1"></span><h3>Added<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Docs: a logo for the dark theme.</p></li>
 </ul>
 </section>
-<section id="id15">
-<span id="removed-3"></span><h3>Removed<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<section id="id16">
+<span id="removed-3"></span><h3>Removed<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The engine reference pages and their templates from this site.</p></li>
 </ul>
 </section>
-<section id="id16">
-<span id="fixed-6"></span><h3>Fixed<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<section id="id17">
+<span id="fixed-6"></span><h3>Fixed<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Docs: generated reference pages no longer carry the full navigation
 tree of their section in the sidebar, which had pushed the GitHub Pages
@@ -1456,14 +1465,14 @@ the hooks and <code class="docutils literal notranslate"><span class="pre">*.pxd
 </section>
 <section id="a5-2026-11-19-yanked">
 <span id="100a5---2026-11-19-yanked"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a4...v1.0.0a5">1.0.0a5</a> - 2026-11-19 (YANKED)<a class="headerlink" href="#a5-2026-11-19-yanked" title="Link to this heading">#</a></h2>
-<section id="id17">
-<span id="added-2"></span><h3>Added<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<section id="id18">
+<span id="added-2"></span><h3>Added<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Sphinx docs documented docstrings for all objects under engine/_internals.</p></li>
 </ul>
 </section>
-<section id="id18">
-<span id="fixed-7"></span><h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<section id="id19">
+<span id="fixed-7"></span><h3>Fixed<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">VECMResult.normalized_alpha</span></code> raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> for an
 out-of-range or zero-loading <code class="docutils literal notranslate"><span class="pre">on</span></code>, matching <code class="docutils literal notranslate"><span class="pre">normalized_beta</span></code>; both
@@ -1482,13 +1491,13 @@ instead of a bare <code class="docutils literal notranslate"><span class="pre">V
 </ul>
 </section>
 </section>
-<section id="id19">
-<span id="002---2026-10-29"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a4...v0.0.2">0.0.2</a> - 2026-10-29<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<section id="id20">
+<span id="002---2026-10-29"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a4...v0.0.2">0.0.2</a> - 2026-10-29<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
 <p>First release on the stable channel: 1.0.0a4 plus the fixes below.
 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">cultivars</span></code> resolves to it without <code class="docutils literal notranslate"><span class="pre">--pre</span></code>; pre-release
 installs keep resolving to 1.0.0a4 until 1.0.0a5.</p>
-<section id="id20">
-<span id="fixed-8"></span><h3>Fixed<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<section id="id21">
+<span id="fixed-8"></span><h3>Fixed<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">VECMResult.normalized_alpha</span></code> raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> for an
 out-of-range or zero-loading <code class="docutils literal notranslate"><span class="pre">on</span></code>, matching <code class="docutils literal notranslate"><span class="pre">normalized_beta</span></code>; both
@@ -1509,8 +1518,8 @@ instead of a bare <code class="docutils literal notranslate"><span class="pre">V
 <span id="100a4---2026-10-13"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a3...v1.0.0a4">1.0.0a4</a> - 2026-10-13<a class="headerlink" href="#a4-2026-10-13" title="Link to this heading">#</a></h2>
 <p>Documentation and integration release. No public model, result or test
 was renamed or removed.</p>
-<section id="id21">
-<span id="added-3"></span><h3>Added<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<section id="id22">
+<span id="added-3"></span><h3>Added<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>User guide: nineteen pages under <code class="docutils literal notranslate"><span class="pre">docs/source/user_guide/</span></code>. Foundations
 (architecture, conventions, choosing a model, nuances and known
@@ -1537,8 +1546,8 @@ and the error hierarchy).</p></li>
 <code class="docutils literal notranslate"><span class="pre">cultivars.experimental</span></code>; intersphinx mapping for <code class="docutils literal notranslate"><span class="pre">ns-sdn</span></code>.</p></li>
 </ul>
 </section>
-<section id="id22">
-<span id="changed-5"></span><h3>Changed<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<section id="id23">
+<span id="changed-6"></span><h3>Changed<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ns-sdn</span></code> is a runtime dependency, pinned to <code class="docutils literal notranslate"><span class="pre">1.0.0a1</span></code>. It depends on
 <code class="docutils literal notranslate"><span class="pre">torch</span></code>, so an install now pulls in PyTorch; a later release will move
@@ -1567,8 +1576,8 @@ land in <code class="docutils literal notranslate"><span class="pre">1.0.0b1</sp
 <p>Structure and documentation release. No public model, result or test was
 renamed or removed; code that imports from the public leaf modules is
 unaffected.</p>
-<section id="id23">
-<span id="added-4"></span><h3>Added<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<section id="id24">
+<span id="added-4"></span><h3>Added<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cultivars.summary</span></code>: the public home of <code class="docutils literal notranslate"><span class="pre">SummaryTable</span></code> and
 <code class="docutils literal notranslate"><span class="pre">InformationCriteria</span></code>, the records every <code class="docutils literal notranslate"><span class="pre">summary()</span></code> and
@@ -1581,8 +1590,8 @@ backtests and forecast evaluation, built and executed with the docs.</p></li>
 <code class="docutils literal notranslate"><span class="pre">dev</span></code>.</p></li>
 </ul>
 </section>
-<section id="id24">
-<span id="changed-6"></span><h3>Changed<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<section id="id25">
+<span id="changed-7"></span><h3>Changed<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The numerical core and internal layers moved from <code class="docutils literal notranslate"><span class="pre">cultivars._core</span></code> and
 <code class="docutils literal notranslate"><span class="pre">cultivars._internals</span></code> to <code class="docutils literal notranslate"><span class="pre">cultivars.engine._core</span></code> and
@@ -1595,8 +1604,8 @@ the class, <code class="docutils literal notranslate"><span class="pre">TVPSVAR<
 review, GPG import); prerelease publishing checks PyPI before upload.</p></li>
 </ul>
 </section>
-<section id="id25">
-<span id="fixed-9"></span><h3>Fixed<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<section id="id26">
+<span id="fixed-9"></span><h3>Fixed<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pre-commit</span> <span class="pre">install</span></code> from a clean <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> (#495).</p></li>
 <li><p>Doctests that called renamed engine functions or used pre-move import
@@ -1610,8 +1619,8 @@ paths.</p></li>
 now carries a Google-style docstring with a runnable, deterministic example;
 the examples are the doctest suite. The pass also surfaced several hundred
 findings, which are tracked as GitHub issues against the 1.0.0 milestone.</p>
-<section id="id26">
-<span id="added-5"></span><h3>Added<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
+<section id="id27">
+<span id="added-5"></span><h3>Added<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>API reference generated from the docstrings, with a sphinx-gallery examples
 section, source links, and a version switcher that works on the published
@@ -1623,8 +1632,8 @@ family of models commits to and where its helpers live.</p></li>
 patterns each class supports.</p></li>
 </ul>
 </section>
-<section id="id27">
-<span id="changed-7"></span><h3>Changed<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<section id="id28">
+<span id="changed-8"></span><h3>Changed<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Documentation builds no longer fail on warnings or on a failing gallery
 example; <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">strict</span></code> (and the workflow’s <code class="docutils literal notranslate"><span class="pre">strict</span></code> input) restore
@@ -1634,8 +1643,8 @@ warnings-as-errors.</p></li>
 subpackage <code class="docutils literal notranslate"><span class="pre">__init__</span></code> modules re-export modules only, not classes.</p></li>
 </ul>
 </section>
-<section id="id28">
-<span id="fixed-10"></span><h3>Fixed<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<section id="id29">
+<span id="fixed-10"></span><h3>Fixed<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">VARResult._from_fit</span></code> dropped the <code class="docutils literal notranslate"><span class="pre">posterior</span></code> and <code class="docutils literal notranslate"><span class="pre">prior_label</span></code> fields when
 building a result from a Bayesian (Minnesota-prior) fit, so a shrinkage
@@ -1653,8 +1662,8 @@ paths, across the multivariate packages.</p></li>
 <span id="100a1---2026-09-22"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/compare/v0.0.1...v1.0.0a1">1.0.0a1</a> - 2026-09-22<a class="headerlink" href="#a1-2026-09-22" title="Link to this heading">#</a></h2>
 <p>First public pre-release of the rebuilt package. The 0.0.x line was a
 placeholder.</p>
-<section id="id29">
-<span id="added-6"></span><h3>Added<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
+<section id="id30">
+<span id="added-6"></span><h3>Added<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Univariate: ARIMA family, GARCH family, stochastic volatility, unobserved
 components, fractional integration, Markov-switching, threshold and
@@ -1693,8 +1702,8 @@ causality, MODWT and wavelet coherence.</p></li>
 uniform <code class="docutils literal notranslate"><span class="pre">summary()</span></code> and <code class="docutils literal notranslate"><span class="pre">to_pandas()</span></code> / <code class="docutils literal notranslate"><span class="pre">to_polars()</span></code> conveniences.</p></li>
 </ul>
 </section>
-<section id="id30">
-<span id="changed-8"></span><h3>Changed<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
+<section id="id31">
+<span id="changed-9"></span><h3>Changed<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Requires Python 3.12 or later (PEP 695 type syntax).</p></li>
 <li><p>Runtime dependencies are <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code> and <code class="docutils literal notranslate"><span class="pre">fedfred</span></code>; <code class="docutils literal notranslate"><span class="pre">pandas</span></code> and
@@ -1702,10 +1711,10 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
 </ul>
 </section>
 </section>
-<section id="id31">
-<span id="001---2026-05-08"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/releases/tag/v0.0.1">0.0.1</a> - 2026-05-08<a class="headerlink" href="#id31" title="Link to this heading">#</a></h2>
 <section id="id32">
-<span id="added-7"></span><h3>Added<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
+<span id="001---2026-05-08"></span><h2><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/releases/tag/v0.0.1">0.0.1</a> - 2026-05-08<a class="headerlink" href="#id32" title="Link to this heading">#</a></h2>
+<section id="id33">
+<span id="added-7"></span><h3>Added<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Initial file dump.</p></li>
 </ul>
@@ -1754,75 +1763,76 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Release notes</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog">Changelog</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0.0.5 - 2026-11-30</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a8-2026-11-29">1.0.0a8 - 2026-11-29</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Removed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Removed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a7-2026-11-28">1.0.0a7 - 2026-11-28</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Removed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Removed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Fixed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">0.0.3 - 2026-11-24</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Fixed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">0.0.3 - 2026-11-24</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a6-2026-11-24">1.0.0a6 - 2026-11-24</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Removed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Removed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a5-2026-11-19-yanked">1.0.0a5 - 2026-11-19 (YANKED)</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Fixed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">0.0.2 - 2026-10-29</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Fixed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">0.0.2 - 2026-10-29</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a4-2026-10-13">1.0.0a4 - 2026-10-13</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#known-issues">Known issues</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a3-2026-10-11">1.0.0a3 - 2026-10-11</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a2-2026-10-08">1.0.0a2 - 2026-10-08</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a1-2026-09-22">1.0.0a1 - 2026-09-22</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Changed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">0.0.1 - 2026-05-08</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Added</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">0.0.1 - 2026-05-08</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Added</a></li>
 </ul>
 </li>
 </ul>
@@ -1860,8 +1870,8 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2020,7 +2030,7 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-10 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
