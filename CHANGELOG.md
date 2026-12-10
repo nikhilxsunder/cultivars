@@ -16,11 +16,27 @@ listed under Changed.
   and the contributor docs now run `ty check`, configured under `[tool.ty]`
   in `pyproject.toml`. Suppressions are written as `# ty: ignore[rule]`.
 
+### Added
+
+- `unconditional_mean` on `ARMAGARCHResult` and `ARMAFIGARCHResult` (#54).
+- `SetIdentifiedSVARResult.zeros` (#446).
+
 ### Fixed
 
+- `SetIdentifiedSVARResult` summary lists the zero restrictions (#446).
 - `ARMAGARCHResult._summary_table` now gates the half-life note on
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
+- A boolean or fractional `horizon` raises `SpecificationError` (#517).
+  The checks only compared it with its lower bound, so `True` could pass
+  as 1 and `2.5` was truncated or failed later with a `TypeError`. This
+  covers the impulse-response and moving-average methods of the
+  Bayesian, sparse, quantile, time-varying, functional-coefficient,
+  VARMA and set-identified SVAR results, `Spillover`,
+  `PerturbationDSGEResult.impulse_responses` and
+  `ForecastComparison.compute`. A horizon below the minimum now reads
+  `horizon must be >= 0; got -1.` or, where the minimum is 1,
+  `horizon must be >= 1; got 0.`
 
 ## [0.0.5] - 2026-11-30
 
@@ -147,6 +163,12 @@ notice; docs changes and internal clean-up are listed under 1.0.0a7 and
   on the site. It listed every tag, so 1.0.0a1, 1.0.0a2, 1.0.0a5 and
   0.0.1, which have no pages, were dead links, and a tag whose release
   failed still appeared.
+
+### Fixed
+
+- EGARCH `persistence`, and with it `is_covariance_stationary` and
+  `half_life`, use the largest companion-root modulus of `beta` rather than
+  `sum(beta)` (#38).
 
 ## [1.0.0a7] - 2026-11-28
 
