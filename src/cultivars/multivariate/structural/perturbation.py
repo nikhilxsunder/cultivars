@@ -443,7 +443,7 @@ class PerturbationDSGEResult(_SummaryMixin):
             ``(n_eps, horizon, n_y)``, as deviations from the steady state.
 
         Raises:
-            SpecificationError: If the horizon is not positive.
+            SpecificationError: If ``horizon`` is not an integer of at least 1.
 
         Example:
             For the AR(1) latent state the response decays geometrically at
@@ -476,10 +476,9 @@ class PerturbationDSGEResult(_SummaryMixin):
             True
             >>> res.impulse_responses(horizon=0)
             Traceback (most recent call last):
-            cultivars_engine.exceptions.SpecificationError: horizon must be at least 1; got 0.
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 1; got 0.
         """
-        if horizon < 1:
-            raise SpecificationError(f"horizon must be at least 1; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon", minimum=1)
         return _impulse_responses(self.solution, horizon=horizon, size=size)
 
     def simulate(
