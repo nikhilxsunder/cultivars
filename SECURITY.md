@@ -147,7 +147,7 @@ The clients are installed whether or not you use them, so their dependency trees
 
 cultivars implements several security and quality measures:
 
-- Comprehensive type hints with `mypy --strict` on the public surface
+- Comprehensive type hints checked by `ty` on the public surface
 - Static security analysis using CodeQL
 - Dependency scanning and automated updates through GitHub Dependabot
 - Defensive input validation with specific exception classes throughout

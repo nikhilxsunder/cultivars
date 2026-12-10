@@ -651,7 +651,8 @@ class MinnesotaPrior(Prior):
                 np.zeros((size, context.lag_offset), dtype=np.float64),
                 np.kron(np.ones((1, context.order)), centre),
                 np.zeros((size, context.k_exog), dtype=np.float64),
-            ]
+            ],
+            dtype=np.float64,
         )
         return centre, block
 
@@ -1207,7 +1208,8 @@ class SumOfCoefficientsPrior(Prior):
                 context._lead(size),
                 np.kron(np.ones((1, context.order)), centre),
                 np.zeros((size, context.k_exog), dtype=np.float64),
-            ]
+            ],
+            dtype=np.float64,
         )
         return centre, block
 
@@ -1456,7 +1458,8 @@ class DummyInitialObservationPrior(Prior):
                 context._lead(1, self.tightness),
                 np.kron(np.ones((1, context.order)), mean[None, :]),
                 np.zeros((1, context.k_exog), dtype=np.float64),
-            ]
+            ],
+            dtype=np.float64,
         )
         return mean[None, :], block
 

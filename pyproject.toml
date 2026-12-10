@@ -73,7 +73,7 @@ test = [
 ]
 lint = [
     "ruff",
-    "mypy",
+    "ty",
     "bandit",
     "pip-audit",
     { include-group = "types" },
@@ -154,9 +154,22 @@ exclude = [
 
 # ── tool configs ─────────────────────────────────────────────────────────────
 
-[tool.mypy]
-files = "src/cultivars"
-ignore_missing_imports = true
+[tool.ty.src]
+include = ["src/cultivars"]
+
+# The frozen-dataclass results below redeclare `names`, `order`, `trend` and
+# `nobs`, which cultivars-engine's `_VectorPosteriorDrawsResult` annotates as
+# plain (writable) attributes. The fix is a read-only declaration on the engine
+# base; drop this override once an engine release carries it.
+[[tool.ty.overrides]]
+include = [
+    "src/cultivars/multivariate/large_dim/gibbs.py",
+    "src/cultivars/multivariate/large_dim/student.py",
+    "src/cultivars/multivariate/large_dim/volatility.py",
+]
+
+[tool.ty.overrides.rules]
+incompatible-attribute-override = "ignore"
 
 [tool.ruff]
 line-length = 100

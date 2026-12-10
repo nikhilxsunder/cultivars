@@ -9,6 +9,13 @@ listed under Changed.
 
 ## [Unreleased]
 
+### Changed
+
+- Static type checking moves from mypy to [ty](https://docs.astral.sh/ty/):
+  the `lint` dependency group, the pre-commit hook, the `analyze` workflow
+  and the contributor docs now run `ty check`, configured under `[tool.ty]`
+  in `pyproject.toml`. Suppressions are written as `# ty: ignore[rule]`.
+
 ### Fixed
 
 - `ARMAGARCHResult._summary_table` now gates the half-life note on

@@ -25,9 +25,9 @@ jobs:
         continue-on-error: true
         run: uv run ruff check --exclude "*.pyi" src/cultivars/
 
-      - name: Run mypy (Type Checking)
+      - name: Run ty (Type Checking)
         continue-on-error: true
-        run: uv run mypy src/cultivars/
+        run: uv run ty check src/cultivars/
 
       - name: Run Bandit (Security Check)
         continue-on-error: true
