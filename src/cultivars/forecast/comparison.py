@@ -136,6 +136,7 @@ from cultivars_engine._core._matrices import (
 )
 from cultivars_engine._core._validators import (
     _validate_aligned_series,
+    _validate_order,
 )
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine._internals._tests import _ForecastComparisonTest as ForecastComparisonTest
@@ -1048,9 +1049,9 @@ class ForecastComparison:
             The :class:`ForecastComparisonResult`.
 
         Raises:
-            SpecificationError: If the horizon is not positive or exceeds
-                what the window can support, or the two series are
-                numerically identical.
+            SpecificationError: If the horizon is not an integer of at
+                least 1 or exceeds what the window can support, or the two
+                series are numerically identical.
             NumericalError: If the conditional moment matrix degenerates.
 
         Example:
@@ -1067,8 +1068,7 @@ class ForecastComparison:
                 ...
             cultivars_engine.exceptions.SpecificationError: the two loss series are numerically ...
         """
-        if horizon < 1:
-            raise SpecificationError(f"horizon must be at least 1; got {horizon}.")
+        horizon = _validate_order(horizon, "horizon", minimum=1)
         differential = self._losses_a - self._losses_b
         count = differential.shape[0]
         if horizon >= count // 2:

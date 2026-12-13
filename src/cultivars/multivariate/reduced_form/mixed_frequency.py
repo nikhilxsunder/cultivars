@@ -801,19 +801,23 @@ class MFVAR:
             Traceback (most recent call last):
             cultivars_engine.exceptions.SpecificationError: result does not expose ...
         """
-        missing = [a for a in ("coefficients", "sigma_u", "names") if not hasattr(result, a)]
-        if missing:
+        coefficients = getattr(result, "coefficients", None)
+        sigma_u = getattr(result, "sigma_u", None)
+        names = getattr(result, "names", None)
+        if coefficients is None or sigma_u is None or names is None:
+            found = {"coefficients": coefficients, "sigma_u": sigma_u, "names": names}
+            missing = [name for name, value in found.items() if value is None]
             raise SpecificationError(
                 f"result does not expose {missing}; MFVAR.from_result needs a "
                 "fitted vector autoregression."
             )
         return cls(
-            result.coefficients,  # type: ignore[attr-defined]
-            result.sigma_u,  # type: ignore[attr-defined]
+            coefficients,
+            sigma_u,
             kinds=kinds,
             period=period,
             weights=weights,
-            names=tuple(result.names),  # type: ignore[attr-defined]
+            names=tuple(names),
         )
 
     @property
@@ -1496,8 +1500,8 @@ class MIDASVARResult(
         criteria = self.information_criteria
         stability = self.stability_check()
         polynomial = ", ".join(
-            f"{name}: ({row[0]:+.3f}, {row[1]:+.3f})"
-            for name, row in zip(self.exog_names, self.theta, strict=True)
+            f"{name}: ({theta_1:+.3f}, {theta_2:+.3f})"
+            for name, (theta_1, theta_2) in zip(self.exog_names, self.theta.tolist(), strict=True)
         )
         notes = [
             f"Stable: {self.is_stable}   max |companion root| = {stability.max_modulus:.4f}",

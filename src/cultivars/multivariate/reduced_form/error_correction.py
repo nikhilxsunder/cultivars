@@ -1653,7 +1653,7 @@ class VECMXResult(VECMResult):
         k, p = self.k_endog, self.order
         total = self.endog.shape[0]
         det = _deterministic_columns(
-            _UNRESTRICTED_TREND[cast(CointegrationTrend, self.cointegration_trend)],
+            _UNRESTRICTED_TREND[self.cointegration_trend],
             steps,
             start=total + 1,
         )

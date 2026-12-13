@@ -121,7 +121,7 @@ cultivars is defensible because it is disciplined. A PR is expected to respect t
 ## Coding Standards
 
 - Follow [PEP 8](https://peps.python.org/pep-0008/); style is enforced by `ruff format` and `ruff check`.
-- Provide complete [type hints](https://peps.python.org/pep-0484/) on every public parameter and return value. The public surface must pass `mypy --strict`. Respect superclass contracts, use proper overloads, and do not weaken `Optional` defaults.
+- Provide complete [type hints](https://peps.python.org/pep-0484/) on every public parameter and return value. The public surface must pass `ty check`. Respect superclass contracts, use proper overloads, and do not weaken `Optional` defaults.
 - Write **Google-style docstrings** with doctest examples where they clarify behavior. Document parameters, return values, and every exception raised. Mathematical content uses inline LaTeX in the description.
 - Use meaningful names; keep functions focused. Avoid unnecessary complexity and deep nesting.
 - Practice defensive programming: explicit key/shape/finiteness checks, specific exception classes from `cultivars.exceptions`, and comprehensive error messages. No silent failure, no bare `except:`.
@@ -136,8 +136,8 @@ All code is checked with the following before merge. Run them locally before ope
 uv run ruff check src/cultivars/ tests/
 uv run ruff format --check src/cultivars/ tests/
 
-# Strict static type checking on the public surface
-uv run mypy src/cultivars/
+# Static type checking on the public surface
+uv run ty check src/cultivars/
 
 # Layer-dependency enforcement
 uv run import-linter --config pyproject.toml
@@ -217,7 +217,7 @@ cultivars does **not** use `assert` for runtime input validation. Because `pytho
 
 GitHub Actions runs on every push and PR. The pipeline blocks merge on any of:
 
-- `mypy --strict` failure on the public surface.
+- `ty check` failure on the public surface.
 - `ruff check` / `ruff format --check` failure.
 - `pytest --cov=cultivars --cov-fail-under=90` failure.
 - `import-linter` failure on the layer dependencies.

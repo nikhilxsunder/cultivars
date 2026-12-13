@@ -64,7 +64,7 @@ cd docs && make html
 - [ ] Tests added/updated and pass locally
 - [ ] Coverage ≥ 90% overall
 - [ ] Reference-comparison test added/updated if this adds or changes an estimator (vs. statsmodels / R / analytic values)
-- [ ] `uv run mypy src/cultivars/`, `uv run ruff check`, `uv run ruff format --check`, and `uv run import-linter` all pass
+- [ ] `uv run ty check src/cultivars/`, `uv run ruff check`, `uv run ruff format --check`, and `uv run import-linter` all pass
 - [ ] Docs updated (Google-style docstrings and/or Sphinx) if behavior or API changed
 - [ ] Examples and `CHANGELOG` updated if relevant
 - [ ] Commits are signed off (DCO: `git commit -s`)

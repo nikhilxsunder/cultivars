@@ -216,8 +216,9 @@ unconstrained, so a negative estimate is reported as reverse asymmetry.
    ['EGARCH(1, 1, 1)', 'GJR(1, 1, 1)', 'GARCH(1, 1)']
    None 0.966
 
-For EGARCH, ``persistence`` is :math:`\sum_j \beta_j` (the AR root of the
-log variance) and ``unconditional_variance`` is ``None``: the stationary
+For EGARCH, ``persistence`` is the largest modulus of the companion
+eigenvalues of :math:`1 - \sum_j \beta_j L^j` (:math:`|\beta_1|` at
+``q = 1``) and ``unconditional_variance`` is ``None``: the stationary
 level is the mean of a lognormal and has no closed form in the reported
 parameters. For the level families ``persistence`` is
 :math:`\sum\alpha_i + \tfrac12\sum\gamma_k + \sum\beta_j`.
