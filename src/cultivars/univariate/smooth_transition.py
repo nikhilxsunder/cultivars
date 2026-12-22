@@ -623,7 +623,7 @@ class LSTAR(_SmoothTransitionModel[STARResult]):
             >>> rng = np.random.default_rng(0)
             >>> res = LSTAR(rng.standard_normal(300), order=1).fit()
             >>> res.transition, res.nobs, res.n_params
-            ('logistic', 299, 6)
+            ('logistic', 299, 7)
             >>> LSTAR(np.ones(100), order=1).fit()
             Traceback (most recent call last):
                 ...

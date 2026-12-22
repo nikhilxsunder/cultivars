@@ -430,7 +430,9 @@ class StudentBVARResult(_VectorPosteriorDrawsResult):
 
         Reported alongside the scale rather than instead of it, because the
         scale is what the structural factorization and the predictive
-        consume. Requires ``df > 2``, which the estimator guarantees.
+        consume. Requires ``df > 2``. A stated ``df`` is refused at or
+        below two, and an estimated one is drawn from a grid that starts at
+        three, so the ratio is finite for every draw and for their mean.
 
         Example:
             >>> import numpy as np

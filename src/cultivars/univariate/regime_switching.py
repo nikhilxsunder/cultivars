@@ -786,10 +786,10 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             >>> res = MarkovSwitchingAR(rng.standard_normal(300), order=1).fit(seed=0, n_init=2)
             >>> res.simulate(50, seed=1).shape
             (50,)
-            >>> res.simulate(0)  # doctest: +ELLIPSIS
+            >>> res.simulate(0)
             Traceback (most recent call last):
                 ...
-            cultivars_engine.exceptions.SpecificationError: n must be positive and burn ...
+            cultivars_engine.exceptions.SpecificationError: n must be >= 1; got 0.
         """
         return self.simulate_regimes(n, seed=seed, burn=burn)[0]
 

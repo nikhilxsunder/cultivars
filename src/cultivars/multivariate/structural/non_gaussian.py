@@ -327,11 +327,9 @@ class NonGaussianSVAR(_IdentificationModel[SVARResult]):
         refinement, residual = _solve(objective)
         rotation = warm @ refinement
 
-        shocks = whitened @ rotation
-        kurtosis = (shocks**4).mean(axis=0) - 3.0
-        order = np.argsort(np.abs(kurtosis))[::-1]
+        unordered = whitened @ rotation
+        order = np.argsort(np.abs((unordered**4).mean(axis=0) - 3.0))[::-1]
         rotation = rotation[:, order]
-        kurtosis = kurtosis[order]
 
         impact = factor @ rotation
         for j in range(k):
@@ -339,7 +337,13 @@ class NonGaussianSVAR(_IdentificationModel[SVARResult]):
             if column[int(np.argmax(np.abs(column)))] < 0.0:
                 impact[:, j] = -column
                 rotation[:, j] = -rotation[:, j]
-        skewness = ((whitened @ rotation) ** 3).mean(axis=0)
+        # Both moments are read from the shocks as reported: after the columns
+        # are ordered and signed. Kurtosis does not change with the sign, but
+        # taking the two from one array keeps them on the same shocks under
+        # any later change to the ordering or the normalization.
+        shocks = whitened @ rotation
+        skewness = (shocks**3).mean(axis=0)
+        kurtosis = (shocks**4).mean(axis=0) - 3.0
 
         skew_noise = 4.0 * float(np.sqrt(6.0 / nobs))
         kurt_noise = 4.0 * float(np.sqrt(24.0 / nobs))

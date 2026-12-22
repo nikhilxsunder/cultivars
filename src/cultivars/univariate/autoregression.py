@@ -384,7 +384,7 @@ class ARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin, _StationarityMixin
             >>> res.simulate(0)
             Traceback (most recent call last):
                 ...
-            cultivars_engine.exceptions.SpecificationError: n must be at least 1; got 0.
+            cultivars_engine.exceptions.SpecificationError: n must be >= 1; got 0.
         """
         rng = seed if isinstance(seed, np.random.Generator) else np.random.default_rng(seed)
         time = np.arange(1, n + 1, dtype=np.float64)

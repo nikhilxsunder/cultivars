@@ -123,7 +123,7 @@ Example:
     ...     y[t] = phi * y[t - 1] + rng.standard_normal()
     >>> hard = SETAR(y, order=1, delay=1).fit()
     >>> linear = AR(y, order=1).fit()
-    >>> bool(hard.information_criteria.bic < linear.information_criteria.bic - 20)
+    >>> bool(hard.information_criteria.bic < linear.information_criteria.bic - 15)
     True
     >>> hard.is_regimewise_stationary, bool(abs(hard.threshold) < 0.3)
     (True, True)
@@ -185,9 +185,10 @@ class SETARResult(_ObservedRegimeResult):
         strict comparison on the upper side, so a transition value
         landing exactly on the threshold is counted as it was when the
         coefficients were solved for. ``n_params`` counts the two
-        coefficient blocks and the threshold, not the variance, so the
-        criteria are comparable with :class:`~cultivars.univariate.smooth_transition.STARResult`
-        but sit one parameter below the linear families' convention.
+        coefficient blocks, the threshold, the innovation variance, and
+        the delay when it was searched, so the criteria are on the same
+        footing as the linear families' and as
+        :class:`~cultivars.univariate.smooth_transition.STARResult`.
         ``searched_delay`` is ``True`` only when more than one delay was
         on the grid: ``SETAR(y, order=1)`` has nothing to search.
 
@@ -236,7 +237,7 @@ class SETARResult(_ObservedRegimeResult):
         >>> bool(abs(res.upper_params[1] + 0.4) < 0.25), res.is_regimewise_stationary
         (True, True)
         >>> res.n_params, round(res.sigma2, 2)
-        (5, 0.99)
+        (6, 0.99)
     """
 
     self_exciting: bool

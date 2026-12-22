@@ -179,8 +179,8 @@ class TVARResult(_VectorObservedRegimeResult):
         a transition value exactly at the threshold is lower; the threshold
         itself is a grid quantile of the sample, so it is always an
         observed value of :math:`z`. ``n_params`` counts both regimes'
-        coefficients, both covariances and the threshold, but not a
-        searched delay. The threshold is not identified under linearity,
+        coefficients, both covariances, the threshold, and the delay when
+        it was searched. The threshold is not identified under linearity,
         so information criteria rank specifications but do not test for a
         threshold, and :meth:`likelihood_ratio_test` refuses rather than
         return a chi-squared p-value that is not one. Standard errors are

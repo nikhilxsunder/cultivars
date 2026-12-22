@@ -241,11 +241,12 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     Note:
         QML reads the data only through :math:`\log (y_t - c)^2`, which
         discards the sign of :math:`y_t - c`; a leverage correlation is
-        therefore not identified by it and comes back as ``rho = 0.0``
-        with the parameter count unchanged, and :math:`\nu` is weakly
-        identified because the degrees of freedom enter only through the
-        two moments of :math:`\log \varepsilon_t^2`. The samplers on
-        :class:`SV` are the estimators for either. The linearized sample
+        therefore not identified by it, and ``fit()`` refuses a leveraged
+        model under QML. :math:`\nu` is weakly identified because the
+        degrees of freedom enter only through the two moments of
+        :math:`\log \varepsilon_t^2`. ``fit(method="particle")`` estimates
+        either; the samplers estimate :math:`\nu` and refuse leverage, for
+        which they carry no prior. The linearized sample
         is :math:`\log\bigl((y_t - c)^2 + 10^{-6}\bigr)`, the offset
         guarding an exact zero. Standard errors are not yet reported by
         this estimator.
@@ -311,7 +312,7 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """Student-t degrees of freedom, or ``None`` under Gaussian tails."""
 
     rho: float
-    """Leverage correlation; ``0.0`` without leverage or under QML."""
+    """Leverage correlation; ``0.0`` without leverage. Estimated by the particle fit only."""
 
     llf: float
     """Quasi-likelihood (QML) or particle likelihood estimate at the optimum."""
@@ -830,8 +831,9 @@ class SV(_StochasticVolatilityModel[SVResult]):
             The fitted :class:`SVResult`.
 
         Raises:
-            SpecificationError: If the method is unknown, or
-                ``n_particles`` is below 50 under ``"particle"``.
+            SpecificationError: If the method is unknown, ``n_particles`` is
+                below 50 under ``"particle"``, or the model carries leverage
+                under ``"qml"``, which cannot estimate it.
 
         Example:
             QML is the fast estimator; the particle estimator starts from
@@ -902,8 +904,9 @@ class SV(_StochasticVolatilityModel[SVResult]):
             mean log-variance path and the convergence diagnostics.
 
         Raises:
-            SpecificationError: If the method is unknown or the draw
-                bookkeeping is inconsistent.
+            SpecificationError: If the method is unknown, the draw
+                bookkeeping is inconsistent, or the model carries leverage,
+                on which neither sampler states a prior.
 
         Example:
             >>> import numpy as np

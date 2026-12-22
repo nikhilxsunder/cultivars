@@ -11,6 +11,32 @@ listed under Changed.
 
 ### Changed
 
+- The engine pin moves to `cultivars-engine==0.0.6`; see its changelog.
+  What changes in this package with it:
+  - `SETARResult.n_params` and `STARResult.n_params` count the innovation
+    variance, and `SETARResult.n_params` and `TVARResult.n_params` count
+    the delay when it was searched (#231, #237). Information criteria of
+    these models rise by `log(nobs)` on BIC per added parameter, so a
+    ranking against a linear fit can change.
+  - `SV(y, leverage=True).fit()` raises `SpecificationError` under the
+    default quasi-likelihood method, which cannot estimate leverage, and
+    so does `sample()`. `fit(method="particle")` estimates `rho`; it
+    returned `0.0` before. `SV(y, dist="t").fit(method="particle")`
+    estimates `nu`.
+  - Every array on a fitted vector result is read-only (#339). Assigning
+    into `result.resid`, or into what `PanelVARResult.unit_series` or
+    `unit_residuals` return, raises NumPy's `ValueError`; take a `.copy()`
+    to change one.
+  - `StudentBVARResult.innovation_covariance` is finite for every draw:
+    the grid of sampled degrees of freedom starts at 3, not 2 (#199).
+  - Samplers refuse `thin > n_draws - n_burn` and a negative `n_burn`;
+    Markov-switching fits refuse `max_iter`, `n_init` or `screen_iter`
+    below one; `simulate` refuses a fractional `n` with
+    `SpecificationError`, in the words `n must be >= 1; got 0.`
+  - GARCH, GJR and EGARCH models with more than one lag in a block fit;
+    they returned their starting values with `llf = -1e10`.
+- `SpectralDensity` and `SpectralCausality` name all seven members of the
+  closed-system contract when they refuse a result (#89).
 - `DFM` raises `SpecificationError`, not `DimensionError`, when `n_factors`
   exceeds what the panel supports (#166), as `FAVAR` does.
 - Static type checking moves from mypy to [ty](https://docs.astral.sh/ty/):
@@ -20,6 +46,11 @@ listed under Changed.
 
 ### Added
 
+- `BVARResult.ma_representation`, the moving-average matrices at the
+  posterior-mean coefficients, inherited by `HierarchicalBVARResult`
+  (#206, #89). With the engine's matching member on the Gibbs-sampled
+  results, all five Bayesian VAR results are accepted by `Spillover`,
+  `SpectralDensity` and `SpectralCausality`.
 - `unconditional_mean` on `ARMAGARCHResult` and `ARMAFIGARCHResult` (#54).
 - `SetIdentifiedSVARResult.zeros` (#446).
 
@@ -30,6 +61,13 @@ listed under Changed.
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
 - A boolean or fractional `horizon` raises `SpecificationError` (#517).
+- `PanelVARResult.portmanteau_test` charges the pooled lags, not the unit
+  dummies, against its degrees of freedom (#336). With dummies charged
+  like lags, six units left four autocovariances no degrees of freedom
+  and at fifty units no lag count passed.
+- `NonGaussianSVAR.identify` reads skewness and excess kurtosis from the
+  same array, the shocks after ordering and sign normalization (#424).
+  The reported numbers are unchanged.
 - `VECMXResult.summary()`, `str()` and the HTML repr return a table (#294).
   The inherited table asked for a stability check, which a conditional
   model refuses, so every fitted VECMX was unprintable. The conditional
