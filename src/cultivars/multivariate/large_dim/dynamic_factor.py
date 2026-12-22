@@ -127,9 +127,9 @@ from dataclasses import dataclass, field
 import numpy as np
 import numpy.typing as npt
 from cultivars_engine._core._estimators import _principal_components
-from cultivars_engine._core._validators import _validate_endog_matrix
+from cultivars_engine._core._validators import _validate_endog_matrix, _validate_order
 from cultivars_engine._internals._mixins import _SummaryMixin
-from cultivars_engine.exceptions import DimensionError, SpecificationError
+from cultivars_engine.exceptions import SpecificationError
 from cultivars_engine.summary import SummaryTable
 
 from ..reduced_form.vector_autoregression import VAR, VARResult
@@ -459,12 +459,11 @@ class DFM:
         series_names: One label per series. Defaults to ``x1 ... xN``.
 
     Raises:
-        SpecificationError: If ``n_factors`` or ``max_factors`` is not a
-            positive integer, or ``series_names`` does not have one entry
-            per column. A negative ``order`` is rejected by the factor
-            VAR at ``fit``.
-        DimensionError: If the panel is not a time-down-the-rows matrix
-            or ``n_factors`` exceeds ``min(nobs - 1, n_series)``.
+        SpecificationError: If ``order`` is not a non-negative integer,
+            ``n_factors`` or ``max_factors`` is not a positive integer,
+            ``n_factors`` exceeds ``min(nobs - 1, n_series)``, or
+            ``series_names`` does not have one entry per column.
+        DimensionError: If the panel is not a time-down-the-rows matrix.
 
     See Also:
         * :class:`DFMResult` -- the record ``fit`` returns.
@@ -499,7 +498,10 @@ class DFM:
         (3, (0,), 2)
         >>> DFM(panel, order=1, n_factors=31)  # doctest: +ELLIPSIS
         Traceback (most recent call last):
-        cultivars_engine.exceptions.DimensionError: n_factors (31) exceeds what a (200, 30) ...
+        cultivars_engine.exceptions.SpecificationError: n_factors (31) exceeds what a (200, 30) ...
+        >>> DFM(panel, order=1.5)
+        Traceback (most recent call last):
+        cultivars_engine.exceptions.SpecificationError: order must be an integer; got 1.5.
     """
 
     __slots__ = ("_max_factors", "_n_factors", "_order", "_panel", "_series_names")
@@ -536,7 +538,7 @@ class DFM:
             if int(n_factors) != n_factors or n_factors < 1:
                 raise SpecificationError(f"n_factors must be an integer >= 1; got {n_factors!r}.")
             if n_factors > ceiling:
-                raise DimensionError(
+                raise SpecificationError(
                     f"n_factors ({n_factors}) exceeds what a ({nobs}, "
                     f"{n_series}) panel can support."
                 )
@@ -544,7 +546,7 @@ class DFM:
             raise SpecificationError(f"max_factors must be an integer >= 1; got {max_factors!r}.")
         self._n_factors = None if n_factors is None else int(n_factors)
         self._max_factors = min(int(max_factors), ceiling)
-        self._order = int(order)
+        self._order = _validate_order(order, "order", minimum=0)
         if series_names is None:
             self._series_names = tuple(f"x{i + 1}" for i in range(n_series))
         else:
@@ -613,10 +615,6 @@ class DFM:
 
         Returns:
             The fitted :class:`DFMResult`.
-
-        Raises:
-            SpecificationError: If ``order`` is negative, from the factor
-                VAR.
 
         Example:
             >>> import numpy as np

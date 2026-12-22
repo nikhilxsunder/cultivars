@@ -136,7 +136,9 @@ import numpy.typing as npt
 from cultivars_engine._core._estimators import _principal_components
 from cultivars_engine._core._types import Trend
 from cultivars_engine._core._validators import (
+    _validate_choice,
     _validate_exog_matrix,
+    _validate_order,
     _validate_wide_panel,
 )
 from cultivars_engine._internals._mixins import _SummaryMixin
@@ -454,10 +456,10 @@ class FAVAR:
 
     Raises:
         SpecificationError: If ``n_factors`` is not a positive integer or
-            exceeds what the panel supports, a label set has the wrong
-            length or repeats, a slow name is unknown, too few slow series
-            are declared, or ``order`` or ``trend`` is rejected by the
-            augmented VAR at ``fit``.
+            exceeds what the panel supports, ``order`` is not a
+            non-negative integer, ``trend`` is not a recognized choice, a
+            label set has the wrong length or repeats, a slow name is
+            unknown, or too few slow series are declared.
         DimensionError: If the panel is not a time-down-the-rows matrix or
             the observed block does not have one row per panel period.
 
@@ -562,8 +564,8 @@ class FAVAR:
                 f"n_factors ({n_factors}) exceeds what a ({nobs}, {n_series}) panel can support."
             )
         self._n_factors = int(n_factors)
-        self._order = int(order)
-        self._trend: Trend = trend
+        self._order = _validate_order(order, "order", minimum=0)
+        self._trend: Trend = _validate_choice(trend, Trend, "trend")
         if panel_names is None:
             self._panel_names = tuple(f"x{i + 1}" for i in range(n_series))
         else:

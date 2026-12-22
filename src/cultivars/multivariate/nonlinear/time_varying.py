@@ -809,6 +809,37 @@ class TVPSVARResult(_SummaryMixin, _ConvergenceMixin):
         """
         return self.source.nobs
 
+    def _draw_arrays(self) -> dict[str, npt.NDArray[np.float64]]:
+        """The kept draws of the reduced form this view was identified from.
+
+        The structural view samples nothing of its own: its impact path is a
+        function of the reduced-form draws. Its chain diagnostics are
+        therefore those of the source, and :meth:`convergence` reads them
+        through this hook; without it the view had no draws to assess and
+        the method raised.
+
+        Returns:
+            The source's draw arrays, keyed as the source keys them.
+
+        Example:
+            >>> import numpy as np
+            >>> y = np.random.default_rng(0).standard_normal((120, 2))
+            >>> source = TVPVAR(y, order=1, training=30).fit(n_draws=12, n_burn=4, seed=0)
+            >>> svar = TVPSVAR(source).identify()
+            >>> sorted(svar._draw_arrays()) == sorted(source._draw_arrays())
+            True
+        """
+        return self.source._draw_arrays()
+
+    def _draw_labels(self) -> dict[str, tuple[str, ...]]:
+        """Element labels of the source's draw arrays.
+
+        Returns:
+            The source's labels, so a report on the structural view names its
+            quantities as the reduced form's report does.
+        """
+        return self.source._draw_labels()
+
     def impact(self, t: int) -> npt.NDArray[np.float64]:
         """The posterior mean structural impact matrix at date ``t``.
 

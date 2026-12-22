@@ -137,6 +137,7 @@ from cultivars_engine._core._types import (
 from cultivars_engine._core._validators import (
     _validate_choice,
     _validate_curves,
+    _validate_order,
 )
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine.exceptions import DimensionError, NumericalError, SpecificationError
@@ -642,8 +643,9 @@ class FunctionalVAR:
             trend: Deterministic terms of the factor VAR.
 
         Raises:
-            SpecificationError: If the basis, its parameters, or the grid are
-                malformed for the chosen basis.
+            SpecificationError: If ``order`` is not a non-negative integer,
+                or the basis, its parameters, or the grid are malformed for
+                the chosen basis.
             DimensionError: If the shapes disagree. A sample too short for
                 the factor VAR the projection implies is caught at ``fit()``.
             NumericalError: If the curves or the grid are non-finite.
@@ -681,7 +683,7 @@ class FunctionalVAR:
         if np.any(np.diff(self._grid) <= 0):
             raise SpecificationError("grid must be strictly increasing.")
         self._basis: str = _validate_choice(basis, FunctionalBasis, "basis")
-        self._order = int(order)
+        self._order = _validate_order(order, "order", minimum=0)
         self._trend: Trend = _validate_choice(trend, Trend, "trend")
 
         if n_components is not None and (int(n_components) != n_components or n_components < 1):

@@ -11,6 +11,8 @@ listed under Changed.
 
 ### Changed
 
+- `DFM` raises `SpecificationError`, not `DimensionError`, when `n_factors`
+  exceeds what the panel supports (#166), as `FAVAR` does.
 - Static type checking moves from mypy to [ty](https://docs.astral.sh/ty/):
   the `lint` dependency group, the pre-commit hook, the `analyze` workflow
   and the contributor docs now run `ty check`, configured under `[tool.ty]`
@@ -28,6 +30,32 @@ listed under Changed.
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
 - A boolean or fractional `horizon` raises `SpecificationError` (#517).
+- `VECMXResult.summary()`, `str()` and the HTML repr return a table (#294).
+  The inherited table asked for a stability check, which a conditional
+  model refuses, so every fitted VECMX was unprintable. The conditional
+  table says that no companion root is reported and names the exogenous
+  block in its metadata.
+- The `beta` rows of a VECMX summary are labelled over the modelled and
+  then the exogenous variables (#289). The labels came from the modelled
+  variables alone, so the exogenous rows were printed under the wrong
+  names.
+- `VECMXResult.to_varx()` carries a restricted constant or trend in its
+  deterministic block (#295). The term inside `beta` was dropped, so the
+  levels form of a `restricted_constant` unit missed its intercept and a
+  `restricted_trend` unit its slope, and a `GVAR` built from such units
+  had the wrong deterministic block and read `trend == "n"`.
+- `TVPSVARResult.convergence()` reports the chain diagnostics of the
+  reduced form it was identified from (#246). It raised, because the
+  structural view holds no draws of its own.
+- `DFM`, `FAVAR` and `FunctionalVAR` check `order` at construction (#156,
+  #165, #304). A negative order was refused only inside `fit`, and a
+  fractional or boolean one was truncated without a message. `FAVAR`
+  checks `trend` there as well. Order zero stays available in all three.
+- `GVAR` refuses a system of fewer than two units, a variable label
+  repeated within one unit, and a unit whose foreign block does not have
+  one variable per modelled variable (#278, #272, #273). The first failed
+  on the weight rows with a message about rescaling, the second was
+  accepted, and the third failed inside the solver with a NumPy error.
   The checks only compared it with its lower bound, so `True` could pass
   as 1 and `2.5` was truncated or failed later with a `TypeError`. This
   covers the impulse-response and moving-average methods of the
