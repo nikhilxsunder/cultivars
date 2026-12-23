@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T21:20:30+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>TVPVAR &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.nonlinear.time_varying.TVPVAR.5156854c-da31-4123-b830-f97fd5ec1bf6.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.nonlinear.time_varying.TVPVAR.0b624129-a905-4681-ac5a-869f2958d605.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.nonlinear.time_varying.TVPVAR';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1715,7 +1715,7 @@
 <h1>TVPVAR<a class="headerlink" href="#tvpvar" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="cultivars.multivariate.nonlinear.time_varying.TVPVAR">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cultivars.multivariate.nonlinear.time_varying.</span></span><span class="sig-name descname"><span class="pre">TVPVAR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">endog</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'c'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/nonlinear/time_varying.py#L1001-L1163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.nonlinear.time_varying.TVPVAR" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cultivars.multivariate.nonlinear.time_varying.</span></span><span class="sig-name descname"><span class="pre">TVPVAR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">endog</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'c'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/nonlinear/time_varying.py#L1019-L1196"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.nonlinear.time_varying.TVPVAR" title="Link to this definition">#</a></dt>
 <dd><p>Time-varying-parameter VAR with constant innovation covariance.</p>
 <p>The stacked coefficient vector follows a random walk,
 <span class="math notranslate nohighlight">\(\beta_t = \beta_{t-1} + \eta_t\)</span> with <span class="math notranslate nohighlight">\(\eta_t \sim N(0, Q)\)</span>,
@@ -1728,6 +1728,20 @@ covariance an inverse-Wishart prior with scale
 degrees of freedom, and <span class="math notranslate nohighlight">\(\Sigma\)</span> an inverse-Wishart prior centred
 on the training covariance with <span class="math notranslate nohighlight">\(k + 2\)</span> degrees of freedom. The
 training rows are then discarded.</p>
+<p><span class="math notranslate nohighlight">\(\tau\)</span> is the training length and <span class="math notranslate nohighlight">\(D\)</span> the state dimension,
+<code class="docutils literal notranslate"><span class="pre">k</span></code> times the regressors per equation. Primiceri’s degrees of freedom
+are <span class="math notranslate nohighlight">\(\tau\)</span>, and the prior mean of the drift covariance is
+<span class="math notranslate nohighlight">\(k_Q^2\,\hat V_0\,\nu_Q / (\nu_Q - D - 1)\)</span>: close to
+<span class="math notranslate nohighlight">\(k_Q^2\,\hat V_0\)</span> only when the training sample is long against
+the state dimension. An inverse-Wishart of dimension <span class="math notranslate nohighlight">\(D\)</span> has no
+mean below <span class="math notranslate nohighlight">\(D + 2\)</span> degrees of freedom, so a training sample
+shorter than that is replaced by <span class="math notranslate nohighlight">\(D + 2\)</span> in both the degrees of
+freedom and the scale. The prior then weighs as <span class="math notranslate nohighlight">\(D + 2\)</span>
+observations, more than the training sample has rows, and its mean is
+<span class="math notranslate nohighlight">\((D + 2)\,k_Q^2\,\hat V_0\)</span>, a far larger allowed drift than
+<code class="docutils literal notranslate"><span class="pre">k_drift</span></code> read alone suggests. With forty training rows that is every
+system with <span class="math notranslate nohighlight">\(D &gt; 38\)</span>, five variables at two lags among them. The
+summary carries a note when it applies.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2078,7 +2092,7 @@ autoregressions and monetary policy. <em>Review of Economic Studies</em>,
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>ARFIMAResult.is_stationary &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.fractional_integration.ARFIMAResult.is_stationary.45167310-bcd1-4f1a-8753-20ce2dfa125e.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.fractional_integration.ARFIMAResult.is_stationary.72ec1dd3-4bf2-45ca-ad10-de7da7cabf80.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.fractional_integration.ARFIMAResult.is_stationary';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -106,7 +106,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1711,13 +1711,17 @@
 <h1>ARFIMAResult.is_stationary<a class="headerlink" href="#arfimaresult-is-stationary" title="Link to this heading">#</a></h1>
 <dl class="py property">
 <dt class="sig sig-object py" id="cultivars.univariate.fractional_integration.ARFIMAResult.is_stationary">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ARFIMAResult.</span></span><span class="sig-name descname"><span class="pre">is_stationary</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/fractional_integration.py#L320-L337"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.fractional_integration.ARFIMAResult.is_stationary" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ARFIMAResult.</span></span><span class="sig-name descname"><span class="pre">is_stationary</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/fractional_integration.py#L320-L341"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.fractional_integration.ARFIMAResult.is_stationary" title="Link to this definition">#</a></dt>
 <dd><p>Whether the process is covariance stationary.</p>
 <p>Overrides the short-memory test because stationarity here has two
 conditions, not one: the fractional order must satisfy <code class="docutils literal notranslate"><span class="pre">|d|</span> <span class="pre">&lt;</span> <span class="pre">0.5</span></code>
-<em>and</em> the short-memory autoregressive block must be stable. Inheriting
-the AR-only test would report a unit-root-like <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">=</span> <span class="pre">0.9</span></code> process as
-stationary purely because its ARMA block is well behaved.</p>
+<em>and</em> the short-memory autoregressive block must be stable. The
+estimator confines <code class="docutils literal notranslate"><span class="pre">d</span></code> to <code class="docutils literal notranslate"><span class="pre">(-0.499,</span> <span class="pre">0.499)</span></code>, so on a result
+produced by <code class="docutils literal notranslate"><span class="pre">fit</span></code> the first condition always holds and the
+verdict is decided by the autoregressive block; the check on <code class="docutils literal notranslate"><span class="pre">d</span></code>
+guards a record constructed by hand. A fitted <code class="docutils literal notranslate"><span class="pre">d</span></code> at
+<code class="docutils literal notranslate"><span class="pre">+/-0.499</span></code> passes this test and is still the data asking for
+integer differencing: read the bound, not this flag, for that.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/index.html#module-numpy"><span class="nn">numpy</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -1955,7 +1959,7 @@ stationary purely because its ARMA block is well behaved.</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

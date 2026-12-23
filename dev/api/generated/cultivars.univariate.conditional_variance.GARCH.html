@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-10T23:16:43+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>GARCH &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.conditional_variance.GARCH.17ce30d8-9092-4dc6-b360-2dc1f84381e4.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.conditional_variance.GARCH.079213d2-1fc6-4959-ac23-3b884f98c958.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.conditional_variance.GARCH';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-10"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1712,7 +1712,7 @@
 <h1>GARCH<a class="headerlink" href="#garch" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="cultivars.univariate.conditional_variance.GARCH">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cultivars.univariate.conditional_variance.</span></span><span class="sig-name descname"><span class="pre">GARCH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">endog</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ar_lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'constant'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/conditional_variance.py#L1537-L1671"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.conditional_variance.GARCH" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cultivars.univariate.conditional_variance.</span></span><span class="sig-name descname"><span class="pre">GARCH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">endog</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ar_lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'constant'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/conditional_variance.py#L1580-L1718"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.conditional_variance.GARCH" title="Link to this definition">#</a></dt>
 <dd><p>Symmetric GARCH(p, q) with an optional AR mean.</p>
 <p>The variance recursion</p>
 <div class="math notranslate nohighlight">
@@ -1721,9 +1721,13 @@
 <p>under a constant, zero, or autoregressive mean, the two estimated
 jointly by Gaussian maximum likelihood. Positivity is enforced by
 searching <span class="math notranslate nohighlight">\(\omega\)</span> in logs and the coefficients through a
-transform that keeps them non-negative; stationarity is not imposed,
-so a persistence at or above one is reported as such rather than
-clipped. Both <span class="math notranslate nohighlight">\(p = 0\)</span> and <span class="math notranslate nohighlight">\(q = 0\)</span> are allowed – the
+transform that keeps them non-negative. Covariance stationarity is
+imposed by the search: a draw whose persistence
+<span class="math notranslate nohighlight">\(\sum_i \alpha_i + \sum_j \beta_j\)</span> is at or above <code class="docutils literal notranslate"><span class="pre">0.999</span></code> is
+inadmissible, so a fitted model is covariance stationary by
+construction, and an integrated variance shows up as a persistence
+pinned just below that cap, never as a value at or above one. Both
+<span class="math notranslate nohighlight">\(p = 0\)</span> and <span class="math notranslate nohighlight">\(q = 0\)</span> are allowed – the
 first is a pure variance autoregression, the second an ARCH(p) – and
 the asymmetry order is fixed at zero; <a class="reference internal" href="cultivars.univariate.conditional_variance.GJR.html#cultivars.univariate.conditional_variance.GJR" title="cultivars.univariate.conditional_variance.GJR"><code class="xref py py-class docutils literal notranslate"><span class="pre">GJR</span></code></a> is the family with
 a sign term.</p>
@@ -2074,7 +2078,7 @@ changed:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-10 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

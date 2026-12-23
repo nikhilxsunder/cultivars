@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>LongMemorySVResult.at_boundary &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.structural.stochastic_volatility.LongMemorySVResult.at_boundary.2bc9096a-dc5a-4fa7-8bd3-02cce6ce9d04.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.structural.stochastic_volatility.LongMemorySVResult.at_boundary.4a1e0a31-6583-475c-b357-c1cee40e59ce.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.structural.stochastic_volatility.LongMemorySVResult.at_boundary';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -106,7 +106,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1714,12 +1714,18 @@
 <h1>LongMemorySVResult.at_boundary<a class="headerlink" href="#longmemorysvresult-at-boundary" title="Link to this heading">#</a></h1>
 <dl class="py property">
 <dt class="sig sig-object py" id="cultivars.multivariate.structural.stochastic_volatility.LongMemorySVResult.at_boundary">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">LongMemorySVResult.</span></span><span class="sig-name descname"><span class="pre">at_boundary</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/structural/stochastic_volatility.py#L779-L799"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.structural.stochastic_volatility.LongMemorySVResult.at_boundary" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">LongMemorySVResult.</span></span><span class="sig-name descname"><span class="pre">at_boundary</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/structural/stochastic_volatility.py#L783-L809"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.structural.stochastic_volatility.LongMemorySVResult.at_boundary" title="Link to this definition">#</a></dt>
 <dd><p>Whether <code class="docutils literal notranslate"><span class="pre">d</span></code> sits at the stationarity boundary of the search.</p>
-<p>The Whittle criterion is maximized over <code class="docutils literal notranslate"><span class="pre">|d|</span> <span class="pre">&lt;</span> <span class="pre">0.5</span></code>; an estimate
-within <code class="docutils literal notranslate"><span class="pre">0.01</span></code> of that edge means the data prefer a nonstationary
+<p>The Whittle criterion is maximized over <code class="docutils literal notranslate"><span class="pre">|d|</span> <span class="pre">&lt;</span> <span class="pre">0.5</span></code>, and the flag
+is raised within <code class="docutils literal notranslate"><span class="pre">0.01</span></code> of either edge. The two edges mean
+different things. At the upper one the data prefer a nonstationary
 log variance, and <code class="docutils literal notranslate"><span class="pre">d</span></code> should be read as a lower bound rather than
-a point.</p>
+a point. At the lower one the search ran out of room toward
+antipersistence, which in practice is the mark of a criterion that
+is flat in <code class="docutils literal notranslate"><span class="pre">d</span></code> because the volatility signal is negligible
+(<code class="docutils literal notranslate"><span class="pre">sigma2</span></code> near zero), not of a nonstationary log variance; there
+<code class="docutils literal notranslate"><span class="pre">d</span></code> is not informative in either direction. The summary note says
+which edge was reached.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>A random-walk log variance pushes <code class="docutils literal notranslate"><span class="pre">d</span></code> to the edge:</p>
@@ -1960,7 +1966,7 @@ a point.</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

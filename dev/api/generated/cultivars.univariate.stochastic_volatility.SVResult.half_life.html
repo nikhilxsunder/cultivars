@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T22:08:43+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>SVResult.half_life &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.stochastic_volatility.SVResult.half_life.4770ebab-0809-4b76-bf0c-69e4d90d8d45.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.stochastic_volatility.SVResult.half_life.5955f16e-67ce-48fe-9339-beb718c2e295.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.stochastic_volatility.SVResult.half_life';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -106,7 +106,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1711,9 +1711,21 @@
 <h1>SVResult.half_life<a class="headerlink" href="#svresult-half-life" title="Link to this heading">#</a></h1>
 <dl class="py property">
 <dt class="sig sig-object py" id="cultivars.univariate.stochastic_volatility.SVResult.half_life">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">SVResult.</span></span><span class="sig-name descname"><span class="pre">half_life</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/stochastic_volatility.py#L433-L454"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.stochastic_volatility.SVResult.half_life" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">SVResult.</span></span><span class="sig-name descname"><span class="pre">half_life</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/univariate/stochastic_volatility.py#L433-L463"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.univariate.stochastic_volatility.SVResult.half_life" title="Link to this definition">#</a></dt>
 <dd><p>Periods for a log-variance shock to halve, <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">0.5</span> <span class="pre">/</span> <span class="pre">log</span> <span class="pre">phi</span></code>.</p>
-<p>Returns <code class="docutils literal notranslate"><span class="pre">inf</span></code> when <code class="docutils literal notranslate"><span class="pre">phi</span></code> is outside <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The half-life for <code class="docutils literal notranslate"><span class="pre">phi</span></code> in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, and <code class="docutils literal notranslate"><span class="pre">inf</span></code> otherwise.
+The formula needs the logarithm of a positive persistence. At
+<code class="docutils literal notranslate"><span class="pre">phi</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> a shock does not decay toward the mean from one
+side: it is gone after one period at zero and alternates in
+sign below it, so “the time to halve” has no meaning and
+<code class="docutils literal notranslate"><span class="pre">inf</span></code> marks the quantity as undefined, not as a shock that
+never dies. At <code class="docutils literal notranslate"><span class="pre">phi</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code> the shock does not decay at all and
+<code class="docutils literal notranslate"><span class="pre">inf</span></code> is the literal answer. The summary says which case
+applies.</p>
+</dd>
+</dl>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/index.html#module-numpy"><span class="nn">numpy</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -1957,7 +1969,7 @@
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T22:08:43+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>cultivars.multivariate.large_dim.bayesian &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.bayesian.00250dc5-98af-4d1e-9916-0fa44ba89790.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.bayesian.ac270704-caed-4999-9ba3-b439c1aa42ac.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.large_dim.bayesian';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1738,6 +1738,11 @@ what hyperparameter choice should maximize, and <code class="docutils literal no
 built on this model to do exactly that. There is deliberately no <code class="docutils literal notranslate"><span class="pre">llf</span></code> and
 no information criterion on the result: a posterior has neither, and the
 marginal likelihood is the honest replacement.</p>
+<p>The draws are independent and identically distributed. The posterior is
+known in closed form and is sampled directly, so there is no chain, nothing
+to burn in and nothing to thin: <a class="reference internal" href="cultivars.multivariate.large_dim.bayesian.BVAR.fit.html#cultivars.multivariate.large_dim.bayesian.BVAR.fit" title="cultivars.multivariate.large_dim.bayesian.BVAR.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BVAR.fit()</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">n_draws</span></code> and a
+seed, and has no <code class="docutils literal notranslate"><span class="pre">n_burn</span></code> or <code class="docutils literal notranslate"><span class="pre">thin</span></code> where the Gibbs-sampled siblings in
+this subpackage do. Every draw requested is kept.</p>
 <p>Layout. <a class="reference internal" href="cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVAR</span></code></a> is a thin specification class: it substitutes the
 default prior, guards the order, and delegates to
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">_BayesianVectorAutoRegressionModel._fit_conjugate()</span></code>, which assembles
@@ -2009,7 +2014,7 @@ vector autoregressions. <em>Review of Economics and Statistics</em>, 97(2),
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

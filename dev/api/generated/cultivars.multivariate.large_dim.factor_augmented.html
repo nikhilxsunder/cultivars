@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T21:20:30+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>cultivars.multivariate.large_dim.factor_augmented &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.factor_augmented.4aa92346-2401-486a-b042-051a6986bf2d.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.factor_augmented.40f4093e-d634-4b3e-ad5d-c603fc0cae80.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.large_dim.factor_augmented';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1765,6 +1765,13 @@ factor model without an observed block is
 <a class="reference internal" href="cultivars.multivariate.large_dim.dynamic_factor.html#module-cultivars.multivariate.large_dim.dynamic_factor" title="cultivars.multivariate.large_dim.dynamic_factor"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dynamic_factor</span></code></a>; the
 identification step is
 <a class="reference internal" href="cultivars.multivariate.structural.factor_augmented.html#module-cultivars.multivariate.structural.factor_augmented" title="cultivars.multivariate.structural.factor_augmented"><code class="xref py py-mod docutils literal notranslate"><span class="pre">factor_augmented</span></code></a>.</p>
+<p>The dependency between the two runs one way. That module imports this
+one; nothing here imports it or knows a structural scheme exists. What it
+reads from <a class="reference internal" href="cultivars.multivariate.large_dim.factor_augmented.FAVARResult.html#cultivars.multivariate.large_dim.factor_augmented.FAVARResult" title="cultivars.multivariate.large_dim.factor_augmented.FAVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FAVARResult</span></code></a> is the contract this module keeps for it:
+<code class="docutils literal notranslate"><span class="pre">factors</span></code> (the closed system that gets identified), <code class="docutils literal notranslate"><span class="pre">loadings</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cleaned</span></code>, the panel labels, and the private <code class="docutils literal notranslate"><span class="pre">_scales</span></code> that put panel
+responses back in each series’ units. <code class="docutils literal notranslate"><span class="pre">_scales</span></code> is private to users, not
+to that module: changing its meaning changes every panel response.</p>
 <p class="rubric">References</p>
 <p>Bernanke, B. S., Boivin, J., &amp; Eliasz, P. (2005). Measuring the
 effects of monetary policy: A factor-augmented vector autoregressive
@@ -2048,7 +2055,7 @@ structure in the impact responses of the panel:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

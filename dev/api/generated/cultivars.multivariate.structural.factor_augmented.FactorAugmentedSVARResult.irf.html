@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>FactorAugmentedSVARResult.irf &#8212; cultivars</title>
   
   
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.irf.659ef053-70b0-4acb-b7ea-8cf5c44e1b91.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.irf.f83cf615-59b3-4c20-bef7-e4126fd4d414.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.irf';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -106,7 +106,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1714,10 +1714,28 @@
 <h1>FactorAugmentedSVARResult.irf<a class="headerlink" href="#factoraugmentedsvarresult-irf" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.irf">
-<span class="sig-prename descclassname"><span class="pre">FactorAugmentedSVARResult.</span></span><span class="sig-name descname"><span class="pre">irf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cumulative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/structural/factor_augmented.py#L283-L318"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.irf" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">FactorAugmentedSVARResult.</span></span><span class="sig-name descname"><span class="pre">irf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cumulative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/dev/src/cultivars/multivariate/structural/factor_augmented.py#L286-L338"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.irf" title="Link to this definition">#</a></dt>
 <dd><p>Responses of every panel series to the identified shocks.</p>
 <p>The observation equation applied to the factor-space structural
 impulse responses, rescaled into each series’ own units.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A shock to an observed variable moves the panel on impact, the
+slow series included. Every series loads on the factors and on
+the observed block, and the loadings are an unrestricted
+regression of each series on both, so a series’ impact response
+is its direct loading on the observed variable plus its factor
+loading times whatever the shock does to the factors within
+the period. Under the recursive default, with the observed
+block ordered last, the second part is zero on impact and the
+first is not. Declaring <code class="docutils literal notranslate"><span class="pre">slow=</span></code> on the reduced form purges
+the factors of the observed block; it does not constrain any
+series’ loading to zero. With the cleaning, the slow series’
+impact responses are small because their direct loadings are
+estimated near zero; without it, nothing makes them small. A
+reader expecting the exact zeros of a slow/fast partition
+should expect small numbers here, not zeros.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1980,7 +1998,7 @@ series’ original units.</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

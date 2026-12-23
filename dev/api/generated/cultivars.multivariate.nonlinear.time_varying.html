@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T21:20:30+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>cultivars.multivariate.nonlinear.time_varying &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.nonlinear.time_varying.858f9e80-8c81-4934-8828-23fe3da3bf5b.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.nonlinear.time_varying.3408f1be-39a8-4caf-968f-f1eccc4aeac0.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.nonlinear.time_varying';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1730,10 +1730,15 @@ cannot even pose.</p>
 necessity, not preference: an unrestricted coefficient path has more
 parameters than observations, and what disciplines it is the prior on how
 fast parameters may drift. Following Primiceri, a training sample is
-split off the front, its OLS estimates calibrate the coefficient prior and
-the drift scale <code class="docutils literal notranslate"><span class="pre">k_drift</span></code> (his <span class="math notranslate nohighlight">\(k_Q\)</span>) and the volatility scale
-<code class="docutils literal notranslate"><span class="pre">k_vol</span></code> (his <span class="math notranslate nohighlight">\(k_W\)</span>), and it is then discarded rather than used
-twice. Those two scales are the model’s findings in disguise: at the
+split off the front, its OLS estimate and that estimate’s covariance set
+the coefficient prior, and it is then discarded rather than used twice.
+The two scales are the user’s, not the training sample’s. <code class="docutils literal notranslate"><span class="pre">k_drift</span></code> (his
+<span class="math notranslate nohighlight">\(k_Q\)</span>) multiplies: the prior on the drift covariance is centred on
+<code class="docutils literal notranslate"><span class="pre">k_drift**2</span></code> times the training coefficient covariance, so the training
+sample fixes the shape of the allowed drift and <code class="docutils literal notranslate"><span class="pre">k_drift</span></code> its size.
+<code class="docutils literal notranslate"><span class="pre">k_vol</span></code> (his <span class="math notranslate nohighlight">\(k_W\)</span>) is the prior scale of each log-volatility
+innovation variance directly, with nothing from the training sample in
+it. Those two scales are the model’s findings in disguise: at the
 defaults of <code class="docutils literal notranslate"><span class="pre">0.01</span></code> a coefficient that drifts by several tenths, or a
 volatility that triples, over a few hundred observations is reported as
 nearly flat, so the results compare each path’s movement with its own
@@ -2070,7 +2075,7 @@ start:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

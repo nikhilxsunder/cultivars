@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T22:08:43+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>Release notes &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/project/release_notes.ebcd9b88-7295-45f0-911f-45d112c97553.js"></script>
+    <script defer="defer" src="../_static/tippy/project/release_notes.dc297ac2-a57e-4ad9-b4d5-643b6ae85701.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'project/release_notes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -107,7 +107,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1174,6 +1174,42 @@ exceeds what the panel supports (#166), as <code class="docutils literal notrans
 the <code class="docutils literal notranslate"><span class="pre">lint</span></code> dependency group, the pre-commit hook, the <code class="docutils literal notranslate"><span class="pre">analyze</span></code> workflow
 and the contributor docs now run <code class="docutils literal notranslate"><span class="pre">ty</span> <span class="pre">check</span></code>, configured under <code class="docutils literal notranslate"><span class="pre">[tool.ty]</span></code>
 in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>. Suppressions are written as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">ty:</span> <span class="pre">ignore[rule]</span></code>.</p></li>
+<li><p>Summary text, with no change to any estimate:</p>
+<ul>
+<li><p>The mean block of <code class="docutils literal notranslate"><span class="pre">ARMAGARCHResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ARMAFIGARCHResult</span></code> and the
+Box-Jenkins results is labelled <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">|inverse</span> <span class="pre">AR</span> <span class="pre">root|</span></code> and
+<code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">|inverse</span> <span class="pre">MA</span> <span class="pre">root|</span></code>, which is what the number is; a block with no
+lags is omitted (#40).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LongMemorySVResult</span></code> says which boundary <code class="docutils literal notranslate"><span class="pre">d</span></code> reached: only the upper
+one means a nonstationary log variance (#467). A fit with
+<code class="docutils literal notranslate"><span class="pre">short_memory=True</span></code> carries a note on the trade-off between <code class="docutils literal notranslate"><span class="pre">d</span></code> and
+<code class="docutils literal notranslate"><span class="pre">phi</span></code> (#466).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SVResult</span></code> notes that the half-life is undefined at <code class="docutils literal notranslate"><span class="pre">phi</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> (#121).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TVPVARResult</span></code> notes when the drift prior’s degrees of freedom are the
+state dimension plus two, not the training length (#255).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MFVARResult</span></code> notes that the residual covariance sits below <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code>
+for a variable not observed every sub-period (#313).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MIDASVARResult</span></code> prints the weights on the most recent sub-periods
+beside the polynomial parameters (#322).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QVARResult</span></code> states what <code class="docutils literal notranslate"><span class="pre">R1</span></code> is measured against (#227).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HierarchicalBVARResult</span></code> states that the Metropolis step is tuned in
+burn-in only (#181); <code class="docutils literal notranslate"><span class="pre">SparseVARResult</span></code> that the nonzero count is not
+comparable across penalties (#186).</p></li>
+<li><p>The spillover note attributes the generalized decomposition to
+Pesaran-Shin after Koop-Pesaran-Potter (#198), and the Student-t note
+names the degrees of freedom above which the Gaussian is adequate
+(#200).</p></li>
+</ul>
+</li>
+<li><p>Docstrings now state behaviour that was undocumented: the persistence
+cap and inadmissible region of the GARCH family (#22), the presample
+rule of the ARMA-GARCH models (#48), the SETAR and TVAR threshold grids
+(#144, #239, #241), the draw schedule of the Gibbs samplers (#155), the
+conventions of the heteroskedasticity and non-Gaussianity schemes (#416,
+#418, #420, #423, #425, #427), the TVP-VAR priors (#254, #258), the GVAR
+trend label (#270), the Markov-switching starts and <code class="docutils literal notranslate"><span class="pre">converged</span></code> (#387,
+#397), the FAVAR contract and panel impact responses (#408, #411), and
+the scale of structural shocks (#477).</p></li>
 </ul>
 </section>
 <section id="added">
@@ -2099,7 +2135,7 @@ uniform <code class="docutils literal notranslate"><span class="pre">summary()</
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

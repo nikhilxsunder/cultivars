@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-22T22:08:43+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:15:19+00:00" />
     <title>cultivars.univariate.smooth_transition &#8212; cultivars</title>
   
   
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.smooth_transition.c8630e17-be4d-417c-a367-f716f40469c9.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.smooth_transition.24941e95-331e-4f33-a2b3-b8a425307fe2.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.smooth_transition';</script>
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-22"/>
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1754,7 +1754,11 @@ regressors with <code class="docutils literal notranslate"><span class="pre">det
 threshold from the best hard split over interior quantiles, and hands
 a <code class="docutils literal notranslate"><span class="pre">_SmoothTransitionObjective</span></code> – whose <code class="docutils literal notranslate"><span class="pre">least_squares</span></code> is <code class="docutils literal notranslate"><span class="pre">ols</span></code>
 from <code class="docutils literal notranslate"><span class="pre">_core</span></code> on the weighted blocks – to <code class="docutils literal notranslate"><span class="pre">_maximize_likelihood</span></code>
-under Nelder-Mead. The packed <code class="docutils literal notranslate"><span class="pre">_SmoothTransitionFit</span></code> is assembled by
+under Nelder-Mead. The search is confined to the data: a draw whose
+threshold lies outside the sample range of the transition variable, or
+that leaves either regime fewer effective observations than
+coefficients plus one, scores a penalty, so the fitted threshold is
+always inside that range. The packed <code class="docutils literal notranslate"><span class="pre">_SmoothTransitionFit</span></code> is assembled by
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">STARResult._from_fit()</span></code>; the result extends
 <code class="docutils literal notranslate"><span class="pre">_ObservedRegimeResult</span></code>, which supplies the per-regime stability
 verdicts, the refusal of the likelihood-ratio test and <code class="docutils literal notranslate"><span class="pre">simulate</span></code>
@@ -2040,7 +2044,7 @@ hard switch is close, and the linear fit is not in the race:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-22 &middot; built with
+          cultivars 0.0.5 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
