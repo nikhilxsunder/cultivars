@@ -181,6 +181,21 @@ class QVARResult(_SummaryMixin):
         quantile residual whose sign pattern, not its magnitude, carries
         the fit.
 
+        The record does not satisfy the closed-system contract that
+        :class:`~cultivars.multivariate.large_dim.spillover.Spillover`, the
+        structural layer and the global VAR read: that contract is one
+        ``(p, k, k)`` coefficient stack and one innovation covariance
+        ``sigma_u``, and this record has a stack per level and no
+        innovation covariance at all, so those consumers refuse it. The
+        quantile-connectedness measure of Ando, Greenwood-Nimmo and Shin
+        (2022) is the object a user reaching for ``Spillover`` here wants.
+        It is built per level from two pieces this record does expose,
+        :meth:`ma_representation` at that level and the level's residuals
+        in ``resid``, by treating the covariance of those residuals as an
+        innovation covariance. That treatment is the paper's assumption,
+        not a property of the estimator, which is why the package does not
+        make it on the user's behalf.
+
     Attributes:
         endog: The observed panel.
         names: Variable labels, in column order.
@@ -215,6 +230,10 @@ class QVARResult(_SummaryMixin):
         White, H., Kim, T.-H., & Manganelli, S. (2015). VAR for VaR:
         Measuring tail dependence using multivariate regression quantiles.
         *Journal of Econometrics*, 187(1), 169-188.
+
+        Ando, T., Greenwood-Nimmo, M., & Shin, Y. (2022). Quantile
+        connectedness: Modeling tail behavior in the topology of financial
+        networks. *Management Science*, 68(4), 2401-2431.
 
     Example:
         A growth-at-risk system: ``growth`` depends on lagged financial
@@ -739,7 +758,7 @@ class QVARResult(_SummaryMixin):
             >>> y = np.random.default_rng(0).standard_normal((120, 2))
             >>> table = QVAR(y, order=1).fit(quantiles=(0.1, 0.5, 0.9))._summary_table()
             >>> table.title, len(table.rows), len(table.notes)
-            ('QVAR(1) Results', 2, 6)
+            ('QVAR(1) Results', 2, 7)
             >>> table.columns
             ('equation', 'own L1 (tau=0.1)', 'own L1 (tau=0.9)', 'R1 (tau=0.1)')
             >>> table.metadata[1]
@@ -775,6 +794,10 @@ class QVARResult(_SummaryMixin):
             "Forecasts are one step ahead only; multi-horizon quantiles "
             "require direct regressions at each horizon.",
             "Standard errors are not yet available for this estimator.",
+            "R1 is one minus the check loss over the check loss of the "
+            "level's own unconditional quantile. Each level has its own "
+            "benchmark, so R1 compares equations at a level, not levels: a "
+            "lower R1 in a tail does not mean the tail is fitted worse.",
         ]
         return SummaryTable(
             title=f"{self._specification()} Results",

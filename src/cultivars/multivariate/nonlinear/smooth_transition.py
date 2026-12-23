@@ -198,9 +198,14 @@ class STVARResult(_VectorObservedRegimeResult):
         transition: ``"logistic"`` or ``"exponential"``.
         gamma: Transition speed, per standard deviation of the transition
             variable.
-        transition_scale: The standard deviation ``gamma`` is expressed
-            against, retained so the weight path can be reproduced and so
-            ``gamma`` can be read on the original scale.
+        transition_scale: The sample standard deviation of the delayed
+            transition variable over the effective sample. It is a
+            property of the data, computed before the search, and not an
+            estimate: the weight is evaluated at
+            ``(z - threshold) / transition_scale``, so ``gamma`` is the
+            speed per standard deviation of ``z`` and
+            ``gamma / transition_scale`` the speed per unit of ``z``.
+            Retained so the weight path can be reproduced.
         sigma_u: Common innovation covariance, dof-corrected. One covariance
             rather than two: smooth weights never partition the sample, so a
             per-regime covariance has no subsample to be estimated from.

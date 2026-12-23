@@ -179,8 +179,8 @@ class TVARResult(_VectorObservedRegimeResult):
         a transition value exactly at the threshold is lower; the threshold
         itself is a grid quantile of the sample, so it is always an
         observed value of :math:`z`. ``n_params`` counts both regimes'
-        coefficients, both covariances and the threshold, but not a
-        searched delay. The threshold is not identified under linearity,
+        coefficients, both covariances, the threshold, and the delay when
+        it was searched. The threshold is not identified under linearity,
         so information criteria rank specifications but do not test for a
         threshold, and :meth:`likelihood_ratio_test` refuses rather than
         return a chi-squared p-value that is not one. Standard errors are
@@ -476,7 +476,15 @@ class TVAR(_ThresholdVectorAutoRegressionModel[TVARResult]):
             content, so it must be stated.
         trim: Fraction trimmed from each tail of the quantile grid, so that
             neither regime is estimated from a handful of extreme points.
-        n_grid: Candidate thresholds per delay.
+        n_grid: Candidate thresholds per delay. This is an upper bound on
+            what is scored. The candidates are the distinct values among
+            ``n_grid`` evenly spaced quantiles of the transition variable
+            inside the trimmed band, so ``n_grid=200`` on a variable with
+            50 distinct values scores at most 50. A candidate is then
+            skipped, without being counted, when either regime would hold
+            fewer observations than regressors plus one or when a regime's
+            residual covariance is singular. The result does not record
+            how many candidates were scored.
         trend: Deterministic terms per regime.
         names: One label per variable. Defaults to ``y1 ... yk``.
 

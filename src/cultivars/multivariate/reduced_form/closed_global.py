@@ -902,10 +902,12 @@ class GVAR:
             unit_names: Unit labels. Defaults to ``unit1 ... unitN``.
 
         Raises:
-            SpecificationError: If no units are given, the labels do not match
-                the global width, the unit names repeat, or the weight matrix
-                has a non-zero diagonal, negative entries or rows that do not
-                sum to one.
+            SpecificationError: If fewer than two units are given, the labels
+                do not match the global width, a unit carries a label more
+                than once, a unit's foreign block does not have one variable
+                per modelled variable, the unit names repeat, or the weight
+                matrix has a non-zero diagonal, negative entries or rows that
+                do not sum to one.
             DimensionError: If the weight matrix is the wrong shape.
             NumericalError: If the weight matrix contains non-finite values.
 
@@ -929,17 +931,11 @@ class GVAR:
             cultivars_engine.exceptions.SpecificationError: weights must have a zero diagonal; ...
         """
         self._units = tuple(units)
-        if not self._units:
-            raise SpecificationError("a global system needs at least one unit.")
-        width = sum(unit.k_endog for unit in self._units)
-        labels = tuple(str(label) for label in variable_labels)
-        if len(labels) != width:
+        if len(self._units) < 2:
             raise SpecificationError(
-                f"variable_labels must have one entry per global column ({width}); "
-                f"got {len(labels)}."
+                "a global system links each unit to the others, so it needs at least two "
+                f"units; got {len(self._units)}."
             )
-        self._labels = labels
-        self._weights = _validate_weights(weights, n_units=len(self._units))
         if unit_names is None:
             self._unit_names = tuple(f"unit{i + 1}" for i in range(len(self._units)))
         else:
@@ -952,6 +948,31 @@ class GVAR:
             if len(set(resolved)) != len(resolved):
                 raise SpecificationError(f"unit_names must be unique; got {resolved}.")
             self._unit_names = resolved
+        width = sum(unit.k_endog for unit in self._units)
+        labels = tuple(str(label) for label in variable_labels)
+        if len(labels) != width:
+            raise SpecificationError(
+                f"variable_labels must have one entry per global column ({width}); "
+                f"got {len(labels)}."
+            )
+        offset = 0
+        for name, unit in zip(self._unit_names, self._units, strict=True):
+            own = labels[offset : offset + unit.k_endog]
+            offset += unit.k_endog
+            if len(set(own)) != len(own):
+                raise SpecificationError(
+                    f"unit {name!r} carries a variable label more than once: {own}. A label "
+                    "shared across units means the same variable; within one unit each "
+                    "variable needs its own."
+                )
+            if unit.k_exog != unit.k_endog:
+                raise SpecificationError(
+                    f"unit {name!r} has {unit.k_endog} modelled and {unit.k_exog} foreign "
+                    "variables. The link builds one foreign aggregate per modelled variable, "
+                    "so the two counts must match."
+                )
+        self._labels = labels
+        self._weights = _validate_weights(weights, n_units=len(self._units))
 
     @property
     def unit_of_column(self) -> tuple[int, ...]:
@@ -960,9 +981,9 @@ class GVAR:
         Example:
             >>> import numpy as np
             >>> from cultivars.multivariate.reduced_form.vector_autoregression import VARX
-            >>> y = np.random.default_rng(0).standard_normal((200, 3))
+            >>> y = np.random.default_rng(0).standard_normal((200, 4))
             >>> wide = VARX(y[:, :2], y[:, 2:], order=1).fit()
-            >>> narrow = VARX(y[:, 2:], y[:, :1], order=1).fit()
+            >>> narrow = VARX(y[:, 2:3], y[:, :1], order=1).fit()
             >>> swap = np.array([[0.0, 1.0], [1.0, 0.0]])
             >>> GVAR([wide, narrow], swap, variable_labels=["gdp", "inf", "gdp"]).unit_of_column
             (0, 0, 1)
@@ -980,9 +1001,9 @@ class GVAR:
         Example:
             >>> import numpy as np
             >>> from cultivars.multivariate.reduced_form.vector_autoregression import VARX
-            >>> y = np.random.default_rng(0).standard_normal((200, 3))
+            >>> y = np.random.default_rng(0).standard_normal((200, 4))
             >>> wide = VARX(y[:, :2], y[:, 2:], order=1).fit()
-            >>> narrow = VARX(y[:, 2:], y[:, :1], order=1).fit()
+            >>> narrow = VARX(y[:, 2:3], y[:, :1], order=1).fit()
             >>> swap = np.array([[0.0, 1.0], [1.0, 0.0]])
             >>> GVAR([wide, narrow], swap, variable_labels=["gdp", "inf", "gdp"]).variable_of_column
             (0, 1, 0)
@@ -1039,6 +1060,14 @@ class GVAR:
         the deepest lag any unit uses, the trend label is read off the
         widest deterministic block, and the innovation covariance is divided
         by the common sample less the widest unit design.
+
+        The trend label is ``"n"``, ``"c"`` or ``"ct"`` for a widest block
+        of zero, one or two rows. Units need not agree: with one unit that
+        carries a constant and another that carries a constant and a trend,
+        the global trend is ``"ct"`` and the first unit's equations have a
+        zero trend coefficient. A unit's block is counted as its levels
+        form states it, so a constant or trend restricted to a unit's
+        cointegrating space counts as that unit's constant or trend.
 
         Returns:
             A :class:`GVARResult`.

@@ -178,6 +178,36 @@ from cultivars_engine.summary import SummaryTable
 __all__ = ["VECM", "VECMX", "VECMResult", "VECMXResult"]
 
 
+_RESTRICTED_LABEL: dict[str, tuple[str, ...]] = {
+    "restricted_constant": ("const",),
+    "restricted_trend": ("trend",),
+}
+"""The label of the deterministic row each Johansen case adds to ``beta``."""
+
+_SHORT_RUN_NOTE: str = (
+    "Coefficients and their standard errors describe the short-run regression of "
+    "differences on deterministic terms, lagged differences, and the error-"
+    "correction terms; they are conditional on beta, which converges fast enough "
+    "to be treated as known."
+)
+"""Summary note on what the coefficient rows of an error-correction model are."""
+
+_SPACE_NOTE: str = (
+    "Only the cointegrating space is identified without further restrictions, so "
+    "read beta through normalized_beta() and treat any single vector as one basis "
+    "among many."
+)
+"""Summary note on the identification of the cointegrating space."""
+
+_LOADINGS_NOTE: str = (
+    "The ec rows are the loadings that pair with beta as the decomposition "
+    "normalizes it, not with the basis printed below; rescaling beta rescales "
+    "alpha inversely, so the product and every z-statistic are unchanged. "
+    "normalized_alpha() returns the loadings on the printed basis."
+)
+"""Summary note on the basis the printed loadings belong to."""
+
+
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
 class VECMResult(
     _ErrorCorrectionResult,
@@ -905,6 +935,62 @@ class VECMResult(
 
     # --------------------------------------------------------------- display
 
+    def _beta_labels(self) -> tuple[str, ...]:
+        """Row labels of ``beta``, in row order.
+
+        Returns:
+            The variable names, then ``"const"`` or ``"trend"`` when the
+            Johansen case restricts that term to the cointegrating space. A
+            case carries at most one restricted term, so at most one label
+            follows the variables.
+
+        Example:
+            >>> import numpy as np
+            >>> y = np.cumsum(np.random.default_rng(0).standard_normal((200, 2)), axis=0)
+            >>> VECM(y, order=2, rank=1).fit()._beta_labels()
+            ('y1', 'y2')
+            >>> restricted = VECM(y, order=2, rank=1, cointegration_trend="restricted_trend")
+            >>> restricted.fit()._beta_labels()
+            ('y1', 'y2', 'trend')
+        """
+        return (*self.names, *_RESTRICTED_LABEL.get(self.cointegration_trend, ()))
+
+    def _beta_rows(self) -> tuple[tuple[str, ...], ...]:
+        """Summary rows for the cointegrating vectors on the normalized basis.
+
+        Returns:
+            One row per vector and per row of ``beta``, labelled by
+            :meth:`_beta_labels`, with the inference columns blank; ``()`` at
+            rank zero.
+
+        Raises:
+            DimensionError: If the labels and the rows of ``beta`` disagree in
+                number, which would mean a label was printed against the
+                wrong coefficient.
+
+        Example:
+            >>> import numpy as np
+            >>> y = np.cumsum(np.random.default_rng(0).standard_normal((200, 2)), axis=0)
+            >>> VECM(y, order=2, rank=0).fit()._beta_rows()
+            ()
+            >>> [row[0] for row in VECM(y, order=2, rank=1).fit()._beta_rows()]
+            ['beta[1]: y1', 'beta[1]: y2']
+        """
+        if not self.rank:
+            return ()
+        beta_rows = self.normalized_beta()
+        labels = self._beta_labels()
+        if len(labels) != beta_rows.shape[0]:
+            raise DimensionError(
+                f"beta has {beta_rows.shape[0]} rows and {len(labels)} labels {labels}; "
+                "the summary cannot pair them."
+            )
+        return tuple(
+            (f"beta[{j + 1}]: {label}", f"{beta_rows[i, j]:.4f}", "", "", "", "", "")
+            for j in range(self.rank)
+            for i, label in enumerate(labels)
+        )
+
     def _comparison_label(self) -> str:
         """Short specification label for a ranking table.
 
@@ -953,33 +1039,13 @@ class VECMResult(
         notes = [
             f"Common trends: {self.n_common_trends} of {self.k_endog}   "
             f"max |companion root| = {stability.max_modulus:.4f}",
-            "Coefficients and their standard errors describe the short-run regression of "
-            "differences on deterministic terms, lagged differences, and the error-"
-            "correction terms; they are conditional on beta, which converges fast enough "
-            "to be treated as known.",
-            "Only the cointegrating space is identified without further restrictions, so "
-            "read beta through normalized_beta() and treat any single vector as one basis "
-            "among many.",
-            "The ec rows are the loadings that pair with beta as the decomposition "
-            "normalizes it, not with the basis printed below; rescaling beta rescales "
-            "alpha inversely, so the product and every z-statistic are unchanged. "
-            "normalized_alpha() returns the loadings on the printed basis.",
+            _SHORT_RUN_NOTE,
+            _SPACE_NOTE,
+            _LOADINGS_NOTE,
             _CHOLESKY_NOTE,
         ]
         if stability.max_modulus > 1.0 + 1e-8:
             notes.insert(0, _UNSTABLE_NOTE)
-        rows = self._coefficient_rows()
-        if self.rank:
-            beta_rows = self.normalized_beta()
-            labels = (
-                *self.names,
-                "const" if self.cointegration_trend == "restricted_constant" else "trend",
-            )[: beta_rows.shape[0]]
-            rows = rows + tuple(
-                (f"beta[{j + 1}]: {label}", f"{beta_rows[i, j]:.4f}", "", "", "", "", "")
-                for j in range(self.rank)
-                for i, label in enumerate(labels)
-            )
         return SummaryTable(
             title=f"VECM({self.order}) Results",
             metadata=(
@@ -995,7 +1061,7 @@ class VECMResult(
                 ("Common trends", f"{self.n_common_trends}"),
             ),
             columns=self._coefficient_columns(),
-            rows=rows,
+            rows=self._coefficient_rows() + self._beta_rows(),
             notes=tuple(notes),
         )
 
@@ -1465,7 +1531,7 @@ class VECMXResult(VECMResult):
             phi=phi,
             impact=self.impact,
             exog_lags=exog_lags,
-            deterministic=self.short_run_deterministic,
+            deterministic=self._levels_deterministic(),
             names=self.names,
             exog_names=self.exog_names,
         )
@@ -1682,6 +1748,125 @@ class VECMXResult(VECMResult):
             out[h] = level[:k] + point
             path[row, :k] = out[h]
         return out
+
+    def _beta_labels(self) -> tuple[str, ...]:
+        """Row labels of ``beta`` over the joint vector.
+
+        Returns:
+            The modelled variables, then the exogenous ones, then ``"const"``
+            or ``"trend"`` when the Johansen case restricts that term to the
+            cointegrating space -- the row order of ``beta`` in the
+            conditional model.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(0)
+            >>> x = np.cumsum(rng.standard_normal((200, 1)), axis=0)
+            >>> y = x + rng.standard_normal((200, 1))
+            >>> VECMX(y, x, order=2, rank=1).fit()._beta_labels()
+            ('y1', 'x1')
+            >>> case = "restricted_constant"
+            >>> VECMX(y, x, order=2, rank=1, cointegration_trend=case).fit()._beta_labels()
+            ('y1', 'x1', 'const')
+        """
+        restricted = _RESTRICTED_LABEL.get(self.cointegration_trend, ())
+        return (*self.names, *self.exog_names, *restricted)
+
+    def _summary_table(self) -> SummaryTable:
+        """Build the structured summary of the conditional model.
+
+        The closed model's table opens with the largest companion root. A
+        conditional model has no companion matrix -- the exogenous block is
+        carried without equations -- so that line is replaced by one that
+        says so and points to :meth:`to_varx`, and the metadata names the
+        exogenous block. The coefficient rows and the cointegrating vectors
+        are laid out as in the closed model, with ``beta`` labelled over the
+        modelled and then the exogenous variables.
+
+        Returns:
+            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(0)
+            >>> x = np.cumsum(rng.standard_normal((300, 1)), axis=0)
+            >>> y = x + rng.standard_normal((300, 1))
+            >>> table = VECMX(y, x, order=2, rank=1).fit()._summary_table()
+            >>> table.title, dict(table.metadata)["Exogenous"]
+            ('VECMX(2) Results', '1 (x1), contemporaneous')
+            >>> [row[0] for row in table.rows[-2:]]
+            ['beta[1]: y1', 'beta[1]: x1']
+        """
+        criteria = self.information_criteria
+        timing = "contemporaneous" if self.contemporaneous else "lagged only"
+        notes = (
+            f"Common trends: {self.n_common_trends} of {self.k_endog + self.k_exog} in the "
+            "joint vector. No companion root is reported: the exogenous block is carried "
+            "without equations, so the model has no closed system to take roots of. "
+            "to_varx() returns the levels form a global model links.",
+            _SHORT_RUN_NOTE,
+            _SPACE_NOTE,
+            _LOADINGS_NOTE,
+        )
+        return SummaryTable(
+            title=f"VECMX({self.order}) Results",
+            metadata=(
+                ("Model", self._comparison_label()),
+                ("Log-likelihood", f"{self.llf:.3f}"),
+                ("Variables", f"{self.k_endog}"),
+                ("AIC", f"{criteria.aic:.3f}"),
+                ("Rank", f"{self.rank}"),
+                ("BIC", f"{criteria.bic:.3f}"),
+                ("Deterministic", self.cointegration_trend),
+                ("HQIC", f"{criteria.hqic:.3f}"),
+                ("Observations", f"{self.nobs}"),
+                ("Common trends", f"{self.n_common_trends}"),
+                ("Exogenous", f"{self.k_exog} ({', '.join(self.exog_names)}), {timing}"),
+            ),
+            columns=self._coefficient_columns(),
+            rows=self._coefficient_rows() + self._beta_rows(),
+            notes=notes,
+        )
+
+    def _levels_deterministic(self) -> npt.NDArray[np.float64]:
+        r"""Deterministic coefficients of the unit's equations in levels.
+
+        An unrestricted term is a column of the short-run regression and
+        carries over unchanged. A restricted term lives in ``beta`` and
+        reaches the data as :math:`\alpha` times its row, on the lagged
+        levels: a restricted constant is an intercept
+        :math:`\alpha \beta_c'`, and a restricted trend enters as
+        :math:`\alpha \beta_\tau' (t - 1)`, a slope of
+        :math:`\alpha \beta_\tau'` on the trend column and the same amount
+        off the intercept.
+
+        Returns:
+            A ``(d, k_y)`` block with ``d`` zero, one (an intercept) or two
+            (an intercept, then a trend counted from one at the first
+            observation), such that the levels form reproduces the fitted
+            values exactly in every Johansen case.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(0)
+            >>> x = np.cumsum(rng.standard_normal((200, 1)), axis=0)
+            >>> y = x + rng.standard_normal((200, 1)) + 3.0
+            >>> case = "restricted_constant"
+            >>> res = VECMX(y, x, order=1, rank=1, cointegration_trend=case).fit()
+            >>> res.short_run_deterministic.shape, res._levels_deterministic().shape
+            ((0, 1), (1, 1))
+        """
+        k = self.k_endog
+        short_run = np.asarray(self.short_run_deterministic, dtype=np.float64)
+        case = self.cointegration_trend
+        if case not in _RESTRICTED_LABEL or not self.rank:
+            return short_run
+        restricted = np.asarray(self.alpha @ self.beta[k + self.k_exog], dtype=np.float64).reshape(
+            1, k
+        )
+        if case == "restricted_constant":
+            return restricted
+        return np.vstack([short_run - restricted, restricted])
 
     def _comparison_label(self) -> str:
         """Short specification label for a ranking table.

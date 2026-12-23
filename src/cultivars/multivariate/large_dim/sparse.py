@@ -192,7 +192,17 @@ class SparseVARResult(_SummaryMixin):
         coefficients: ``(p, k, k)`` lag stack at the selected penalty.
         deterministic: Unpenalized deterministic coefficients.
         sigma_u: Residual covariance, corrected by the average per-equation
-            nonzero count.
+            nonzero count: ``resid.T @ resid / (nobs - c)``, with ``c`` the
+            deterministic terms per equation plus ``n_nonzero / k``. The
+            correction is the least-squares degrees-of-freedom rule
+            applied to the selected model. After selection it is a
+            heuristic, not an unbiased estimator: the residuals come from
+            shrunken coefficients and the support was chosen on the same
+            data. It is always at least ``resid.T @ resid / nobs``, and it
+            is what every consumer of the closed system reads -- spillover
+            tables and structural schemes inherit the choice. The
+            uncorrected moment is one line from ``resid`` for a caller who
+            wants it.
         resid: Residuals over the effective sample.
         fittedvalues: One-step means over the effective sample.
         penalty: The penalty family estimated under.
@@ -201,7 +211,14 @@ class SparseVARResult(_SummaryMixin):
             stated ``lam``.
         cv_errors: Rolling one-step squared forecast errors along the path;
             empty when the caller stated ``lam``.
-        n_nonzero: Nonzero penalized coefficients at the solution.
+        n_nonzero: Nonzero penalized coefficients at the solution. The
+            count belongs to the penalty as much as to the data. At their
+            own cross-validated levels the lasso keeps several times as
+            many coefficients as the nonconvex penalties on the same
+            panel, because a prediction-optimal lasso level is too small
+            for support recovery. Counts under different penalties are
+            therefore not comparable, and switching penalty to obtain a
+            sparser model changes the estimator, not a tuning constant.
         nobs: Effective sample size.
 
     See Also:
@@ -487,7 +504,9 @@ class SparseVARResult(_SummaryMixin):
             f"coefficients survive ({100.0 * self.sparsity:.1f}% sparsity); "
             "prediction-optimal penalties keep more than the true support, "
             "and the nonconvex penalties (scad, mcp) are the remedy when "
-            "support recovery is the object.",
+            "support recovery is the object. The count is not comparable "
+            "across penalties: each keeps a different number at its own "
+            "cross-validated level.",
             "No likelihood, information criteria, or standard errors are "
             "reported: post-selection inference at this generality is an "
             "open problem, and naïve intervals would ignore the "

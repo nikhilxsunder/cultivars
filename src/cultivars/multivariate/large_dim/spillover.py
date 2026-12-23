@@ -53,7 +53,10 @@ reduced form, not an estimator, and it is built that way:
 :class:`Spillover` constructs with any closed reduced-form result -- an
 OLS VAR, a shrunk VAR, a sparse VAR estimated on a hundred series (the
 Demirer-Diebold-Liu-Yilmaz pipeline), the regime view of a
-Markov-switching VAR -- and composes rather than re-estimates, so the
+Markov-switching VAR, a solved global VAR
+(:class:`~cultivars.multivariate.reduced_form.closed_global.GVARResult`,
+the cross-country connectedness case) -- and composes rather than
+re-estimates, so the
 network of a lasso VAR on wide panel is the same two lines as that of a
 three-variable OLS VAR. Second, the one caveat is inherited from the
 generalized decomposition itself and stated rather than hidden:
@@ -325,9 +328,9 @@ class SpilloverResult(_SummaryMixin):
             f"Total spillover index: {self.total:.1f}% of {self.horizon}-step "
             "forecast-error variance crosses variable boundaries.",
             "Shares come from the row-normalized generalized decomposition "
-            "(Koop-Pesaran-Shin): no variable ordering is assumed, and "
-            "because generalized shocks are correlated the shares are a "
-            "relative attribution, not an additive decomposition.",
+            "(Pesaran-Shin, after Koop-Pesaran-Potter): no variable ordering is "
+            "assumed, and because generalized shocks are correlated the "
+            "shares are a relative attribution, not an additive decomposition.",
             "Read the network as association, not causation; net > 0 marks "
             "a net transmitter at this horizon.",
         ]
@@ -486,5 +489,9 @@ class Spillover:
             to_others=to_others,
             from_others=from_others,
             net=to_others - from_others,
+            # Entry [i, j] is table[j, i] - table[i, j]: what i sends to j less
+            # what i receives from j, so a positive entry marks i as the net
+            # transmitter of the pair. It is the transpose first, not
+            # table - table.T, which would flip every sign.
             net_pairwise=shares.T - shares,
         )

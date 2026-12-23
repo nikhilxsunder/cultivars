@@ -44,10 +44,15 @@ Two commitments shape the surface. First, estimation is Bayesian by
 necessity, not preference: an unrestricted coefficient path has more
 parameters than observations, and what disciplines it is the prior on how
 fast parameters may drift. Following Primiceri, a training sample is
-split off the front, its OLS estimates calibrate the coefficient prior and
-the drift scale ``k_drift`` (his :math:`k_Q`) and the volatility scale
-``k_vol`` (his :math:`k_W`), and it is then discarded rather than used
-twice. Those two scales are the model's findings in disguise: at the
+split off the front, its OLS estimate and that estimate's covariance set
+the coefficient prior, and it is then discarded rather than used twice.
+The two scales are the user's, not the training sample's. ``k_drift`` (his
+:math:`k_Q`) multiplies: the prior on the drift covariance is centred on
+``k_drift**2`` times the training coefficient covariance, so the training
+sample fixes the shape of the allowed drift and ``k_drift`` its size.
+``k_vol`` (his :math:`k_W`) is the prior scale of each log-volatility
+innovation variance directly, with nothing from the training sample in
+it. Those two scales are the model's findings in disguise: at the
 defaults of ``0.01`` a coefficient that drifts by several tenths, or a
 volatility that triples, over a few hundred observations is reported as
 nearly flat, so the results compare each path's movement with its own
@@ -567,6 +572,15 @@ class TVPVARResult(_SummaryMixin, _ConvergenceMixin):
             "No likelihood, parameter count, or information criteria are "
             "reported: this is a Gibbs posterior and has none.",
         ]
+        state_dim = int(self.beta_mean.shape[1])
+        if state_dim + 2 > self.training:
+            notes.append(
+                f"The drift prior uses {state_dim + 2} degrees of freedom (state "
+                f"dimension + 2), not the training length {self.training}, which is "
+                "too short for the prior to have a mean. Its mean is then "
+                f"{state_dim + 2} x k_drift^2 x the training coefficient covariance: "
+                "more drift is allowed than k_drift alone suggests.",
+            )
         return SummaryTable(
             title=f"{self._family()}({self.order}) Results",
             metadata=(
@@ -602,6 +616,10 @@ class TVPVARSVResult(TVPVARResult):
     variances random walks drawn by the Kim-Shephard-Chib mixture sampler.
     The impact and log-variance draws are retained because the structural
     wrapper needs their posterior, not a point.
+
+    This is Primiceri's model with two restrictions, not his specification:
+    :math:`A` is constant where his drifts, and :math:`W` is diagonal, so
+    the log variances move independently, where his is a full matrix.
 
     Note:
         ``sigma_u`` on this result is the posterior mean of the
@@ -809,6 +827,37 @@ class TVPSVARResult(_SummaryMixin, _ConvergenceMixin):
         """
         return self.source.nobs
 
+    def _draw_arrays(self) -> dict[str, npt.NDArray[np.float64]]:
+        """The kept draws of the reduced form this view was identified from.
+
+        The structural view samples nothing of its own: its impact path is a
+        function of the reduced-form draws. Its chain diagnostics are
+        therefore those of the source, and :meth:`convergence` reads them
+        through this hook; without it the view had no draws to assess and
+        the method raised.
+
+        Returns:
+            The source's draw arrays, keyed as the source keys them.
+
+        Example:
+            >>> import numpy as np
+            >>> y = np.random.default_rng(0).standard_normal((120, 2))
+            >>> source = TVPVAR(y, order=1, training=30).fit(n_draws=12, n_burn=4, seed=0)
+            >>> svar = TVPSVAR(source).identify()
+            >>> sorted(svar._draw_arrays()) == sorted(source._draw_arrays())
+            True
+        """
+        return self.source._draw_arrays()
+
+    def _draw_labels(self) -> dict[str, tuple[str, ...]]:
+        """Element labels of the source's draw arrays.
+
+        Returns:
+            The source's labels, so a report on the structural view names its
+            quantities as the reduced form's report does.
+        """
+        return self.source._draw_labels()
+
     def impact(self, t: int) -> npt.NDArray[np.float64]:
         """The posterior mean structural impact matrix at date ``t``.
 
@@ -982,6 +1031,21 @@ class TVPVAR(_TimeVaryingVectorAutoRegressionModel[TVPVARResult]):
     on the training covariance with :math:`k + 2` degrees of freedom. The
     training rows are then discarded.
 
+    :math:`\tau` is the training length and :math:`D` the state dimension,
+    ``k`` times the regressors per equation. Primiceri's degrees of freedom
+    are :math:`\tau`, and the prior mean of the drift covariance is
+    :math:`k_Q^2\,\hat V_0\,\nu_Q / (\nu_Q - D - 1)`: close to
+    :math:`k_Q^2\,\hat V_0` only when the training sample is long against
+    the state dimension. An inverse-Wishart of dimension :math:`D` has no
+    mean below :math:`D + 2` degrees of freedom, so a training sample
+    shorter than that is replaced by :math:`D + 2` in both the degrees of
+    freedom and the scale. The prior then weighs as :math:`D + 2`
+    observations, more than the training sample has rows, and its mean is
+    :math:`(D + 2)\,k_Q^2\,\hat V_0`, a far larger allowed drift than
+    ``k_drift`` read alone suggests. With forty training rows that is every
+    system with :math:`D > 38`, five variables at two lags among them. The
+    summary carries a note when it applies.
+
     Attributes:
         _endog: The observed panel, from the base model.
         _order: The autoregressive order ``p``, from the base model.
@@ -1151,6 +1215,11 @@ class TVPVARSV(TVPVAR):
     of :math:`A` are Gaussian regressions of each orthogonalized residual
     on the ones above it; :math:`W` is diagonal, each entry an
     inverse-Gamma draw with prior scale set by ``k_vol``.
+
+    Both are restrictions on Primiceri's specification, in which :math:`A`
+    drifts and :math:`W` is a full matrix: this is his model with a
+    constant impact structure and independent volatility innovations, and
+    results should be cited that way.
 
     The triangular factorization is taken in the order of ``names``, and
     that ordering is a structural declaration made at estimation time; see

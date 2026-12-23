@@ -829,6 +829,10 @@ class FactorSV(_FactorVolatilityModel[FactorSVResult]):
             n_draws: Total sampler iterations.
             n_burn: Burn-in discarded, below ``n_draws``.
             thin: Keep every ``thin``-th post-burn draw, at least 1.
+                The result keeps ``ceil((n_draws - n_burn) / thin)`` draws,
+                its ``n_kept``: the first post-burn sweep is always kept, so
+                a remainder rounds up. ``thin`` above ``n_draws - n_burn``
+                would keep one draw and is refused.
             prior: The prior on each factor's volatility law, an instance of
                 :class:`~cultivars.bayes.priors.VolatilityPrior` or
                 ``None`` to use the default Kim-Shephard-Chib prior.

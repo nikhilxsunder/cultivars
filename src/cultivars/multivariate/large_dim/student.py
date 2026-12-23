@@ -430,7 +430,9 @@ class StudentBVARResult(_VectorPosteriorDrawsResult):
 
         Reported alongside the scale rather than instead of it, because the
         scale is what the structural factorization and the predictive
-        consume. Requires ``df > 2``, which the estimator guarantees.
+        consume. Requires ``df > 2``. A stated ``df`` is refused at or
+        below two, and an estimated one is drawn from a grid that starts at
+        three, so the ratio is finite for every draw and for their mean.
 
         Example:
             >>> import numpy as np
@@ -580,8 +582,9 @@ class StudentBVARResult(_VectorPosteriorDrawsResult):
             low, mid, high = self.df_interval()
             df_note = (
                 f"Degrees of freedom estimated on a grid: posterior mean "
-                f"{mid:.1f}, 68% interval [{low:.1f}, {high:.1f}]. Mass at "
-                "the grid's top says the tails were not needed."
+                f"{mid:.1f}, 68% interval [{low:.1f}, {high:.1f}]. A posterior "
+                "mean above roughly twenty says the Gaussian is adequate at this "
+                "sample size."
             )
         else:
             df_note = f"Degrees of freedom fixed at {self.df:g} by the caller."
@@ -751,7 +754,8 @@ class StudentBVAR(_StudentBayesianVectorAutoRegressionModel[StudentBVARResult]):
         posterior, the weights from their Gamma conditionals given the
         residuals, and -- when ``df`` is ``None`` -- the degrees of freedom
         from their exact conditional on the grid. The retained draws
-        number ``ceil((n_draws - n_burn) / thin)``.
+        number ``ceil((n_draws - n_burn) / thin)``, the result's ``n_kept``:
+        the first post-burn sweep is always kept, so a remainder rounds up.
 
         Args:
             df: Degrees of freedom, above two -- or ``None`` (the default)

@@ -9,15 +9,83 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [1.0.0a9] - 2026-12-22
+
 ### Changed
 
+- The engine pin moves to `cultivars-engine==0.0.6`; see its changelog.
+  What changes in this package with it:
+  - `SETARResult.n_params` and `STARResult.n_params` count the innovation
+    variance, and `SETARResult.n_params` and `TVARResult.n_params` count
+    the delay when it was searched (#231, #237). Information criteria of
+    these models rise by `log(nobs)` on BIC per added parameter, so a
+    ranking against a linear fit can change.
+  - `SV(y, leverage=True).fit()` raises `SpecificationError` under the
+    default quasi-likelihood method, which cannot estimate leverage, and
+    so does `sample()`. `fit(method="particle")` estimates `rho`; it
+    returned `0.0` before. `SV(y, dist="t").fit(method="particle")`
+    estimates `nu`.
+  - Every array on a fitted vector result is read-only (#339). Assigning
+    into `result.resid`, or into what `PanelVARResult.unit_series` or
+    `unit_residuals` return, raises NumPy's `ValueError`; take a `.copy()`
+    to change one.
+  - `StudentBVARResult.innovation_covariance` is finite for every draw:
+    the grid of sampled degrees of freedom starts at 3, not 2 (#199).
+  - Samplers refuse `thin > n_draws - n_burn` and a negative `n_burn`;
+    Markov-switching fits refuse `max_iter`, `n_init` or `screen_iter`
+    below one; `simulate` refuses a fractional `n` with
+    `SpecificationError`, in the words `n must be >= 1; got 0.`
+  - GARCH, GJR and EGARCH models with more than one lag in a block fit;
+    they returned their starting values with `llf = -1e10`.
+- `SpectralDensity` and `SpectralCausality` name all seven members of the
+  closed-system contract when they refuse a result (#89).
+- `DFM` raises `SpecificationError`, not `DimensionError`, when `n_factors`
+  exceeds what the panel supports (#166), as `FAVAR` does.
 - Static type checking moves from mypy to [ty](https://docs.astral.sh/ty/):
   the `lint` dependency group, the pre-commit hook, the `analyze` workflow
   and the contributor docs now run `ty check`, configured under `[tool.ty]`
   in `pyproject.toml`. Suppressions are written as `# ty: ignore[rule]`.
+- Summary text, with no change to any estimate:
+  - The mean block of `ARMAGARCHResult`, `ARMAFIGARCHResult` and the
+    Box-Jenkins results is labelled `max |inverse AR root|` and
+    `max |inverse MA root|`, which is what the number is; a block with no
+    lags is omitted (#40).
+  - `LongMemorySVResult` says which boundary `d` reached: only the upper
+    one means a nonstationary log variance (#467). A fit with
+    `short_memory=True` carries a note on the trade-off between `d` and
+    `phi` (#466).
+  - `SVResult` notes that the half-life is undefined at `phi <= 0` (#121).
+  - `TVPVARResult` notes when the drift prior's degrees of freedom are the
+    state dimension plus two, not the training length (#255).
+  - `MFVARResult` notes that the residual covariance sits below `sigma_u`
+    for a variable not observed every sub-period (#313).
+  - `MIDASVARResult` prints the weights on the most recent sub-periods
+    beside the polynomial parameters (#322).
+  - `QVARResult` states what `R1` is measured against (#227).
+  - `HierarchicalBVARResult` states that the Metropolis step is tuned in
+    burn-in only (#181); `SparseVARResult` that the nonzero count is not
+    comparable across penalties (#186).
+  - The spillover note attributes the generalized decomposition to
+    Pesaran-Shin after Koop-Pesaran-Potter (#198), and the Student-t note
+    names the degrees of freedom above which the Gaussian is adequate
+    (#200).
+- Docstrings now state behaviour that was undocumented: the persistence
+  cap and inadmissible region of the GARCH family (#22), the presample
+  rule of the ARMA-GARCH models (#48), the SETAR and TVAR threshold grids
+  (#144, #239, #241), the draw schedule of the Gibbs samplers (#155), the
+  conventions of the heteroskedasticity and non-Gaussianity schemes (#416,
+  #418, #420, #423, #425, #427), the TVP-VAR priors (#254, #258), the GVAR
+  trend label (#270), the Markov-switching starts and `converged` (#387,
+  #397), the FAVAR contract and panel impact responses (#408, #411), and
+  the scale of structural shocks (#477).
 
 ### Added
 
+- `BVARResult.ma_representation`, the moving-average matrices at the
+  posterior-mean coefficients, inherited by `HierarchicalBVARResult`
+  (#206, #89). With the engine's matching member on the Gibbs-sampled
+  results, all five Bayesian VAR results are accepted by `Spillover`,
+  `SpectralDensity` and `SpectralCausality`.
 - `unconditional_mean` on `ARMAGARCHResult` and `ARMAFIGARCHResult` (#54).
 - `SetIdentifiedSVARResult.zeros` (#446).
 
@@ -28,6 +96,39 @@ listed under Changed.
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
 - A boolean or fractional `horizon` raises `SpecificationError` (#517).
+- `PanelVARResult.portmanteau_test` charges the pooled lags, not the unit
+  dummies, against its degrees of freedom (#336). With dummies charged
+  like lags, six units left four autocovariances no degrees of freedom
+  and at fifty units no lag count passed.
+- `NonGaussianSVAR.identify` reads skewness and excess kurtosis from the
+  same array, the shocks after ordering and sign normalization (#424).
+  The reported numbers are unchanged.
+- `VECMXResult.summary()`, `str()` and the HTML repr return a table (#294).
+  The inherited table asked for a stability check, which a conditional
+  model refuses, so every fitted VECMX was unprintable. The conditional
+  table says that no companion root is reported and names the exogenous
+  block in its metadata.
+- The `beta` rows of a VECMX summary are labelled over the modelled and
+  then the exogenous variables (#289). The labels came from the modelled
+  variables alone, so the exogenous rows were printed under the wrong
+  names.
+- `VECMXResult.to_varx()` carries a restricted constant or trend in its
+  deterministic block (#295). The term inside `beta` was dropped, so the
+  levels form of a `restricted_constant` unit missed its intercept and a
+  `restricted_trend` unit its slope, and a `GVAR` built from such units
+  had the wrong deterministic block and read `trend == "n"`.
+- `TVPSVARResult.convergence()` reports the chain diagnostics of the
+  reduced form it was identified from (#246). It raised, because the
+  structural view holds no draws of its own.
+- `DFM`, `FAVAR` and `FunctionalVAR` check `order` at construction (#156,
+  #165, #304). A negative order was refused only inside `fit`, and a
+  fractional or boolean one was truncated without a message. `FAVAR`
+  checks `trend` there as well. Order zero stays available in all three.
+- `GVAR` refuses a system of fewer than two units, a variable label
+  repeated within one unit, and a unit whose foreign block does not have
+  one variable per modelled variable (#278, #272, #273). The first failed
+  on the weight rows with a message about rescaling, the second was
+  accepted, and the third failed inside the solver with a NumPy error.
   The checks only compared it with its lower bound, so `True` could pass
   as 1 and `2.5` was truncated or failed later with a `TypeError`. This
   covers the impulse-response and moving-average methods of the
@@ -519,7 +620,8 @@ placeholder.
 
 - Initial file dump.
 
-[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.5...HEAD
+[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a9...HEAD
+[1.0.0a9]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a8...v1.0.0a9
 [0.0.5]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.3...v0.0.5
 [1.0.0a8]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...v1.0.0a8
 [1.0.0a7]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7

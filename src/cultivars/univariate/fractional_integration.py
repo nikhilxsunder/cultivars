@@ -323,9 +323,13 @@ class ARFIMAResult(
 
         Overrides the short-memory test because stationarity here has two
         conditions, not one: the fractional order must satisfy ``|d| < 0.5``
-        *and* the short-memory autoregressive block must be stable. Inheriting
-        the AR-only test would report a unit-root-like ``d = 0.9`` process as
-        stationary purely because its ARMA block is well behaved.
+        *and* the short-memory autoregressive block must be stable. The
+        estimator confines ``d`` to ``(-0.499, 0.499)``, so on a result
+        produced by ``fit`` the first condition always holds and the
+        verdict is decided by the autoregressive block; the check on ``d``
+        guards a record constructed by hand. A fitted ``d`` at
+        ``+/-0.499`` passes this test and is still the data asking for
+        integer differencing: read the bound, not this flag, for that.
 
         Example:
             >>> import numpy as np

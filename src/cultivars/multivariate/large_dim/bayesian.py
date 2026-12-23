@@ -51,6 +51,12 @@ built on this model to do exactly that. There is deliberately no ``llf`` and
 no information criterion on the result: a posterior has neither, and the
 marginal likelihood is the honest replacement.
 
+The draws are independent and identically distributed. The posterior is
+known in closed form and is sampled directly, so there is no chain, nothing
+to burn in and nothing to thin: :meth:`BVAR.fit` takes ``n_draws`` and a
+seed, and has no ``n_burn`` or ``thin`` where the Gibbs-sampled siblings in
+this subpackage do. Every draw requested is kept.
+
 Layout. :class:`BVAR` is a thin specification class: it substitutes the
 default prior, guards the order, and delegates to
 :meth:`_BayesianVectorAutoRegressionModel._fit_conjugate`, which assembles
@@ -96,7 +102,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import numpy.typing as npt
-from cultivars_engine._core._matrices import _companion_matrix
+from cultivars_engine._core._matrices import _companion_matrix, _moving_average_from_stack
 from cultivars_engine._core._types import Trend
 from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._fits import _VectorConjugateFit
@@ -589,6 +595,49 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         not one per regressor.
         """
         return len(self.names)
+
+    def ma_representation(self, horizon: int = 20) -> npt.NDArray[np.float64]:
+        r"""Moving-average matrices at the posterior-mean coefficients.
+
+        The member that completes the closed-system surface: with it the
+        result can be the source of a
+        :class:`~cultivars.multivariate.large_dim.spillover.Spillover` table,
+        a model-based spectral view, or an identification scheme, each of
+        which reads the reduced form at a point. A shrunk VAR is the usual
+        input of the connectedness literature, and the Gibbs-sampled results
+        already expose this member.
+
+        The matrices are those of :attr:`coefficients`, the lag stack at the
+        posterior mean. They are not the posterior mean of the moving-average
+        matrices: :math:`\Psi_h` is a polynomial of degree :math:`h` in the
+        lag matrices, so the two differ at every lead past the first. The
+        posterior of a response is :meth:`irf` and :meth:`irf_bands`, which
+        propagate each draw.
+
+        Args:
+            horizon: Largest lead to return.
+
+        Returns:
+            An array of shape ``(horizon + 1, k, k)`` with :math:`\Psi_0 = I`.
+
+        Raises:
+            SpecificationError: If ``horizon`` is not a non-negative integer.
+
+        Example:
+            >>> import numpy as np
+            >>> y = np.random.default_rng(0).standard_normal((120, 2))
+            >>> res = BVAR(y, order=1).fit(n_draws=20, seed=0)
+            >>> psi = res.ma_representation(3)
+            >>> psi.shape, bool(np.allclose(psi[0], np.eye(2)))
+            ((4, 2, 2), True)
+            >>> bool(np.allclose(psi[2], res.coefficients[0] @ res.coefficients[0]))
+            True
+            >>> res.ma_representation(-1)
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: horizon must be >= 0; got -1.
+        """
+        horizon = _validate_order(horizon, "horizon", minimum=0)
+        return _moving_average_from_stack(self.coefficients, horizon + 1)
 
     @property
     def n_kept(self) -> int:

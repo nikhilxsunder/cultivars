@@ -398,6 +398,38 @@ class PanelVARResult(
             raise SpecificationError(f"unknown unit {unit!r}; expected one of {self.unit_names}.")
         return self.unit_names.index(unit)
 
+    @property
+    def _portmanteau_regressors(self) -> int:
+        """Regressors per equation charged against the portmanteau statistic.
+
+        Under unit effects the design carries one dummy per unit beside the
+        pooled lags. The dummies are not part of the dynamics, and their
+        number grows with the cross-section: charged like lags, six units
+        already leave four autocovariances no degrees of freedom, and at
+        fifty units no lag count passes. Only the ``k * order`` lag columns
+        are charged. Without unit effects the pooled deterministic block is
+        charged with the lags, as on a single-unit VAR.
+
+        Returns:
+            ``k_endog * order`` under ``effects="unit"``, otherwise the
+            design width.
+
+        Example:
+            >>> import numpy as np
+            >>> panel = np.random.default_rng(0).standard_normal((6, 60, 2))
+            >>> res = PanelVAR(panel, order=1).fit()
+            >>> res.design.shape[1], res._portmanteau_regressors
+            (8, 2)
+            >>> res.portmanteau_test(4).df
+            12
+            >>> pooled = PanelVAR(panel, order=1, effects="none", trend="c").fit()
+            >>> pooled.design.shape[1], pooled._portmanteau_regressors
+            (3, 3)
+        """
+        if self.effects != "unit":
+            return int(self.design.shape[1])
+        return self.k_endog * self.order
+
     def unit_series(self, unit: str) -> npt.NDArray[np.float64]:
         """One unit's observations, including the rows consumed as lags.
 

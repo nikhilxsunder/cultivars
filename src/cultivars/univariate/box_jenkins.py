@@ -567,12 +567,13 @@ class ARMAResult(
             (2, 3)
         """
         notes = [
-            f"Stationary: {self.is_stationary}   max |AR root| = {self.stability.max_modulus:.4f}"
+            f"Stationary: {self.is_stationary}   "
+            f"max |inverse AR root| = {self.stability.max_modulus:.4f}"
         ]
         if self.ma_params.size or self.seasonal_ma_params.size:
             notes.append(
                 f"Invertible: {self.is_invertible}   "
-                f"max |MA root| = {self.invertibility.max_modulus:.4f}"
+                f"max |inverse MA root| = {self.invertibility.max_modulus:.4f}"
             )
         notes.append("Standard errors are not yet available for this estimator.")
         return tuple(notes)

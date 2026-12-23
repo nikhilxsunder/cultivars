@@ -93,8 +93,9 @@ base's Gaussian moments for everything conditional on ``theta``;
 comparison, inference and propagation mixins. The closed-system estimator
 both lean on is
 :mod:`~cultivars.multivariate.reduced_form.vector_autoregression`; the
-filtering substrate is :mod:`~cultivars.state_space`; the Bayesian route to
-an *estimated* mixed-frequency VAR belongs to :mod:`~cultivars.bayes`.
+filtering substrate is :mod:`~cultivars.state_space`. A Bayesian route to
+an *estimated* mixed-frequency VAR (Schorfheide and Song) would belong to
+:mod:`~cultivars.bayes`; nothing there implements it yet.
 
 References:
     Mariano, R. S., & Murasawa, Y. (2003). A new coincident index of business
@@ -199,6 +200,15 @@ from cultivars_engine.exceptions import DimensionError, NumericalError, Specific
 from cultivars_engine.summary import SummaryTable
 
 __all__ = ["MFVAR", "MIDASVAR", "MFVARResult", "MIDASVARResult"]
+
+
+_SMOOTHED_RESID_NOTE = (
+    "resid are innovations of the smoothed path, not of the latent one: for a "
+    "variable that is not observed every sub-period their sample covariance is "
+    "below sigma_u, so the two covariances disagree and the historical "
+    "decomposition attributes less to that variable's shocks than sigma_u implies."
+)
+"""Summary note on the gap between the residual covariance and ``sigma_u``."""
 
 
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
@@ -490,8 +500,9 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
         One row per variable with its frequency role and observed share; no
         coefficient table, because nothing was estimated. The notes carry
         the stability verdict of the supplied coefficients, the aggregation
-        note pointing at :class:`MFVAR` for why they were not estimated, and
-        the Cholesky ordering; an unstable system is flagged first.
+        note pointing at :class:`MFVAR` for why they were not estimated, the
+        warning that the residual covariance sits below ``sigma_u``, and the
+        Cholesky ordering; an unstable system is flagged first.
 
         Returns:
             The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
@@ -512,6 +523,7 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
         notes = [
             f"Stable: {self.is_stable}   max |companion root| = {stability.max_modulus:.4f}",
             _AGGREGATION_NOTE,
+            _SMOOTHED_RESID_NOTE,
             _CHOLESKY_NOTE,
         ]
         if not self.is_stable:
@@ -1503,9 +1515,15 @@ class MIDASVARResult(
             f"{name}: ({theta_1:+.3f}, {theta_2:+.3f})"
             for name, (theta_1, theta_2) in zip(self.exog_names, self.theta.tolist(), strict=True)
         )
+        shown = min(self.midas_lags, 3)
+        curves = "; ".join(
+            f"{name}: " + ", ".join(f"{weight:.2f}" for weight in column[:shown])
+            for name, column in zip(self.exog_names, self.midas_weights.T.tolist(), strict=True)
+        )
         notes = [
             f"Stable: {self.is_stable}   max |companion root| = {stability.max_modulus:.4f}",
-            f"Lag polynomial (theta_1, theta_2) over {self.midas_lags} sub-periods: {polynomial}.",
+            f"Lag polynomial (theta_1, theta_2) over {self.midas_lags} sub-periods: {polynomial}. "
+            f"Weights on the {shown} most recent sub-periods, newest first: {curves}.",
             "Stability, impulse responses, and the variance decomposition read the "
             "low-frequency endogenous block only. The high-frequency regressors are "
             "conditioned on rather than shocked, so they do not enter the "
@@ -1550,7 +1568,13 @@ class MIDASVAR(_VectorAutoRegressionModel[MIDASVARResult]):
     coefficients per series per equation and eats the sample.
 
     **This class estimates**, unlike its state-space sibling, because nothing
-    here is temporally aggregated: every regressor is observed, the model is
+    on the right-hand side is temporally aggregated. The distinction is which
+    side the aggregation is on: an endogenous variable that is itself a
+    period average or sum -- a quarterly mean regressed on an indicator's
+    months, as in the module example -- is fine here, because it is observed
+    as defined; an aggregated *regressor*, whose sub-period values are
+    latent, is the case that needs the state-space sibling. Here every
+    regressor is observed, the model is
     linear conditional on the polynomial, and the likelihood identifies
     everything it touches. Estimation profiles the polynomial -- an inner
     least-squares solve conditional on ``theta``, an outer derivative-free

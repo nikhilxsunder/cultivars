@@ -241,11 +241,12 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     Note:
         QML reads the data only through :math:`\log (y_t - c)^2`, which
         discards the sign of :math:`y_t - c`; a leverage correlation is
-        therefore not identified by it and comes back as ``rho = 0.0``
-        with the parameter count unchanged, and :math:`\nu` is weakly
-        identified because the degrees of freedom enter only through the
-        two moments of :math:`\log \varepsilon_t^2`. The samplers on
-        :class:`SV` are the estimators for either. The linearized sample
+        therefore not identified by it, and ``fit()`` refuses a leveraged
+        model under QML. :math:`\nu` is weakly identified because the
+        degrees of freedom enter only through the two moments of
+        :math:`\log \varepsilon_t^2`. ``fit(method="particle")`` estimates
+        either; the samplers estimate :math:`\nu` and refuse leverage, for
+        which they carry no prior. The linearized sample
         is :math:`\log\bigl((y_t - c)^2 + 10^{-6}\bigr)`, the offset
         guarding an exact zero. Standard errors are not yet reported by
         this estimator.
@@ -311,7 +312,7 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """Student-t degrees of freedom, or ``None`` under Gaussian tails."""
 
     rho: float
-    """Leverage correlation; ``0.0`` without leverage or under QML."""
+    """Leverage correlation; ``0.0`` without leverage. Estimated by the particle fit only."""
 
     llf: float
     """Quasi-likelihood (QML) or particle likelihood estimate at the optimum."""
@@ -433,7 +434,16 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     def half_life(self) -> float:
         """Periods for a log-variance shock to halve, ``log 0.5 / log phi``.
 
-        Returns ``inf`` when ``phi`` is outside ``(0, 1)``.
+        Returns:
+            The half-life for ``phi`` in ``(0, 1)``, and ``inf`` otherwise.
+            The formula needs the logarithm of a positive persistence. At
+            ``phi <= 0`` a shock does not decay toward the mean from one
+            side: it is gone after one period at zero and alternates in
+            sign below it, so "the time to halve" has no meaning and
+            ``inf`` marks the quantity as undefined, not as a shock that
+            never dies. At ``phi >= 1`` the shock does not decay at all and
+            ``inf`` is the literal answer. The summary says which case
+            applies.
 
         Example:
             >>> import numpy as np
@@ -590,11 +600,18 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         seed: int | np.random.Generator | None = None,
         burn: int = 0,
     ) -> npt.NDArray[np.float64]:
-        """A fresh sample path at the fitted parameters.
+        r"""A fresh sample path at the fitted parameters.
 
-        The log variance starts from its stationary law and the series is
-        read from it with the fitted tails and leverage, so no burn-in is
-        needed; ``burn`` is honoured for uniformity with the other results.
+        The log variance starts from its stationary law,
+        :math:`h_1 \sim \mathcal{N}(\mu, \sigma^2 / (1 - \phi^2))`, and the
+        series is read from it with the fitted tails and leverage, so the
+        first observation is already a draw from the stationary process and
+        no burn-in is needed. ``burn`` defaults to zero and is honoured for
+        uniformity with the other results: the path is simulated ``n + burn``
+        periods long and its first ``burn`` are discarded. The structural
+        models start from a different convention -- states at zero, no
+        stationary draw -- which is why their ``burn`` matters and this one
+        does not.
 
         Args:
             n: Observations kept.
@@ -691,6 +708,12 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         if self.mean_spec == "constant":
             rows.insert(0, ("mean", f"{self.mean:.6g}"))
         notes: list[str] = []
+        if self.phi <= 0.0:
+            notes.append(
+                "The half-life is undefined at a non-positive persistence and is printed "
+                "as inf: a log-variance shock is gone after one period at phi = 0 and "
+                "alternates in sign below it, so it does not halve."
+            )
         if self.nu is not None and self.method == "qml":
             notes.append(
                 "Under the linearization the degrees of freedom enter only through "
@@ -830,8 +853,9 @@ class SV(_StochasticVolatilityModel[SVResult]):
             The fitted :class:`SVResult`.
 
         Raises:
-            SpecificationError: If the method is unknown, or
-                ``n_particles`` is below 50 under ``"particle"``.
+            SpecificationError: If the method is unknown, ``n_particles`` is
+                below 50 under ``"particle"``, or the model carries leverage
+                under ``"qml"``, which cannot estimate it.
 
         Example:
             QML is the fast estimator; the particle estimator starts from
@@ -902,8 +926,9 @@ class SV(_StochasticVolatilityModel[SVResult]):
             mean log-variance path and the convergence diagnostics.
 
         Raises:
-            SpecificationError: If the method is unknown or the draw
-                bookkeeping is inconsistent.
+            SpecificationError: If the method is unknown, the draw
+                bookkeeping is inconsistent, or the model carries leverage,
+                on which neither sampler states a prior.
 
         Example:
             >>> import numpy as np

@@ -102,7 +102,7 @@ ARIMA(1, 1, 1) to the level:
    ar.L1      0.3764
    sigma2     0.5130
    ================================================================================
-   Stationary: True   max |AR root| = 0.3764
+   Stationary: True   max |inverse AR root| = 0.3764
    Standard errors are not yet available for this estimator.
 
 The AR coefficient is near its true 0.4, and the constant is near the

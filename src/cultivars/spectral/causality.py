@@ -585,7 +585,8 @@ class SpectralCausality:
         if not isinstance(result, ClosedSystemResult):
             raise SpecificationError(
                 "SpectralCausality reads a fitted closed reduced-form result "
-                "exposing coefficients, sigma_u, and names; got "
+                "exposing names, nobs, k_endog, coefficients, sigma_u, resid, and "
+                "ma_representation; got "
                 f"{type(result).__name__}."
             )
         if result.k_endog < 2:

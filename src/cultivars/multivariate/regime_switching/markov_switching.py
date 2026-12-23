@@ -228,7 +228,15 @@ class MarkovSwitchingVARResult(_SummaryMixin, _ComparisonMixin):
             and the covariance block(s).
         label_ordering: Which quantity regimes were sorted by, ascending.
         n_iter: EM iterations used by the refining run.
-        converged: Whether the refining run met its tolerance.
+        converged: Whether the refining run met its tolerance: its last
+            EM step raised the log-likelihood by less than ``tol`` before
+            ``max_iter``. It is a statement about that one run reaching a
+            stationary point, not about the search. EM converges to
+            whichever local maximum its start leads to, the start was
+            chosen by a short screen over ``n_init`` candidates, and the
+            record does not say how many of them agreed; ``True`` with a
+            different ``seed`` giving a different ``llf`` means a local
+            maximum, and the remedy is more starts, not more iterations.
 
     See Also:
         * :class:`MarkovSwitchingVAR` -- the model whose ``fit()`` returns
@@ -883,7 +891,17 @@ class MarkovSwitchingVAR(_MarkovSwitchingVectorAutoRegressionModel[MarkovSwitchi
         switching_variance: Whether the innovation covariance switches.
         switching_ar: Whether the lag coefficients switch. Off by default:
             switching the lag block multiplies the parameter count by ``M``
-            and is rarely what identifies the regimes.
+            and is rarely what identifies the regimes. The search also
+            starts from regimes that share their dynamics: the base start
+            is the pooled least-squares VAR in every regime, separated on
+            the intercepts and the covariances when those switch, and the
+            lag blocks are spread at the start (scaled from 0.8 to 1.2
+            across regimes) only when the deterministic block does not
+            switch. The further starts add noise of 0.3 times the spread of
+            the base coefficients to all of them. Regimes that differ
+            mainly in their dynamics therefore have to be found by EM from
+            a start that does not separate them, which is a reason to raise
+            ``n_init`` when this flag is on.
         trend: Deterministic terms per regime.
         names: One label per variable. Defaults to ``y1 ... yk``.
 

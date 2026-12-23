@@ -223,7 +223,10 @@ class ProxySVAR(_IdentificationModel[SVARResult]):
             instruments: ``(nobs, m)`` instrument panel aligned with the
                 *effective* sample -- one row per residual row of the result,
                 which is the estimation sample minus the burned lags. A 1-D
-                array is one instrument.
+                array is one instrument. Each column is demeaned at
+                construction, which is what the covariance form of the
+                estimator requires, and only the demeaned panel is kept:
+                the private ``_instruments`` is not the array passed in.
             shock: Label for the identified shock.
             normalize: Variable whose impact response is normalized positive,
                 and whose innovation anchors the first stage. Defaults to the

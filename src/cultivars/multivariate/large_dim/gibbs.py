@@ -764,6 +764,10 @@ class GibbsBVAR(_GibbsBayesianVectorAutoRegressionModel[GibbsBVARResult]):
             n_draws: Total sampler iterations.
             n_burn: Burn-in iterations discarded, below ``n_draws``.
             thin: Keep every ``thin``-th post-burn draw, at least 1.
+                The result keeps ``ceil((n_draws - n_burn) / thin)`` draws,
+                its ``n_kept``: the first post-burn sweep is always kept, so
+                a remainder rounds up. ``thin`` above ``n_draws - n_burn``
+                would keep one draw and is refused.
             seed: Seed or generator, for reproducibility.
 
         Returns:

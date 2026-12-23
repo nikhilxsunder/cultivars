@@ -662,9 +662,10 @@ Nuances and gotchas
   ``method="qml"`` ``llf`` is the Gaussian likelihood of the linearized
   model; information criteria compare only within one method (the
   comparison label includes the method). QML cannot identify leverage
-  (``SV(y, leverage=True).fit()`` returns ``rho = 0.0``) and identifies
-  ``nu`` weakly (on Gaussian data it drifted to about 500); use
-  ``fit(method="particle")`` or ``sample()`` for either.
+  (``SV(y, leverage=True).fit()`` raises ``SpecificationError``) and
+  identifies ``nu`` weakly (on Gaussian data it drifted to about 500). Use
+  ``fit(method="particle")`` for leverage, and that or ``sample()`` for
+  ``nu``; ``sample()`` refuses a leveraged model.
 - **SV sizes and cost.** ``SV`` needs at least 50 observations and
   ``UCSV`` at least 40. QML runs a generic Kalman filter inside a
   numerical-gradient optimizer and takes several seconds on a few hundred
