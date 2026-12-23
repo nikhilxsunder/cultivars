@@ -257,7 +257,7 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         >>> y = level + 0.5 * rng.standard_normal(n)
         >>> res = UnobservedComponents(y, trend="level").fit()
         >>> res.trend, res.has_cycle, res.seasonal_period, res.nobs, res.n_params
-        ('level', False, None, 300, 2.0)
+        ('level', False, None, 300, 2)
         >>> bool(abs(res.sigma2_irregular - 0.25) < 0.1), bool(res.sigma2_level < 0.05)
         (True, True)
         >>> bool(np.mean((res.level - level) ** 2) < np.mean((y - level) ** 2))
@@ -304,7 +304,7 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """The exact Gaussian log-likelihood at the optimum."""
     nobs: int
     """The number of observations."""
-    n_params: float
+    n_params: int
     """The number of free parameters the likelihood was maximized over."""
     _smoothed_state: npt.NDArray[np.float64] = field(repr=False)
     """The smoothed state path, shape ``(n, m)``. Kept out of the repr."""
@@ -355,7 +355,7 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             sigma2_seasonal=p.sigma2_seasonal,
             llf=fit.llf,
             nobs=fit.nobs,
-            n_params=float(fit.n_params),
+            n_params=int(fit.n_params),
             _smoothed_state=fit.smoothed_state,
             _smoothed_state_cov=fit.smoothed_state_cov,
             _slices=fit.slices,
@@ -438,8 +438,8 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
 
         Single-state components read the diagonal of their block; the
         seasonal propagates the block covariance through the design row,
-        so the harmonics' covariances are counted. The caller is
-        responsible for the component existing.
+        so the harmonics' covariances are counted. A component the
+        specification lacks is refused as :meth:`_component` refuses it.
 
         Args:
             name: ``"level"``, ``"slope"``, ``"cycle"`` or ``"seasonal"``.
@@ -447,6 +447,9 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         Returns:
             The smoothed standard deviations, shape ``(n,)``, floored at
             zero against rounding.
+
+        Raises:
+            SpecificationError: If the specification lacks the component.
 
         Example:
             >>> import numpy as np
@@ -456,7 +459,14 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             >>> std = res._component_std("level")
             >>> std.shape, bool(np.all(std > 0)), bool(std[0] > std[100])
             ((200,), True, True)
+            >>> res._component_std("cycle")  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: this specification has no cycle ...
         """
+        if name not in self._slices:
+            raise SpecificationError(
+                f"this specification has no {name} component; it carries {sorted(self._slices)}."
+            )
         block = self._slices[name]
         if name == "seasonal":
             design = _structural_matrices(
@@ -536,6 +546,30 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         return self._component("slope")
 
     @property
+    def slope_std(self) -> npt.NDArray[np.float64]:
+        """The smoothed standard deviation of the slope, shape ``(n,)``.
+
+        The band ``slope +/- 1.96 * slope_std`` is the pointwise 95% band.
+
+        Raises:
+            SpecificationError: If the trend is a local level, which has
+                no slope.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(7)
+            >>> slope = np.cumsum(0.01 * rng.standard_normal(300))
+            >>> y = np.cumsum(slope) + 0.5 * rng.standard_normal(300)
+            >>> res = UnobservedComponents(y, trend="smooth").fit()
+            >>> std = res.slope_std
+            >>> std.shape, bool(np.all(std > 0)), bool(std[0] > std[150])
+            ((300,), True, True)
+            >>> bool(np.mean(np.abs(res.slope - slope) < 1.96 * std) > 0.8)
+            True
+        """
+        return self._component_std("slope")
+
+    @property
     def cycle(self) -> npt.NDArray[np.float64]:
         r"""The smoothed cycle :math:`E[\psi_t \mid y]`, shape ``(n,)``.
 
@@ -551,6 +585,25 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             cultivars_engine.exceptions.SpecificationError: this specification has no cycle ...
         """
         return self._component("cycle")
+
+    @property
+    def cycle_std(self) -> npt.NDArray[np.float64]:
+        """The smoothed standard deviation of the cycle, shape ``(n,)``.
+
+        The band ``cycle +/- 1.96 * cycle_std`` is the pointwise 95% band.
+
+        Raises:
+            SpecificationError: If the model was built without a cycle.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(0)
+            >>> y = np.cumsum(0.2 * rng.standard_normal(200)) + rng.standard_normal(200)
+            >>> UnobservedComponents(y).fit().cycle_std  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: this specification has no cycle ...
+        """
+        return self._component_std("cycle")
 
     @property
     def cycle_period(self) -> float:
@@ -592,6 +645,29 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             True
         """
         return self._component("seasonal")
+
+    @property
+    def seasonal_std(self) -> npt.NDArray[np.float64]:
+        """The smoothed standard deviation of the seasonal, shape ``(n,)``.
+
+        The seasonal is a sum of harmonic states, so its variance is the
+        block covariance propagated through the design row: the
+        covariances between harmonics are counted, not only their
+        variances.
+
+        Raises:
+            SpecificationError: If the model was built without a seasonal.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(0)
+            >>> y = np.cumsum(0.2 * rng.standard_normal(200)) + rng.standard_normal(200)
+            >>> res = UnobservedComponents(y, seasonal=4).fit()
+            >>> std = res.seasonal_std
+            >>> std.shape, bool(np.all(std >= 0))
+            ((200,), True)
+        """
+        return self._component_std("seasonal")
 
     @property
     def signal(self) -> npt.NDArray[np.float64]:
@@ -885,7 +961,7 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
                 ("Log-likelihood", f"{self.llf:.3f}"),
                 ("Observations", f"{self.nobs}"),
                 ("AIC", f"{ic.aic:.3f}"),
-                ("Parameters", f"{self.n_params:.0f}"),
+                ("Parameters", f"{self.n_params}"),
                 ("BIC", f"{ic.bic:.3f}"),
             ),
             columns=("", "estimate"),
@@ -993,6 +1069,6 @@ class UnobservedComponents(_UnobservedComponentsModel[UnobservedComponentsResult
             >>> y = np.cumsum(0.2 * rng.standard_normal(200)) + rng.standard_normal(200)
             >>> res = UnobservedComponents(y, seasonal=4).fit()
             >>> res.seasonal_period, res.n_params, bool(res.sigma2_seasonal < res.sigma2_level)
-            (4, 3.0, True)
+            (4, 3, True)
         """
         return UnobservedComponentsResult._from_fit(self._fit_structural(), self)

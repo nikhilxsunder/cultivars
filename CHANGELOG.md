@@ -9,6 +9,59 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [1.0.0a10] - 2026-12-22
+
+### Added
+
+- `UnobservedComponentsResult.slope_std`, `cycle_std` and `seasonal_std`,
+  the smoothed standard deviations of the other components beside
+  `level_std` (#130). A band for a component the specification lacks is
+  refused with a `SpecificationError`.
+- `STARResult.gamma_original`, the transition speed in the units of the
+  transition variable (#113).
+- `FactorSVResult.loading_quantiles`, posterior quantiles of the loading
+  matrix (#150).
+- `SpilloverResult.transmitters(tolerance=...)`, a smallest net spillover
+  in percentage points below which a variable is not listed (#196).
+- `GVARResult.unit(name)`, and `GVAR.names` and `GVAR.unit_names`, which
+  give the global labels before the system is solved (#271, #277).
+- `factor_stderr` on both Nelson-Siegel results (#351).
+
+### Changed
+
+- The engine pin moves to `cultivars-engine==0.0.7`; see its changelog.
+  With it, `LSTAR`, `ESTAR`, `SETAR` and `TAR` refuse a constant series,
+  and `SETAR` and `TAR` a constant `threshold_variable`, at construction
+  with a `SpecificationError`. A constant series reached `LSTAR.fit` and
+  `ESTAR.fit` before and failed there with a `NumericalError`.
+- `Spillover` refuses a system of one variable, and a result whose
+  `ma_representation` is not a method (#194, #196).
+- `SetIdentifiedSVAR` refuses a sign and a zero on the same variable at
+  the same lead (#444).
+- `UnobservedComponentsResult.n_params` is an `int` (#133).
+- `FunctionalVAR.fit` reports too few curves in its own terms, without the
+  VAR's advice about a proper prior (#308).
+- `MIDASVAR` validates `endog` before `exog_high`, so a malformed
+  endogenous panel is reported as that (#324).
+- Summary text, with no change to any estimate:
+  - `FIGARCHResult` and `ARMAFIGARCHResult` add a note when `truncation`
+    exceeds the sample (#46).
+  - `TARNNResult` adds a note when an external threshold variable is
+    monotone in time, since the regimes are then two contiguous blocks
+    (#68).
+  - `StochasticVolatilitySVARResult` prints a ratio-test p-value below
+    `1e-4` as `< 0.0001`, not `0.0000` (#463).
+- `ARMAFIGARCH`, `SETAR` and `TAR` take their `truncation`, `trim` and
+  `n_grid` defaults from the engine constants (#21, #141); the values are
+  the same.
+- `SV` and `UCSV` declare `__slots__ = ()`, so their instances carry no
+  `__dict__` (#124).
+- `LongMemorySVResult.autocorrelation` inverts the spectrum with one
+  cosine transform (#471), and `MFVARResult.implied_low_frequency` is
+  vectorized (#315); both return the same numbers.
+- `PanelVARResult.effects` is typed `PanelEffects` (#342), and every
+  entry of the conditional-variance `params` is a built-in `float` (#49).
+
 ## [1.0.0a9] - 2026-12-22
 
 ### Changed
@@ -620,7 +673,8 @@ placeholder.
 
 - Initial file dump.
 
-[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a9...HEAD
+[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a10...HEAD
+[1.0.0a10]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a9...v1.0.0a10
 [1.0.0a9]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a8...v1.0.0a9
 [0.0.5]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.3...v0.0.5
 [1.0.0a8]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...v1.0.0a8

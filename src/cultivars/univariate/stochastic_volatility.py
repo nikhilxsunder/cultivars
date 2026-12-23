@@ -834,6 +834,8 @@ class SV(_StochasticVolatilityModel[SVResult]):
         cultivars_engine.exceptions.SpecificationError: heavy tails and leverage are not offered ...
     """
 
+    __slots__ = ()
+
     def fit(
         self, *, method: str = "qml", n_particles: int = 500, seed: int | None = None
     ) -> SVResult:
@@ -1038,6 +1040,8 @@ class UCSV(_TrendVolatilityModel[UCSVPosterior]):
             ...
         cultivars_engine.exceptions.SpecificationError: gamma must be strictly positive; got 0.0.
     """
+
+    __slots__ = ()
 
     def fit(
         self,

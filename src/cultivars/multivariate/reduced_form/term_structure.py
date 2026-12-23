@@ -319,6 +319,30 @@ class DynamicNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
         return int(self.maturities.shape[0])
 
     @property
+    def factor_stderr(self) -> npt.NDArray[np.float64]:
+        """Smoothed standard deviations of the three factors, ``(nobs, 3)``.
+
+        The square roots of the diagonals of :attr:`factor_cov`, floored
+        at zero against rounding: the pointwise band of each factor path
+        is ``factors +/- 1.96 * factor_stderr``. Columns are level, slope
+        and curvature.
+
+        Example:
+            >>> import numpy as np
+            >>> res = DynamicNelsonSiegelResult(
+            ...     panel=np.zeros((30, 4)), maturities=np.array([1.0, 2.0, 5.0, 10.0]),
+            ...     decay=0.6, decay_fixed=True, mu=np.zeros(3), ar=np.full(3, 0.9),
+            ...     state_innovation_cov=np.eye(3), measurement_var=np.full(4, 0.01),
+            ...     factors=np.zeros((30, 3)), factor_cov=np.tile(4.0 * np.eye(3), (30, 1, 1)),
+            ...     llf=0.0, nobs=30, n_params=16.0,
+            ... )
+            >>> res.factor_stderr.shape, float(res.factor_stderr[0, 0])
+            ((30, 3), 2.0)
+        """
+        var = np.diagonal(self.factor_cov, axis1=1, axis2=2)
+        return np.asarray(np.sqrt(np.clip(var, 0.0, None)), dtype=np.float64)
+
+    @property
     def level(self) -> npt.NDArray[np.float64]:
         """The smoothed level factor (the long end), ``(nobs,)``.
 
@@ -1149,8 +1173,34 @@ class TimeVaryingNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
         return float(np.exp(self.log_decay_mean))
 
     @property
+    def factor_stderr(self) -> npt.NDArray[np.float64]:
+        """Smoothed standard deviations of the three factors, ``(nobs, 3)``.
+
+        The square roots of the diagonals of :attr:`factor_cov`, floored
+        at zero against rounding: the pointwise band of each factor path
+        is ``factors +/- 1.96 * factor_stderr``. Columns are level, slope
+        and curvature.
+
+        Example:
+            >>> import numpy as np
+            >>> res = TimeVaryingNelsonSiegelResult(
+            ...     panel=np.zeros((30, 4)), maturities=np.array([1.0, 2.0, 5.0, 10.0]),
+            ...     mu=np.zeros(3), ar=np.full(3, 0.9), state_innovation_cov=np.eye(3),
+            ...     measurement_var=np.full(4, 0.01), log_decay_mean=np.log(0.6),
+            ...     decay_ar=0.9, decay_sd=0.1, factors=np.zeros((30, 3)),
+            ...     factor_cov=np.tile(4.0 * np.eye(3), (30, 1, 1)),
+            ...     log_decay=np.full(30, np.log(0.6)), log_decay_std=np.full(30, 0.1),
+            ...     llf=0.0, filter="unscented", nobs=30, n_params=19.0,
+            ... )
+            >>> res.factor_stderr.shape, float(res.factor_stderr[0, 0])
+            ((30, 3), 2.0)
+        """
+        var = np.diagonal(self.factor_cov, axis1=1, axis2=2)
+        return np.asarray(np.sqrt(np.clip(var, 0.0, None)), dtype=np.float64)
+
+    @property
     def hump_maturity(self) -> npt.NDArray[np.float64]:
-        """Where the curvature loading peaks each date, ``1.79 / lambda_t``.
+        """Where the curvature loading peaks each date, ``1.7916 / lambda_t``.
 
         Example:
             >>> import numpy as np

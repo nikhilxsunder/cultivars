@@ -135,12 +135,12 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import numpy.typing as npt
-from cultivars_engine._core._types import Penalty
 from cultivars_engine._core._validators import _validate_order
 from cultivars_engine._internals._fits import _VectorSparseFit
 from cultivars_engine._internals._mixins import _SummaryMixin
 from cultivars_engine._internals._models import _SparseVectorAutoRegressionModel
 from cultivars_engine.summary import SummaryTable
+from cultivars_engine.typing import Penalty
 
 __all__ = ["SparseVAR", "SparseVARResult"]
 
@@ -213,12 +213,15 @@ class SparseVARResult(_SummaryMixin):
             empty when the caller stated ``lam``.
         n_nonzero: Nonzero penalized coefficients at the solution. The
             count belongs to the penalty as much as to the data. At their
-            own cross-validated levels the lasso keeps several times as
-            many coefficients as the nonconvex penalties on the same
-            panel, because a prediction-optimal lasso level is too small
-            for support recovery. Counts under different penalties are
-            therefore not comparable, and switching penalty to obtain a
-            sparser model changes the estimator, not a tuning constant.
+            own cross-validated levels the lasso tends to keep more
+            coefficients than the nonconvex penalties on the same panel,
+            because a prediction-optimal lasso level is too small for
+            support recovery. How many more varies with the sample: on
+            the module's example design, over eight seeds, between the
+            same number as MCP and a little over twice as many. Counts
+            under different penalties are therefore not comparable, and
+            switching penalty to obtain a sparser model changes the
+            estimator, not a tuning constant.
         nobs: Effective sample size.
 
     See Also:

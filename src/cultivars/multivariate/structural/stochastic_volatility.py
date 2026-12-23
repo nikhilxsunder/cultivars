@@ -152,6 +152,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from typing import Final
 
 import numpy as np
 import numpy.typing as npt
@@ -181,6 +182,7 @@ from cultivars_engine._internals._models import (
 from cultivars_engine._internals._parameters import _LongMemoryVolatilityParameters
 from cultivars_engine.exceptions import SpecificationError
 from cultivars_engine.summary import SummaryTable
+from scipy.fft import dct
 from scipy.stats import norm
 
 from ...bayes.priors import VolatilityPrior
@@ -193,6 +195,9 @@ __all__ = [
     "StochasticVolatilitySVAR",
     "StochasticVolatilitySVARResult",
 ]
+
+_PVALUE_DISPLAY_FLOOR: Final[float] = 1e-4
+"""Smallest p-value the summary prints to four decimals; below it, ``< 0.0001``."""
 
 
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
@@ -447,7 +452,10 @@ class StochasticVolatilitySVARResult(_SummaryMixin, _ConvergenceMixin):
             else "variance ratios move over time for every pair"
         )
         return [
-            ("Max ratio-test p-value", f"{largest:.4f}"),
+            (
+                "Max ratio-test p-value",
+                f"{largest:.4f}" if largest >= _PVALUE_DISPLAY_FLOOR else "< 0.0001",
+            ),
             ("Relabelling rate", f"{self.relabel_rate:.3f}"),
             ("Persistence by shock", persistence),
             ("Identification", verdict),
@@ -903,8 +911,13 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         grid = 2**14
         freqs = np.pi * (np.arange(grid) + 0.5) / grid
         spectrum = _fractional_spectrum(freqs, d=self.d, sigma2=self.sigma2, phi=self.phi)
+        # On the midpoint grid the inversion is a type-II cosine transform,
+        # which gives every lag below the grid size in one call; lags past
+        # it are rare and are computed directly.
         out = np.empty(lags + 1)
-        for lag in range(lags + 1):
+        head = min(lags + 1, grid)
+        out[:head] = dct(spectrum, type=2)[:head] / (2.0 * grid)
+        for lag in range(head, lags + 1):
             out[lag] = float(np.mean(spectrum * np.cos(lag * freqs)))
         return np.asarray(out / out[0], dtype=np.float64)
 

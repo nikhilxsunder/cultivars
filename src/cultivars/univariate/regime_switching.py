@@ -512,6 +512,24 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             >>> res = MarkovSwitchingAR(rng.standard_normal(300), order=1).fit(seed=0, n_init=2)
             >>> res.regime_shares.shape, round(float(res.regime_shares.sum()), 6)
             ((2,), 1.0)
+
+            The gap is not a defect of either number. Four blocks of 150
+            observations spend half the sample in each regime, but the path
+            leaves the first regime twice and the second only once, and
+            those three transitions are all the chain is estimated from.
+            The stationary distribution is therefore near (1/3, 2/3), and
+            anything built on it -- the unconditional mean among them --
+            describes the fitted chain, not this sample:
+
+            >>> state = np.repeat([0, 1, 0, 1], 150)
+            >>> y = np.where(state == 1, 1.0, -1.0) + 0.3 * rng.standard_normal(600)
+            >>> blocks = MarkovSwitchingAR(y, order=0).fit(seed=0, n_init=2)
+            >>> [round(float(p), 2) for p in blocks.regime_shares]
+            [0.5, 0.5]
+            >>> [round(float(p), 2) for p in blocks.ergodic_prob]
+            [0.33, 0.67]
+            >>> bool(abs(y.mean()) < 0.05), bool(blocks.unconditional_mean > 0.25)
+            (True, True)
         """
         return np.asarray(self.smoothed_prob.mean(axis=0), dtype=np.float64)
 

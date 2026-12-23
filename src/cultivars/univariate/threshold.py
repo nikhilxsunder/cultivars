@@ -138,7 +138,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import numpy.typing as npt
-from cultivars_engine._core._defaults import _SIMULATION_BURN
+from cultivars_engine._core._defaults import _DEFAULT_GRID, _DEFAULT_TRIM, _SIMULATION_BURN
 from cultivars_engine._core._matrices import _trailing_lag
 from cultivars_engine._internals._fits import _ThresholdFit
 from cultivars_engine._internals._models import _ThresholdModel
@@ -666,8 +666,8 @@ class SETAR(_ThresholdModel[SETARResult]):
         *,
         order: int,
         delay: int | None = None,
-        trim: float = 0.15,
-        n_grid: int = 300,
+        trim: float = _DEFAULT_TRIM,
+        n_grid: int = _DEFAULT_GRID,
     ) -> None:
         """Validate the specification and the data.
 
@@ -806,8 +806,8 @@ class TAR(_ThresholdModel[SETARResult]):
         order: int,
         threshold_variable: npt.ArrayLike,
         delay: int = 1,
-        trim: float = 0.15,
-        n_grid: int = 300,
+        trim: float = _DEFAULT_TRIM,
+        n_grid: int = _DEFAULT_GRID,
     ) -> None:
         """Validate the specification and the data.
 

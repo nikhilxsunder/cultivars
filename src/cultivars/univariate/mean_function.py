@@ -791,6 +791,18 @@ class TARNNResult(_MeanFunctionResult):
         ]
         if not self.self_exciting:
             notes.append("The threshold variable is external, not a lag of the series.")
+            steps = np.diff(self.threshold_values)
+            if steps.size and bool(np.all(steps >= 0.0) or np.all(steps <= 0.0)):
+                rising = bool(np.all(steps >= 0.0))
+                first, second = (
+                    (self.n_lower, self.n_upper) if rising else (self.n_upper, self.n_lower)
+                )
+                notes.append(
+                    "The threshold variable is monotone in time, so the regimes are "
+                    f"two contiguous blocks of the sample ({first} observations, then "
+                    f"{second}): this fit is a single break at a fixed date, not a "
+                    "recurring regime."
+                )
         notes.extend((self._capacity_note(), self._criteria_note(), self._engine_note()))
         return SummaryTable(
             title=f"{self._comparison_label()} Results",

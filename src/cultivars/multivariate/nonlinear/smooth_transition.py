@@ -137,6 +137,7 @@ Example:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Final
 
 import numpy as np
 import numpy.typing as npt
@@ -147,6 +148,15 @@ from cultivars_engine._internals._results import _VectorObservedRegimeResult
 from cultivars_engine.summary import SummaryTable
 
 __all__ = ["STVAR", "STVARResult"]
+
+_EXPONENT_CLIP: Final[float] = 50.0
+"""Largest magnitude passed to ``exp`` when a transition weight is evaluated.
+
+The overflow guard. ``exp(50)`` is about ``5e21`` and finite, where an
+unclipped argument past roughly 709 overflows a double; at the bound the
+logistic weight is within ``2e-22`` of zero or one, so clipping changes no
+weight by an amount that survives the next addition.
+"""
 
 
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
@@ -374,8 +384,8 @@ class STVARResult(_VectorObservedRegimeResult):
         """
         u = (values - self.threshold) / self.transition_scale
         if self.transition == "logistic":
-            return 1.0 / (1.0 + np.exp(-np.clip(self.gamma * u, -50.0, 50.0)))
-        return 1.0 - np.exp(-np.clip(self.gamma * u**2, 0.0, 50.0))
+            return 1.0 / (1.0 + np.exp(-np.clip(self.gamma * u, -_EXPONENT_CLIP, _EXPONENT_CLIP)))
+        return 1.0 - np.exp(-np.clip(self.gamma * u**2, 0.0, _EXPONENT_CLIP))
 
     def _regime_sigma(self, regime: Regime) -> npt.NDArray[np.float64]:
         """The common innovation covariance, whichever regime is named.
