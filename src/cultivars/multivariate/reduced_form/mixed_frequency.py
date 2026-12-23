@@ -178,6 +178,7 @@ from cultivars_engine._core._types import (
     Trend,
 )
 from cultivars_engine._core._validators import (
+    _validate_endog_matrix,
     _validate_exog_matrix,
     _validate_observed,
 )
@@ -198,6 +199,7 @@ from cultivars_engine._internals._solvers import _maximize_likelihood
 from cultivars_engine._internals._substrates import _LinearGaussianStateSpace
 from cultivars_engine.exceptions import DimensionError, NumericalError, SpecificationError
 from cultivars_engine.summary import SummaryTable
+from numpy.lib.stride_tricks import sliding_window_view
 
 __all__ = ["MFVAR", "MIDASVAR", "MFVARResult", "MIDASVARResult"]
 
@@ -457,9 +459,11 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
         for i, kind in enumerate(self.kinds):
             supplied = None if self.weights is None else self.weights[i]
             w = _aggregation_weights(kind, self.period, weights=supplied)
-            for t in range(self.period - 1, nobs):
-                window = self.endog[t - self.period + 1 : t + 1, i][::-1]
-                out[t, i] = float(w @ window)
+            if nobs >= self.period:
+                # Row ``j`` of the view is the window ending at ``j + period - 1``,
+                # oldest first; the weights run newest first, hence the reversal.
+                windows = sliding_window_view(self.endog[:, i], self.period)
+                out[self.period - 1 :, i] = windows @ w[::-1]
         return out
 
     def nowcast(self, index: int = -1) -> dict[str, float]:
@@ -1687,14 +1691,19 @@ class MIDASVAR(_VectorAutoRegressionModel[MIDASVARResult]):
                 "nothing is mixed, and VARX is that model."
             )
         self._period = int(period)
-        rows = int(np.asarray(endog, dtype=np.float64).shape[0])
-        self._exog_high = _validate_exog_matrix(
-            exog_high, nobs=rows * self._period, label="exog_high"
-        )
         lags = self._period if midas_lags is None else midas_lags
         if int(lags) != lags or lags < 1:
             raise SpecificationError(f"midas_lags must be an integer >= 1; got {lags!r}.")
         self._midas_lags = int(lags)
+        # The endogenous panel is validated before the exogenous one is read
+        # against it, so a bad ``endog`` is reported as that and not as a
+        # misaligned ``exog_high``. The base constructor reads ``_exog_high``
+        # and cannot run first, so the panel is validated here for its row
+        # count and again there.
+        rows = int(_validate_endog_matrix(endog).shape[0])
+        self._exog_high = _validate_exog_matrix(
+            exog_high, nobs=rows * self._period, label="exog_high"
+        )
         self._exog_names = self._resolve_names(
             exog_names, self._exog_high.shape[1], "exog_names", "x"
         )

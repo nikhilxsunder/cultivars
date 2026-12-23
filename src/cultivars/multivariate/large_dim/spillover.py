@@ -268,12 +268,22 @@ class SpilloverResult(_SummaryMixin):
         """
         return len(self.names)
 
-    def transmitters(self) -> tuple[str, ...]:
+    def transmitters(self, tolerance: float = 0.0) -> tuple[str, ...]:
         """Variables that transmit more variance than they receive, ranked.
 
+        Args:
+            tolerance: Smallest ``net``, in percentage points, that counts.
+                The default lists every variable with a positive net
+                spillover, however small; on an estimated system a net of
+                a fraction of a point is sampling noise, and a tolerance
+                of a point or two keeps such variables off the list.
+
         Returns:
-            The names with positive ``net``, largest first; empty when no
-            variable is a net transmitter.
+            The names with ``net`` above ``tolerance``, largest first;
+            empty when no variable qualifies.
+
+        Raises:
+            SpecificationError: If ``tolerance`` is negative or not finite.
 
         Example:
             >>> import numpy as np
@@ -288,9 +298,15 @@ class SpilloverResult(_SummaryMixin):
             'y2'
             >>> "y1" in spill.transmitters()
             False
+            >>> spill.transmitters(tolerance=100.0)
+            ()
         """
+        if not np.isfinite(tolerance) or tolerance < 0.0:
+            raise SpecificationError(
+                f"tolerance must be a finite, non-negative number; got {tolerance!r}."
+            )
         order = np.argsort(self.net)[::-1]
-        return tuple(self.names[i] for i in order if self.net[i] > 0.0)
+        return tuple(self.names[i] for i in order if self.net[i] > tolerance)
 
     def _summary_table(self) -> SummaryTable:
         """Build the structured summary.
@@ -435,6 +451,17 @@ class Spillover:
                 "Spillover reads a fitted closed reduced-form result exposing "
                 "names, sigma_u, and ma_representation; got "
                 f"{type(result).__name__}."
+            )
+        if not callable(result.ma_representation):
+            raise SpecificationError(
+                "Spillover calls ma_representation(horizon) on the result; "
+                f"{type(result).__name__} exposes it as a "
+                f"{type(result.ma_representation).__name__}, not a method."
+            )
+        if result.k_endog < 2:
+            raise SpecificationError(
+                "a spillover table needs at least two variables; "
+                f"{type(result).__name__} has {result.k_endog}, so every share is own-variance."
             )
         self._result = result
         self._horizon = _validate_order(horizon, "horizon", minimum=1)

@@ -128,6 +128,7 @@ Example:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Final
 
 import numpy as np
 import numpy.typing as npt
@@ -140,6 +141,49 @@ from cultivars_engine.summary import SummaryTable
 from ..state_space.nonlinear import NonlinearSSM
 
 __all__ = ["ESTAR", "LSTAR", "STARResult"]
+
+_EXPONENT_CLIP: Final[float] = 50.0
+"""Largest magnitude passed to ``exp`` when a transition weight is evaluated.
+
+The overflow guard. ``exp(50)`` is about ``5e21`` and finite, where an
+unclipped argument past roughly 709 overflows a double; at the bound the
+logistic weight is within ``2e-22`` of zero or one, so clipping changes no
+weight by an amount that survives the next addition.
+"""
+
+
+def _transition_weight(
+    u: npt.NDArray[np.float64], gamma: float, transition: str
+) -> npt.NDArray[np.float64]:
+    r"""The weight on the second regime at standardized distances ``u``.
+
+    The one place the public layer evaluates the transition function:
+    :math:`1 / (1 + e^{-\gamma u})` for the logistic and
+    :math:`1 - e^{-\gamma u^2}` for the exponential, with the exponent
+    clipped at ``_EXPONENT_CLIP``.
+
+    Args:
+        u: The transition variable less the threshold, over
+            ``transition_scale``; any shape.
+        gamma: The transition speed on that standardized scale.
+        transition: ``"logistic"`` or ``"exponential"``.
+
+    Returns:
+        The weights, in ``[0, 1]``, with the shape of ``u``.
+
+    Example:
+        >>> import numpy as np
+        >>> _transition_weight(np.array([-1e6, 0.0, 1e6]), 5.0, "logistic").round(6).tolist()
+        [0.0, 0.5, 1.0]
+        >>> _transition_weight(np.array([0.0, 1e6]), 5.0, "exponential").tolist()
+        [0.0, 1.0]
+    """
+    values = np.asarray(u, dtype=np.float64)
+    if transition == "logistic":
+        exponent = np.clip(gamma * values, -_EXPONENT_CLIP, _EXPONENT_CLIP)
+        return np.asarray(1.0 / (1.0 + np.exp(-exponent)), dtype=np.float64)
+    exponent = np.clip(gamma * values**2, 0.0, _EXPONENT_CLIP)
+    return np.asarray(1.0 - np.exp(-exponent), dtype=np.float64)
 
 
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
@@ -289,6 +333,32 @@ class STARResult(_ObservedRegimeResult):
         )
 
     @property
+    def gamma_original(self) -> float:
+        r"""The transition speed in the units of the transition variable.
+
+        ``gamma`` is estimated on a transition variable divided by its
+        standard deviation, which makes speeds comparable across series
+        and keeps the search well scaled. Applied work usually reports
+        the speed in the variable's own units, which is
+        ``gamma / transition_scale`` for the logistic transition and
+        ``gamma / transition_scale**2`` for the exponential, whose
+        argument is squared.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(0)
+            >>> y = np.zeros(600)
+            >>> for t in range(1, 600):
+            ...     w = 1.0 / (1.0 + np.exp(-10.0 * y[t - 1]))
+            ...     y[t] = (0.6 - 1.0 * w) * y[t - 1] + 0.3 * rng.standard_normal()
+            >>> res = LSTAR(y, order=1).fit()
+            >>> bool(res.gamma_original == res.gamma / res.transition_scale)
+            True
+        """
+        power = 2 if self.transition == "exponential" else 1
+        return float(self.gamma / self.transition_scale**power)
+
+    @property
     def regime_weight(self) -> npt.NDArray[np.float64]:
         """The transition function evaluated over the sample.
 
@@ -314,9 +384,7 @@ class STARResult(_ObservedRegimeResult):
             (True, True)
         """
         u = (self.threshold_values - self.threshold) / self.transition_scale
-        if self.transition == "logistic":
-            return 1.0 / (1.0 + np.exp(-np.clip(self.gamma * u, -50.0, 50.0)))
-        return 1.0 - np.exp(-np.clip(self.gamma * u**2, 0.0, 50.0))
+        return _transition_weight(u, self.gamma, self.transition)
 
     def _weight_at(self, z: float) -> float:
         """The transition function at one value of the transition variable.
@@ -340,10 +408,8 @@ class STARResult(_ObservedRegimeResult):
             >>> res.simulate(50, seed=1).shape
             (50,)
         """
-        u = (z - self.threshold) / self.transition_scale
-        if self.transition == "logistic":
-            return float(1.0 / (1.0 + np.exp(-np.clip(self.gamma * u, -50.0, 50.0))))
-        return float(1.0 - np.exp(-np.clip(self.gamma * u**2, 0.0, 50.0)))
+        u = np.asarray((z - self.threshold) / self.transition_scale, dtype=np.float64)
+        return float(_transition_weight(u, self.gamma, self.transition))
 
     @property
     def is_effectively_abrupt(self) -> bool:
@@ -429,10 +495,7 @@ class STARResult(_ObservedRegimeResult):
         def mean_map(states: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
             base = np.column_stack([np.ones(states.shape[0]), states[:, :order]])
             u = (states[:, delay - 1] - threshold) / scale
-            if kind == "logistic":
-                weight = 1.0 / (1.0 + np.exp(-np.clip(gamma * u, -50.0, 50.0)))
-            else:
-                weight = 1.0 - np.exp(-np.clip(gamma * u**2, 0.0, 50.0))
+            weight = _transition_weight(u, gamma, kind)
             return np.asarray(
                 (1.0 - weight) * (base @ lower) + weight * (base @ upper),
                 dtype=np.float64,
@@ -552,11 +615,13 @@ class LSTAR(_SmoothTransitionModel[STARResult]):
 
     Raises:
         SpecificationError: If ``order`` or ``delay`` is not a positive
-            integer.
+            integer, or ``endog`` is constant.
         DimensionError: If ``endog`` is not one-dimensional or has fewer
             than ``2(order + 2) + delay`` observations.
         NumericalError: If ``endog`` contains non-finite values, or (at
-            :meth:`fit`) the transition variable has zero variance.
+            :meth:`fit`) the transition variable has zero variance, which
+            a series that varies only in its last ``delay`` observations
+            still produces.
 
     See Also:
         * :class:`STARResult` -- what :meth:`fit` returns.
@@ -596,7 +661,9 @@ class LSTAR(_SmoothTransitionModel[STARResult]):
             delay: Delay of the transition variable.
 
         Raises:
-            SpecificationError: If ``order`` or ``delay`` is invalid.
+            SpecificationError: If ``order`` or ``delay`` is invalid, or the
+                series is constant, so that its lag cannot be a transition
+                variable.
             DimensionError: If the series has the wrong shape or is too
                 short.
             NumericalError: If the series is not finite.
@@ -610,6 +677,10 @@ class LSTAR(_SmoothTransitionModel[STARResult]):
             Traceback (most recent call last):
                 ...
             cultivars_engine.exceptions.SpecificationError: order must be >= 1; got 0.
+            >>> LSTAR(np.ones(100), order=1)  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+                ...
+            cultivars_engine.exceptions.SpecificationError: the series is constant, so its lag ...
         """
         super().__init__(endog, order=order, transition="logistic", delay=delay)
 
@@ -621,6 +692,8 @@ class LSTAR(_SmoothTransitionModel[STARResult]):
 
         Raises:
             NumericalError: If the transition variable has zero variance.
+                A constant series is refused at construction; this is the
+                series that varies, but not over the lagged sample.
 
         Example:
             >>> import numpy as np
@@ -628,7 +701,9 @@ class LSTAR(_SmoothTransitionModel[STARResult]):
             >>> res = LSTAR(rng.standard_normal(300), order=1).fit()
             >>> res.transition, res.nobs, res.n_params
             ('logistic', 299, 7)
-            >>> LSTAR(np.ones(100), order=1).fit()
+            >>> late = np.ones(100)
+            >>> late[-1] = 2.0
+            >>> LSTAR(late, order=1).fit()
             Traceback (most recent call last):
                 ...
             cultivars_engine.exceptions.NumericalError: transition variable has zero variance.
@@ -661,11 +736,13 @@ class ESTAR(_SmoothTransitionModel[STARResult]):
 
     Raises:
         SpecificationError: If ``order`` or ``delay`` is not a positive
-            integer.
+            integer, or ``endog`` is constant.
         DimensionError: If ``endog`` is not one-dimensional or has fewer
             than ``2(order + 2) + delay`` observations.
         NumericalError: If ``endog`` contains non-finite values, or (at
-            :meth:`fit`) the transition variable has zero variance.
+            :meth:`fit`) the transition variable has zero variance, which
+            a series that varies only in its last ``delay`` observations
+            still produces.
 
     See Also:
         * :class:`STARResult` -- what :meth:`fit` returns.
@@ -713,7 +790,9 @@ class ESTAR(_SmoothTransitionModel[STARResult]):
             delay: Delay of the transition variable.
 
         Raises:
-            SpecificationError: If ``order`` or ``delay`` is invalid.
+            SpecificationError: If ``order`` or ``delay`` is invalid, or the
+                series is constant, so that its lag cannot be a transition
+                variable.
             DimensionError: If the series has the wrong shape or is too
                 short.
             NumericalError: If the series is not finite.
@@ -738,6 +817,8 @@ class ESTAR(_SmoothTransitionModel[STARResult]):
 
         Raises:
             NumericalError: If the transition variable has zero variance.
+                A constant series is refused at construction; this is the
+                series that varies, but not over the lagged sample.
 
         Example:
             >>> import numpy as np

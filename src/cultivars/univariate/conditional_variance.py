@@ -251,6 +251,38 @@ def _mean_verdict(result: ARMAGARCHResult | ARMAFIGARCHResult) -> str:
     return "Mean: " + ", ".join(clauses)
 
 
+def _truncation_note(truncation: int, nobs: int) -> str | None:
+    """The summary note for a weight window longer than the sample, or ``None``.
+
+    A fractionally integrated variance is an ARCH(infinity) recursion cut
+    at ``truncation`` lags. When the sample is shorter than the window,
+    the lags that reach before the first observation are filled with the
+    backcast constant, so ``Truncation: 1000`` on a 600-observation fit
+    reads as more history than exists.
+
+    Args:
+        truncation: The number of retained ARCH(infinity) weights.
+        nobs: The effective sample size.
+
+    Returns:
+        The note, or ``None`` when the sample is at least as long as the
+        window.
+
+    Example:
+        >>> _truncation_note(1000, 600)[:58]
+        'The 1000 retained weights outnumber the 600 observations: '
+        >>> _truncation_note(1000, 2000) is None
+        True
+    """
+    if truncation <= nobs:
+        return None
+    return (
+        f"The {truncation} retained weights outnumber the {nobs} observations: "
+        "lags that reach before the sample are applied to the backcast "
+        "constant, not to data."
+    )
+
+
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
 class GARCHResult(_ConditionalVarianceResult):
     r"""A fitted finite-order conditional-variance model.
@@ -522,10 +554,10 @@ class GARCHResult(_ConditionalVarianceResult):
         """
         out: dict[str, float] = {}
         if self.const is not None:
-            out["const"] = self.const
+            out["const"] = float(self.const)
         for i, value in enumerate(self.ar_params, start=1):
             out[f"ar.L{i}"] = float(value)
-        out["omega"] = self.omega
+        out["omega"] = float(self.omega)
         for i, value in enumerate(self.alpha, start=1):
             out[f"alpha[{i}]"] = float(value)
         for i, value in enumerate(self.gamma, start=1):
@@ -860,11 +892,11 @@ class FIGARCHResult(_ConditionalVarianceResult):
         """
         out: dict[str, float] = {}
         if self.const is not None:
-            out["const"] = self.const
-        out["omega"] = self.omega
-        out["phi"] = self.phi
-        out["d"] = self.d
-        out["beta"] = self.beta
+            out["const"] = float(self.const)
+        out["omega"] = float(self.omega)
+        out["phi"] = float(self.phi)
+        out["d"] = float(self.d)
+        out["beta"] = float(self.beta)
         return out
 
     def simulate(
@@ -943,11 +975,16 @@ class FIGARCHResult(_ConditionalVarianceResult):
             ),
             columns=("", "coef"),
             rows=tuple((name, f"{value:.4f}") for name, value in self.params.items()),
-            notes=(
-                f"Long memory: {self.has_long_memory}   d = {self.d:.4f}",
-                "Not covariance stationary for any d > 0: shocks to the variance "
-                "decay hyperbolically, so no half-life is defined.",
-                "Standard errors are not yet available for this estimator.",
+            notes=tuple(
+                note
+                for note in (
+                    f"Long memory: {self.has_long_memory}   d = {self.d:.4f}",
+                    "Not covariance stationary for any d > 0: shocks to the variance "
+                    "decay hyperbolically, so no half-life is defined.",
+                    _truncation_note(self.truncation, self.nobs),
+                    "Standard errors are not yet available for this estimator.",
+                )
+                if note is not None
             ),
         )
 
@@ -1146,12 +1183,12 @@ class ARMAGARCHResult(GARCHResult, _StationarityMixin, _InvertibilityMixin):
         """
         out: dict[str, float] = {}
         if self.const is not None:
-            out["const"] = self.const
+            out["const"] = float(self.const)
         for i, value in enumerate(self.ar_params, start=1):
             out[f"ar.L{i}"] = float(value)
         for i, value in enumerate(self.ma_params, start=1):
             out[f"ma.L{i}"] = float(value)
-        out["omega"] = self.omega
+        out["omega"] = float(self.omega)
         for i, value in enumerate(self.alpha, start=1):
             out[f"alpha[{i}]"] = float(value)
         for i, value in enumerate(self.gamma, start=1):
@@ -1489,15 +1526,15 @@ class ARMAFIGARCHResult(FIGARCHResult, _StationarityMixin, _InvertibilityMixin):
         """
         out: dict[str, float] = {}
         if self.const is not None:
-            out["const"] = self.const
+            out["const"] = float(self.const)
         for i, value in enumerate(self.ar_params, start=1):
             out[f"ar.L{i}"] = float(value)
         for i, value in enumerate(self.ma_params, start=1):
             out[f"ma.L{i}"] = float(value)
-        out["omega"] = self.omega
-        out["phi"] = self.phi
-        out["d"] = self.d
-        out["beta"] = self.beta
+        out["omega"] = float(self.omega)
+        out["phi"] = float(self.phi)
+        out["d"] = float(self.d)
+        out["beta"] = float(self.beta)
         return out
 
     def _comparison_label(self) -> str:
@@ -1533,9 +1570,9 @@ class ARMAFIGARCHResult(FIGARCHResult, _StationarityMixin, _InvertibilityMixin):
             >>> res = ARMAFIGARCH(rng.standard_normal(600), ar_lags=1, ma_lags=1).fit()
             >>> table = res._summary_table()
             >>> table.title, table.metadata[8][0], len(table.notes)
-            ('ARMA(1, 1)-FIGARCH(1, d, 1) Results', 'd', 5)
+            ('ARMA(1, 1)-FIGARCH(1, d, 1) Results', 'd', 6)
             >>> len(ARMAFIGARCH(res.endog, ar_lags=1, ma_lags=0).fit()._summary_table().notes)
-            4
+            5
         """
         ic: InformationCriteria = self.information_criteria
         notes = [
@@ -1554,9 +1591,12 @@ class ARMAFIGARCHResult(FIGARCHResult, _StationarityMixin, _InvertibilityMixin):
                 "Mean and variance are estimated jointly, so the log-likelihood is the "
                 "true joint one; the mean uses conditional sum of squares because the "
                 "exact-ML filter assumes a constant innovation variance.",
-                "Standard errors are not yet available for this estimator.",
             )
         )
+        window = _truncation_note(self.truncation, self.nobs)
+        if window is not None:
+            notes.append(window)
+        notes.append("Standard errors are not yet available for this estimator.")
         return SummaryTable(
             title=f"{self._comparison_label()} Results",
             metadata=(
@@ -2646,7 +2686,7 @@ class ARMAFIGARCH(_FractionalVarianceModel[ARMAFIGARCHResult]):
         ar_lags: int = 1,
         ma_lags: int = 1,
         mean: str = "constant",
-        truncation: int = 1000,
+        truncation: int = _DEFAULT_TRUNCATION,
     ) -> None:
         """Validate the specification and the data.
 

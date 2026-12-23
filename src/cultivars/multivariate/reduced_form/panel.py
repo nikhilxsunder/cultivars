@@ -143,6 +143,7 @@ from cultivars_engine._internals._models import _PanelVectorAutoRegressionModel
 from cultivars_engine._internals._results import _VectorResult
 from cultivars_engine.exceptions import SpecificationError
 from cultivars_engine.summary import SummaryTable
+from cultivars_engine.typing import PanelEffects
 
 __all__ = ["PanelVAR", "PanelVARResult"]
 
@@ -278,7 +279,7 @@ class PanelVARResult(
     unit_lengths: tuple[int, ...]
     """Observations each unit contributed before its ``order`` leading rows became lags."""
 
-    effects: str
+    effects: PanelEffects
     """``"unit"`` for one intercept per unit, ``"none"`` for a pooled deterministic block."""
 
     @classmethod

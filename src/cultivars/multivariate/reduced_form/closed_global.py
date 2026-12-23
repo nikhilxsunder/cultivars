@@ -151,6 +151,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Final
 
 import numpy as np
 import numpy.typing as npt
@@ -161,12 +162,20 @@ from cultivars_engine._internals._mixins import (
 )
 from cultivars_engine._internals._solvers import _solve_global
 from cultivars_engine._internals._tests import _WaldTest
-from cultivars_engine.exceptions import SpecificationError
+from cultivars_engine.exceptions import DimensionError, SpecificationError
 from cultivars_engine.summary import SummaryTable
 from scipy.stats import chi2
 
 from .error_correction import VECMXResult
 from .vector_autoregression import VARXResult
+
+_LINKAGE_CONDITION_LIMIT: Final[float] = 1e8
+"""Condition number of the linkage matrix above which the summary flags the solve.
+
+At ``1e8`` roughly half the significant digits of a double are lost in
+closing the system, so the global coefficients can move in their leading
+digits with noise in the unit estimates.
+"""
 
 __all__ = ["GVAR", "GVARResult"]
 
@@ -422,6 +431,35 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
             raise SpecificationError(f"unknown unit {unit!r}; expected one of {self.unit_names}.")
         return self.unit_names.index(unit)
 
+    def unit(self, name: str) -> VARXResult | VECMXResult:
+        """The fitted result of one unit, by name.
+
+        Args:
+            name: One of :attr:`unit_names`.
+
+        Returns:
+            The unit's own fitted conditional model, as it was passed to
+            :class:`GVAR`: the entry of :attr:`units` at the unit's position.
+
+        Raises:
+            SpecificationError: If the unit is unknown.
+
+        Example:
+            >>> import numpy as np
+            >>> from cultivars.multivariate.reduced_form.vector_autoregression import VARX
+            >>> y = np.random.default_rng(0).standard_normal((200, 2))
+            >>> units = [VARX(y[:, [i]], y[:, [1 - i]], order=1).fit() for i in (0, 1)]
+            >>> swap = np.array([[0.0, 1.0], [1.0, 0.0]])
+            >>> names = ("us", "eu")
+            >>> res = GVAR(units, swap, variable_labels=["p", "p"], unit_names=names).solve()
+            >>> res.unit("eu") is units[1]
+            True
+            >>> res.unit("uk")  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: unknown unit 'uk'; expected one of ...
+        """
+        return self.units[self._unit_index(name)]
+
     def unit_columns(self, unit: str) -> tuple[int, ...]:
         """Global column indices the named unit owns.
 
@@ -462,7 +500,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
         ill-posed and the global coefficients are sensitive to noise in the unit
         estimates. A weight matrix with a few dominant trading partners shared
         across many units is the usual cause. The summary flags the system
-        when this exceeds ``1e8``.
+        when this exceeds ``_LINKAGE_CONDITION_LIMIT``, which is ``1e8``.
 
         Example:
             >>> import numpy as np
@@ -584,7 +622,14 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
         positions = [keep.index(c) for c in range(first, width)]
         restricted = np.delete(auxiliary, positions, axis=1)
         rows = auxiliary.shape[0]
-        changes = np.diff(fitted.exog, axis=0)[-rows:]
+        differenced = np.diff(fitted.exog, axis=0)
+        if differenced.shape[0] < rows:
+            raise DimensionError(
+                f"unit {unit!r} has {differenced.shape[0]} differenced foreign rows but its "
+                f"design has {rows}; the test reads the foreign changes over the design's "
+                "sample and cannot align the two."
+            )
+        changes = differenced[-rows:]
         out: list[_WaldTest] = []
         for column, label in enumerate(fitted.exog_names):
             target = changes[:, column]
@@ -659,14 +704,15 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
             except SpecificationError:
                 skipped.append(unit)
                 continue
-            for test in tests:
+            labels = self.unit(unit).exog_names
+            for label, test in zip(labels, tests, strict=True):
                 rejected = test.reject(alpha=alpha)
                 if rejected:
                     failed.append(unit)
                 rows.append(
                     (
                         unit,
-                        test.null.split(" is weakly")[0],
+                        label,
                         f"{test.statistic:.3f}",
                         f"{test.df}",
                         f"{test.pvalue:.4f}",
@@ -762,7 +808,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
             "pair: a recursive ordering across this many variables is not a structural "
             "assumption anyone can defend.",
         ]
-        if self.linkage_condition > 1e8:
+        if self.linkage_condition > _LINKAGE_CONDITION_LIMIT:
             notes.insert(
                 0,
                 f"ILL-CONDITIONED LINKAGE: condition number {self.linkage_condition:.3g}. "
@@ -991,6 +1037,49 @@ class GVAR:
         return tuple(index for index, unit in enumerate(self._units) for _ in range(unit.k_endog))
 
     @property
+    def unit_names(self) -> tuple[str, ...]:
+        """Unit labels, in global column order.
+
+        The names given at construction, or ``unit1, unit2, ...`` when
+        none were.
+
+        Example:
+            >>> import numpy as np
+            >>> from cultivars.multivariate.reduced_form.vector_autoregression import VARX
+            >>> y = np.random.default_rng(0).standard_normal((200, 2))
+            >>> units = [VARX(y[:, [i]], y[:, [1 - i]], order=1).fit() for i in (0, 1)]
+            >>> swap = np.array([[0.0, 1.0], [1.0, 0.0]])
+            >>> GVAR(units, swap, variable_labels=["p", "p"]).unit_names
+            ('unit1', 'unit2')
+        """
+        return self._unit_names
+
+    @property
+    def names(self) -> tuple[str, ...]:
+        """Global variable labels, ``"unit.variable"``, one per global column.
+
+        The labels :attr:`GVARResult.names` will carry, available before
+        the system is solved so the mapping from the unit results to the
+        global columns can be checked first.
+
+        Example:
+            >>> import numpy as np
+            >>> from cultivars.multivariate.reduced_form.vector_autoregression import VARX
+            >>> y = np.random.default_rng(0).standard_normal((200, 2))
+            >>> units = [VARX(y[:, [i]], y[:, [1 - i]], order=1).fit() for i in (0, 1)]
+            >>> swap = np.array([[0.0, 1.0], [1.0, 0.0]])
+            >>> system = GVAR(units, swap, variable_labels=["p", "p"], unit_names=("us", "eu"))
+            >>> system.names
+            ('us.p', 'eu.p')
+            >>> system.names == system.solve().names
+            True
+        """
+        return tuple(
+            f"{self._unit_names[unit]}.{label}"
+            for unit, label in zip(self.unit_of_column, self._labels, strict=True)
+        )
+
+    @property
     def variable_of_column(self) -> tuple[int, ...]:
         """Variable identity for each global column, as integer codes.
 
@@ -1114,10 +1203,7 @@ class GVAR:
         innovations, common = self._stacked_innovations(linkage)
         widest = max(unit.design.shape[1] for unit in self._units)
         panel = np.hstack([unit.endog for unit in self._units])
-        names = tuple(
-            f"{self._unit_names[self.unit_of_column[column]]}.{self._labels[column]}"
-            for column in range(len(self._labels))
-        )
+        names = self.names
         trend = ("n", "c", "ct")[min(drift.shape[0], 2)]
         return GVARResult(
             endog=panel,

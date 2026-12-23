@@ -905,7 +905,14 @@ class FunctionalVAR:
             mean = np.zeros(n_points, dtype=np.float64)
             scores = _projection_scores(self._curves, matrix)
             names = tuple(f"b{j + 1}" for j in range(matrix.shape[1]))
-        factors = VAR(scores, order=self._order, trend=self._trend, names=names).fit()
+        try:
+            factors = VAR(scores, order=self._order, trend=self._trend, names=names).fit()
+        except DimensionError as error:
+            raise DimensionError(
+                f"{scores.shape[0]} curves are too few for a VAR({self._order}) on "
+                f"{scores.shape[1]} factor scores. Supply more dates, lower the order, "
+                "or use a basis with fewer factors."
+            ) from error
         return FunctionalVARResult(
             curves=self._curves,
             grid=self._grid,

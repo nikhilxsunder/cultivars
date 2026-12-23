@@ -409,6 +409,46 @@ class FactorSVResult(_SummaryMixin, _ConvergenceMixin):
         """
         return np.asarray(self.loading_draws.mean(axis=0), dtype=np.float64)
 
+    def loading_quantiles(
+        self, *, quantiles: Sequence[float] = (0.16, 0.5, 0.84)
+    ) -> npt.NDArray[np.float64]:
+        """Posterior quantiles of the loading matrix, ``(len(quantiles), k, r)``.
+
+        The posterior mean in :attr:`loadings` says nothing about how well
+        a loading is determined; this is the band. The cells fixed by the
+        identification -- the unit diagonal and the zeros above it in the
+        leading ``r`` rows -- have the same value at every level.
+
+        Args:
+            quantiles: Probability levels, each in ``(0, 1)``. The
+                default is the median with a 68% band.
+
+        Returns:
+            The cellwise quantiles over the kept draws, one ``(k, r)``
+            slice per level, in the order given.
+
+        Raises:
+            SpecificationError: If a quantile lies outside ``(0, 1)``.
+
+        Example:
+            >>> import numpy as np
+            >>> rng = np.random.default_rng(1)
+            >>> factors = rng.standard_normal((250, 2))
+            >>> lam = np.array([[1.0, 0.0], [0.5, 1.0], [0.7, -0.3], [0.2, 0.6]])
+            >>> y = factors @ lam.T + 0.4 * rng.standard_normal((250, 4))
+            >>> res = FactorSV(y, n_factors=2).fit(n_draws=200, n_burn=50, seed=0)
+            >>> low, mid, high = res.loading_quantiles()
+            >>> low.shape, bool(np.all(low <= mid)), bool(np.all(mid <= high))
+            ((4, 2), True, True)
+            >>> float(low[0, 0]), float(high[0, 0]), bool(high[2, 0] > low[2, 0])
+            (1.0, 1.0, True)
+            >>> res.loading_quantiles(quantiles=(0.5, 1.5))  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: ...
+        """
+        levels = _validate_quantiles(quantiles)
+        return np.asarray(np.quantile(self.loading_draws, levels, axis=0), dtype=np.float64)
+
     @property
     def factors(self) -> npt.NDArray[np.float64]:
         """Posterior-mean factor paths, ``(T, r)``.

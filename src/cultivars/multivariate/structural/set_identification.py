@@ -578,6 +578,9 @@ class SetIdentifiedSVAR(_IdentificationModel[SetIdentifiedSVARResult]):
             ...     # doctest: +ELLIPSIS
             Traceback (most recent call last):
             cultivars_engine.exceptions.SpecificationError: 2 zero restrictions in a 2-variable ...
+            >>> SetIdentifiedSVAR(res, {"gdp": "+"}, zeros={"gdp": [0]})  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+            cultivars_engine.exceptions.SpecificationError: a variable cannot be both signed ...
         """
         super().__init__(result)
         self._shock = str(shock)
@@ -608,6 +611,15 @@ class SetIdentifiedSVAR(_IdentificationModel[SetIdentifiedSVARResult]):
                 f"{len(zero_cells)} zero restrictions in a {self.k_endog}-"
                 "variable system leave no direction for the shock; at most "
                 f"{self.k_endog - 1} can bind."
+            )
+        signed = {index for index, _ in self._sign_cells}
+        clashes = [(index, lead) for index, lead in zero_cells if index in signed and lead in leads]
+        if clashes:
+            raise SpecificationError(
+                "a variable cannot be both signed and zero at the same lead: "
+                + ", ".join(f"{self.names[index]} at lead {lead}" for index, lead in clashes)
+                + ". The pair binds only at a response of exactly zero; drop the sign or "
+                "move the zero to a lead outside horizons."
             )
         self._zero_cells = tuple(zero_cells)
         described_zeros = (
