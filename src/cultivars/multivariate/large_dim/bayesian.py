@@ -51,6 +51,12 @@ built on this model to do exactly that. There is deliberately no ``llf`` and
 no information criterion on the result: a posterior has neither, and the
 marginal likelihood is the honest replacement.
 
+The draws are independent and identically distributed. The posterior is
+known in closed form and is sampled directly, so there is no chain, nothing
+to burn in and nothing to thin: :meth:`BVAR.fit` takes ``n_draws`` and a
+seed, and has no ``n_burn`` or ``thin`` where the Gibbs-sampled siblings in
+this subpackage do. Every draw requested is kept.
+
 Layout. :class:`BVAR` is a thin specification class: it substitutes the
 default prior, guards the order, and delegates to
 :meth:`_BayesianVectorAutoRegressionModel._fit_conjugate`, which assembles

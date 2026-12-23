@@ -260,6 +260,18 @@ class SVARResult(_SummaryMixin):
         needs only the identified columns: a partially identified scheme can
         recover its own shocks without ever knowing the rest of the impact
         matrix.
+
+        Note:
+            "Unit variance" is on the convention of the source's
+            ``sigma_u``, not of the sample. A least-squares ``sigma_u``
+            divides by the observations less the regressors per equation,
+            so the sample second moment ``shocks.T @ shocks / nobs`` is the
+            identity times ``(nobs - regressors) / nobs``: 0.95 for a
+            three-variable VAR(3) with a constant on 200 effective rows. The
+            series is not rescaled to exact sample unit variance. The
+            impulse responses are to a shock of size one on the
+            ``sigma_u`` convention, and the historical decomposition is
+            exact either way, because it multiplies the two.
         """
         rotated = np.linalg.solve(self.source.sigma_u, self.source.resid.T).T
         return rotated @ self.impact

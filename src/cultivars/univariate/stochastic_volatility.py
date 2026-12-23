@@ -434,7 +434,16 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     def half_life(self) -> float:
         """Periods for a log-variance shock to halve, ``log 0.5 / log phi``.
 
-        Returns ``inf`` when ``phi`` is outside ``(0, 1)``.
+        Returns:
+            The half-life for ``phi`` in ``(0, 1)``, and ``inf`` otherwise.
+            The formula needs the logarithm of a positive persistence. At
+            ``phi <= 0`` a shock does not decay toward the mean from one
+            side: it is gone after one period at zero and alternates in
+            sign below it, so "the time to halve" has no meaning and
+            ``inf`` marks the quantity as undefined, not as a shock that
+            never dies. At ``phi >= 1`` the shock does not decay at all and
+            ``inf`` is the literal answer. The summary says which case
+            applies.
 
         Example:
             >>> import numpy as np
@@ -591,11 +600,18 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         seed: int | np.random.Generator | None = None,
         burn: int = 0,
     ) -> npt.NDArray[np.float64]:
-        """A fresh sample path at the fitted parameters.
+        r"""A fresh sample path at the fitted parameters.
 
-        The log variance starts from its stationary law and the series is
-        read from it with the fitted tails and leverage, so no burn-in is
-        needed; ``burn`` is honoured for uniformity with the other results.
+        The log variance starts from its stationary law,
+        :math:`h_1 \sim \mathcal{N}(\mu, \sigma^2 / (1 - \phi^2))`, and the
+        series is read from it with the fitted tails and leverage, so the
+        first observation is already a draw from the stationary process and
+        no burn-in is needed. ``burn`` defaults to zero and is honoured for
+        uniformity with the other results: the path is simulated ``n + burn``
+        periods long and its first ``burn`` are discarded. The structural
+        models start from a different convention -- states at zero, no
+        stationary draw -- which is why their ``burn`` matters and this one
+        does not.
 
         Args:
             n: Observations kept.
@@ -692,6 +708,12 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         if self.mean_spec == "constant":
             rows.insert(0, ("mean", f"{self.mean:.6g}"))
         notes: list[str] = []
+        if self.phi <= 0.0:
+            notes.append(
+                "The half-life is undefined at a non-positive persistence and is printed "
+                "as inf: a log-variance shock is gone after one period at phi = 0 and "
+                "alternates in sign below it, so it does not halve."
+            )
         if self.nu is not None and self.method == "qml":
             notes.append(
                 "Under the linearization the degrees of freedom enter only through "

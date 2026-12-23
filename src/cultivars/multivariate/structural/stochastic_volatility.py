@@ -61,8 +61,12 @@ Two commitments shape the surface. First, what the data cannot supply is
 said, not hidden. The structural shocks are statistical objects, labelled
 by which variable they load on most and signed to a positive diagonal --
 a convention the summary names as such, with an economic name left as a
-claim to be argued from outside the model; and the scale is the one the
-likelihood can separate, since it cannot tell a path's level from its
+claim to be argued from outside the model (the heteroskedasticity and
+non-Gaussianity schemes order by variance ratio and by excess kurtosis
+instead, so the same shock generally sits in a different column there:
+compare schemes by correlating the shock series, never by position); and
+the scale is the one the likelihood can separate, since it cannot tell a
+path's level from its
 column's scale, so every draw is expressed with zero sample-mean log
 variance per shock and the level folded into :math:`B`, the impact of a
 shock at its in-sample average variance. Second, identification is
@@ -780,10 +784,16 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     def at_boundary(self) -> bool:
         """Whether ``d`` sits at the stationarity boundary of the search.
 
-        The Whittle criterion is maximized over ``|d| < 0.5``; an estimate
-        within ``0.01`` of that edge means the data prefer a nonstationary
+        The Whittle criterion is maximized over ``|d| < 0.5``, and the flag
+        is raised within ``0.01`` of either edge. The two edges mean
+        different things. At the upper one the data prefer a nonstationary
         log variance, and ``d`` should be read as a lower bound rather than
-        a point.
+        a point. At the lower one the search ran out of room toward
+        antipersistence, which in practice is the mark of a criterion that
+        is flat in ``d`` because the volatility signal is negligible
+        (``sigma2`` near zero), not of a nonstationary log variance; there
+        ``d`` is not informative in either direction. The summary note says
+        which edge was reached.
 
         Example:
             A random-walk log variance pushes ``d`` to the edge:
@@ -976,8 +986,9 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         One row per estimated parameter; the Whittle criterion, counts
         and information criteria in the metadata; four standing notes on
         the quasi-likelihood, the hyperbolic decay, the smoother and the
-        weak identification of small ``d``, plus a fifth when ``d`` is at
-        the boundary.
+        weak identification of small ``d``; one more on the trade-off
+        between ``d`` and ``phi`` when the AR(1) factor is estimated; and
+        one more when ``d`` is at either boundary, saying which.
 
         Returns:
             The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
@@ -988,7 +999,7 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             >>> y = rng.standard_normal(300)
             >>> table = LongMemorySV(y, short_memory=True).fit()._summary_table()
             >>> table.title, len(table.notes)
-            ('LongMemorySV[constant, ARFIMA(1,d,0)] Results', 4)
+            ('LongMemorySV[constant, ARFIMA(1,d,0)] Results', 5)
             >>> [row[0] for row in table.rows]
             ['mean', 'mu', 'd', 'sigma2', 'phi']
             >>> dict(table.metadata)["Method"], dict(table.metadata)["Frequencies"]
@@ -1019,11 +1030,26 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             "frequency domain: dispersion of d across samples is large below about 0.3 "
             "unless the volatility signal is strong.",
         ]
-        if self.at_boundary:
+        if self.short_memory:
             notes.append(
-                "d is at the stationarity boundary of the search (|d| < 0.5): the data "
+                "d and phi are not separately identified in practice: both describe "
+                "low-frequency persistence, and the AR(1) can absorb the memory and "
+                "return d near zero. Compare with the fit without the AR(1) factor "
+                "(likelihood_ratio_test) before reading d."
+            )
+        if self.at_boundary and self.d > 0.0:
+            notes.append(
+                "d is at the upper boundary of the search (|d| < 0.5): the data "
                 "prefer a nonstationary log variance, and d is a lower bound, not a point. "
                 "UCSV is the random-walk (d = 1) alternative."
+            )
+        elif self.at_boundary:
+            notes.append(
+                "d is at the lower boundary of the search (|d| < 0.5). This is not "
+                "evidence of a nonstationary log variance: the search ran out of room "
+                "toward antipersistence, which usually means the criterion is flat in d "
+                "because the volatility signal is negligible (sigma2 near zero). d is "
+                "not informative here."
             )
         return SummaryTable(
             title=f"{self._comparison_label()} Results",
@@ -1066,7 +1092,16 @@ class LongMemorySV(_LongMemoryVolatilityModel[LongMemorySVResult]):
         mean: ``"constant"`` to remove the sample mean, ``"zero"`` to fix
             the observation mean at zero.
         short_memory: Whether the log variance carries an AR(1) factor as
-            well as the fractional one.
+            well as the fractional one. Turning it on costs identification
+            of ``d``: an AR(1) with ``phi`` near one and a fractional factor
+            with ``d`` near one half put their mass at the same low
+            frequencies, so at ordinary sample sizes the criterion is
+            nearly flat along a ridge that trades one for the other, and
+            the fit can return ``d`` near zero with a large ``phi`` on data
+            whose memory is fractional. Fit both laws and compare them with
+            :meth:`~LongMemorySVResult.likelihood_ratio_test` before
+            reading ``d`` from this one; the class example shows the
+            collapse.
 
     Raises:
         SpecificationError: If ``mean`` is unrecognized.

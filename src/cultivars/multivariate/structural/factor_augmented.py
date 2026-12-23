@@ -66,6 +66,9 @@ and packages the result with the reduced form into
 map through the FAVAR's ``loadings`` and standardization scales. The
 reduced form is :mod:`~cultivars.multivariate.large_dim.factor_augmented`;
 the dependency runs one way, structural on large-dimensional, never back.
+What is read from the reduced form is ``factors``, ``loadings``,
+``cleaned``, the panel labels and the private standardization scales
+``_scales``; the reduced-form module documents that set as its contract.
 The same packaging pattern over regimes is
 :class:`~cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVAR`.
 
@@ -285,6 +288,23 @@ class FactorAugmentedSVARResult(_SummaryMixin):
 
         The observation equation applied to the factor-space structural
         impulse responses, rescaled into each series' own units.
+
+        Note:
+            A shock to an observed variable moves the panel on impact, the
+            slow series included. Every series loads on the factors and on
+            the observed block, and the loadings are an unrestricted
+            regression of each series on both, so a series' impact response
+            is its direct loading on the observed variable plus its factor
+            loading times whatever the shock does to the factors within
+            the period. Under the recursive default, with the observed
+            block ordered last, the second part is zero on impact and the
+            first is not. Declaring ``slow=`` on the reduced form purges
+            the factors of the observed block; it does not constrain any
+            series' loading to zero. With the cleaning, the slow series'
+            impact responses are small because their direct loadings are
+            estimated near zero; without it, nothing makes them small. A
+            reader expecting the exact zeros of a slow/fast partition
+            should expect small numbers here, not zeros.
 
         Args:
             horizon: Largest lead to return.

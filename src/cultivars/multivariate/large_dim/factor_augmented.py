@@ -82,6 +82,14 @@ factor model without an observed block is
 identification step is
 :mod:`~cultivars.multivariate.structural.factor_augmented`.
 
+The dependency between the two runs one way. That module imports this
+one; nothing here imports it or knows a structural scheme exists. What it
+reads from :class:`FAVARResult` is the contract this module keeps for it:
+``factors`` (the closed system that gets identified), ``loadings``,
+``cleaned``, the panel labels, and the private ``_scales`` that put panel
+responses back in each series' units. ``_scales`` is private to users, not
+to that module: changing its meaning changes every panel response.
+
 References:
     Bernanke, B. S., Boivin, J., & Eliasz, P. (2005). Measuring the
     effects of monetary policy: A factor-augmented vector autoregressive
@@ -448,6 +456,18 @@ class FAVAR:
             block within the period, for the Bernanke-Boivin-Eliasz cleaning;
             at least ``n_factors + 1`` of them. ``None`` skips the cleaning,
             and the summary says so.
+
+            The floor is what makes the cleaning computable, not what makes
+            it good. The principal components of the slow block stand in
+            for the factors purged of the observed block: the full-panel
+            components are regressed on them and on the observed block, and
+            the observed block's part is removed. Components of a handful
+            of series estimate the factor space poorly -- their error
+            falls with the number of slow series, not with the length of
+            the sample -- so the regression then attributes to the observed
+            block variation that belongs to the factors, and the cleaned
+            factors carry that error into the VAR. Declare every series
+            that is slow on economic grounds, not the minimum.
         trend: Deterministic terms of the augmented VAR, ``"n"``, ``"c"``
             or ``"ct"``.
         observed_names: Labels for the observed block. Defaults to

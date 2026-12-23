@@ -63,6 +63,13 @@ two-step approximation you get from fitting a mean model and then a
 variance model to its residuals. The mean uses conditional sum of
 squares rather than the exact filter because the exact filter assumes a
 constant innovation variance, which is the one thing these models deny.
+Conditioning has a cost in observations, and one rule states it for every
+model here: the first ``max(ar_lags, ma_lags)`` observations are the
+mean's presample and are dropped, so ``nobs`` is the series length less
+that count -- 498 of 500 at ``(ar_lags, ma_lags) = (2, 1)`` and at
+``(0, 2)``, 499 at ``(1, 1)`` -- and a model with no mean lags keeps
+every observation. The variance recursion drops nothing: it starts from
+a backcast.
 
 Two commitments shape the surface. First, the group splits in two, and
 the split is not cosmetic. GARCH, GJR and EGARCH are finite-order
@@ -200,6 +207,48 @@ __all__ = [
     "FIGARCHResult",
     "GARCHResult",
 ]
+
+
+def _mean_verdict(result: ARMAGARCHResult | ARMAFIGARCHResult) -> str:
+    """State the stationarity and invertibility verdicts of an ARMA mean.
+
+    Each verdict is printed with the largest modulus among the companion
+    eigenvalues of its block. Those are the inverse roots of the lag
+    polynomial, so the block passes when the number is below one; labelled
+    as a root, the same number read the wrong way round. A block with no
+    lags has no eigenvalues and is left out, so a moving-average mean no
+    longer reports an autoregressive modulus of zero.
+
+    Args:
+        result: A fitted result with a conditional-mean block.
+
+    Returns:
+        ``"Mean: stationary <verdict> (max |inverse AR root| = ...)"``, the
+        invertibility clause in the same form, both, or a statement that
+        the mean has no lags.
+
+    Example:
+        >>> rng = np.random.default_rng(0)
+        >>> y = rng.standard_normal(500)
+        >>> _mean_verdict(ARMAGARCH(y, ar_lags=0, ma_lags=1).fit())[:23]
+        'Mean: invertible True ('
+        >>> _mean_verdict(ARMAGARCH(y, ar_lags=1, ma_lags=0).fit())[:23]
+        'Mean: stationary True ('
+    """
+    clauses = []
+    if result.ar_params.size:
+        clauses.append(
+            f"stationary {result.is_stationary} "
+            f"(max |inverse AR root| = {result.stability.max_modulus:.4f})"
+        )
+    if result.ma_params.size:
+        clauses.append(
+            f"invertible {result.is_invertible} "
+            f"(max |inverse MA root| = {result.invertibility.max_modulus:.4f})"
+        )
+    if not clauses:
+        return "Mean: no autoregressive or moving-average lags"
+    return "Mean: " + ", ".join(clauses)
 
 
 @dataclass(frozen=True, kw_only=True, slots=True, repr=False)
@@ -421,6 +470,16 @@ class GARCHResult(_ConditionalVarianceResult):
             parameters, and ``None`` when the process is not covariance
             stationary. Returning a number in either case would invite it
             straight into a risk calculation.
+
+        Note:
+            A result that came from ``fit`` never takes the second branch.
+            The search rejects every draw with persistence at or above
+            ``0.999``, so a fitted level model is covariance stationary and
+            its long-run variance is finite; a persistence near the cap
+            makes that variance large, and is the sign of an integrated
+            process, not a measurement of it. The branch is there for a
+            record assembled by hand from parameters the search would not
+            have returned.
 
         Example:
             >>> rng = np.random.default_rng(0)
@@ -931,7 +990,8 @@ class ARMAGARCHResult(GARCHResult, _StationarityMixin, _InvertibilityMixin):
     Note:
         ``fittedvalues``, ``resid`` and ``conditional_variance`` are
         aligned with the last ``nobs`` observations of ``endog``, the
-        mean's presample having been dropped; ``resid`` is the mean
+        mean's presample -- the first ``max(ar_lags, ma_lags)``
+        observations -- having been dropped; ``resid`` is the mean
         residual :math:`\varepsilon_t`, so ``standardized_resid`` divides
         it by :math:`\sigma_t`. ``stability`` and ``invertibility`` hold
         the companion eigenvalues (the inverse roots), so their
@@ -1146,9 +1206,10 @@ class ARMAGARCHResult(GARCHResult, _StationarityMixin, _InvertibilityMixin):
     def _mean_notes(self) -> list[str]:
         """Diagnostics for the conditional-mean block.
 
-        One line with the stationarity verdict and largest companion
-        modulus, extended with the invertibility verdict when a
-        moving-average block exists, then a line saying whether those
+        One line from :func:`_mean_verdict` -- the stationarity verdict
+        with the largest inverse autoregressive root when the mean has
+        autoregressive lags, the invertibility verdict in the same form
+        when it has moving-average lags -- then a line saying whether those
         verdicts describe the data or verify the transform.
 
         Returns:
@@ -1160,17 +1221,7 @@ class ARMAGARCHResult(GARCHResult, _StationarityMixin, _InvertibilityMixin):
             >>> len(notes), notes[0][:22], notes[1][:22]
             (2, 'Mean: stationary True ', 'The mean is a regressi')
         """
-        notes = [
-            f"Mean: stationary {self.is_stationary} "
-            f"(max |AR root| = {self.stability.max_modulus:.4f})"
-            + (
-                f", invertible {self.is_invertible} "
-                f"(max |MA root| = {self.invertibility.max_modulus:.4f})"
-                if self.ma_params.size
-                else ""
-            )
-            + "."
-        ]
+        notes = [_mean_verdict(self) + "."]
         if self.is_structurally_constrained:
             notes.append(
                 "Both mean blocks were searched through the partial autocorrelations, "
@@ -1488,15 +1539,7 @@ class ARMAFIGARCHResult(FIGARCHResult, _StationarityMixin, _InvertibilityMixin):
         """
         ic: InformationCriteria = self.information_criteria
         notes = [
-            f"Mean: stationary {self.is_stationary} "
-            f"(max |AR root| = {self.stability.max_modulus:.4f})"
-            + (
-                f", invertible {self.is_invertible} "
-                f"(max |MA root| = {self.invertibility.max_modulus:.4f})"
-                if self.ma_params.size
-                else ""
-            )
-            + ". The mean's shocks decay geometrically; the variance's do not.",
+            _mean_verdict(self) + ". The mean's shocks decay geometrically; the variance's do not.",
         ]
         if self.is_structurally_constrained:
             notes.append(
@@ -1547,9 +1590,13 @@ class GARCH(_ShortMemoryVarianceModel[GARCHResult]):
     under a constant, zero, or autoregressive mean, the two estimated
     jointly by Gaussian maximum likelihood. Positivity is enforced by
     searching :math:`\omega` in logs and the coefficients through a
-    transform that keeps them non-negative; stationarity is not imposed,
-    so a persistence at or above one is reported as such rather than
-    clipped. Both :math:`p = 0` and :math:`q = 0` are allowed -- the
+    transform that keeps them non-negative. Covariance stationarity is
+    imposed by the search: a draw whose persistence
+    :math:`\sum_i \alpha_i + \sum_j \beta_j` is at or above ``0.999`` is
+    inadmissible, so a fitted model is covariance stationary by
+    construction, and an integrated variance shows up as a persistence
+    pinned just below that cap, never as a value at or above one. Both
+    :math:`p = 0` and :math:`q = 0` are allowed -- the
     first is a pure variance autoregression, the second an ARCH(p) -- and
     the asymmetry order is fixed at zero; :class:`GJR` is the family with
     a sign term.
@@ -1688,9 +1735,16 @@ class GJR(_ShortMemoryVarianceModel[GARCHResult]):
     same size. Under a symmetric innovation the indicator is on half the
     time, which is why the result's persistence counts :math:`\gamma` at
     half weight. :math:`\omega`, :math:`\alpha` and :math:`\beta` are
-    kept positive by their transforms; :math:`\gamma` is searched
-    unconstrained, so a negative estimate is reported as the reverse
-    asymmetry rather than clipped to zero. The asymmetry order must be at
+    kept positive by their transforms; :math:`\gamma` is searched without
+    a transform, so a negative estimate is reported as the reverse
+    asymmetry rather than clipped to zero, as far as the loading on a
+    negative shock stays non-negative: a draw with
+    :math:`\alpha_i + \gamma_i < 0` at any lag is inadmissible, because a
+    run of negative shocks could carry the variance through zero. As in
+    :class:`GARCH`, a draw whose persistence
+    :math:`\sum_i \alpha_i + \tfrac12 \sum_k \gamma_k + \sum_j \beta_j` is at
+    or above ``0.999`` is inadmissible too, so a fitted model is covariance
+    stationary by construction. The asymmetry order must be at
     least one: a GJR with ``o = 0`` is a :class:`GARCH`, and the name
     should not be able to claim a leverage term it does not carry.
 
@@ -1828,7 +1882,9 @@ class EGARCH(_ShortMemoryVarianceModel[GARCHResult]):
     Because the variance is exponentiated, :math:`\omega`, :math:`\alpha`
     and :math:`\gamma` are searched freely and may be negative; only the
     persistence block is bounded, :math:`|\sum_j \beta_j| < 0.999`, which
-    keeps the log variance stationary. The magnitude term is centred by
+    keeps the log variance stationary: a draw outside the bound is
+    inadmissible, so a near-integrated log variance is reported as a
+    persistence just inside it. The magnitude term is centred by
     :math:`E|z| = \sqrt{2/\pi}` so a Gaussian shock contributes no drift;
     the sign term is the leverage effect, with :math:`\gamma < 0` meaning
     a negative shock raises volatility more than a positive one of the

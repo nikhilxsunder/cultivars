@@ -43,6 +43,39 @@ listed under Changed.
   the `lint` dependency group, the pre-commit hook, the `analyze` workflow
   and the contributor docs now run `ty check`, configured under `[tool.ty]`
   in `pyproject.toml`. Suppressions are written as `# ty: ignore[rule]`.
+- Summary text, with no change to any estimate:
+  - The mean block of `ARMAGARCHResult`, `ARMAFIGARCHResult` and the
+    Box-Jenkins results is labelled `max |inverse AR root|` and
+    `max |inverse MA root|`, which is what the number is; a block with no
+    lags is omitted (#40).
+  - `LongMemorySVResult` says which boundary `d` reached: only the upper
+    one means a nonstationary log variance (#467). A fit with
+    `short_memory=True` carries a note on the trade-off between `d` and
+    `phi` (#466).
+  - `SVResult` notes that the half-life is undefined at `phi <= 0` (#121).
+  - `TVPVARResult` notes when the drift prior's degrees of freedom are the
+    state dimension plus two, not the training length (#255).
+  - `MFVARResult` notes that the residual covariance sits below `sigma_u`
+    for a variable not observed every sub-period (#313).
+  - `MIDASVARResult` prints the weights on the most recent sub-periods
+    beside the polynomial parameters (#322).
+  - `QVARResult` states what `R1` is measured against (#227).
+  - `HierarchicalBVARResult` states that the Metropolis step is tuned in
+    burn-in only (#181); `SparseVARResult` that the nonzero count is not
+    comparable across penalties (#186).
+  - The spillover note attributes the generalized decomposition to
+    Pesaran-Shin after Koop-Pesaran-Potter (#198), and the Student-t note
+    names the degrees of freedom above which the Gaussian is adequate
+    (#200).
+- Docstrings now state behaviour that was undocumented: the persistence
+  cap and inadmissible region of the GARCH family (#22), the presample
+  rule of the ARMA-GARCH models (#48), the SETAR and TVAR threshold grids
+  (#144, #239, #241), the draw schedule of the Gibbs samplers (#155), the
+  conventions of the heteroskedasticity and non-Gaussianity schemes (#416,
+  #418, #420, #423, #425, #427), the TVP-VAR priors (#254, #258), the GVAR
+  trend label (#270), the Markov-switching starts and `converged` (#387,
+  #397), the FAVAR contract and panel impact responses (#408, #411), and
+  the scale of structural shocks (#477).
 
 ### Added
 

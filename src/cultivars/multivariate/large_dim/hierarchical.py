@@ -184,8 +184,14 @@ class HierarchicalBVARResult(BVARResult):
         divided by ``mu`` -- has a posterior equal to its hyperprior and a
         mode at the search's start; the marginal likelihood is flat in
         it, which is correct and worth noticing. The summary's
-        acceptance-rate guidance is for the kept span; a short run after
-        a long adaptive burn-in can sit above it without harm.
+        acceptance-rate guidance is for the kept span, during which the
+        step is frozen. The step is adapted only in burn-in, by a factor
+        of 1.1 or 0.9 every fifty iterations, so ``n_burn / 50``
+        adjustments are all the tuning there is: 300 burn-in iterations
+        can move the step by a factor of at most ``1.1**6``, about 1.8.
+        A kept-span rate outside the band is therefore usually a burn-in
+        that was too short to reach the target, not a property of the
+        posterior.
 
     Attributes:
         hyper_names: One label per hyperparameter, in draw-column order --
@@ -350,8 +356,11 @@ class HierarchicalBVARResult(BVARResult):
         if self.method == "full":
             notes.insert(
                 1,
-                f"Metropolis acceptance rate {self.acceptance_rate:.2f}; "
-                "rates far outside 0.1-0.6 warrant a longer burn-in.",
+                f"Metropolis acceptance rate {self.acceptance_rate:.2f} over the "
+                "kept draws. The step is tuned toward 0.3 only during burn-in, by "
+                "10% per fifty iterations, and then frozen: a rate far outside "
+                "0.1-0.6 means the burn-in ended before the step was tuned, and "
+                "the remedy is a longer n_burn.",
             )
         return SummaryTable(
             title=f"Hierarchical BVAR({self.order}) Results",

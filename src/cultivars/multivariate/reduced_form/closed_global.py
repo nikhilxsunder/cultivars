@@ -1061,6 +1061,14 @@ class GVAR:
         widest deterministic block, and the innovation covariance is divided
         by the common sample less the widest unit design.
 
+        The trend label is ``"n"``, ``"c"`` or ``"ct"`` for a widest block
+        of zero, one or two rows. Units need not agree: with one unit that
+        carries a constant and another that carries a constant and a trend,
+        the global trend is ``"ct"`` and the first unit's equations have a
+        zero trend coefficient. A unit's block is counted as its levels
+        form states it, so a constant or trend restricted to a unit's
+        cointegrating space counts as that unit's constant or trend.
+
         Returns:
             A :class:`GVARResult`.
 

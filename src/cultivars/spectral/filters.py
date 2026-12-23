@@ -553,6 +553,12 @@ class HodrickPrescottFilter:
           parameterized by cutoff period and order.
         * :class:`HamiltonFilter` -- the one-sided alternative Hamilton
           (2018) proposes.
+        * :class:`~cultivars.univariate.unobserved_components.UnobservedComponents`
+          -- with ``trend="smooth"``, the structural model whose smoothed
+          level is this filter's trend at
+          ``penalty = sigma2_irregular / sigma2_slope``. Fitting it
+          estimates the penalty from the data, where this class takes it
+          as given.
 
     References:
         Hodrick, R. J., & Prescott, E. C. (1997). Postwar U.S. business

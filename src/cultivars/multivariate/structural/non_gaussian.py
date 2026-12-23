@@ -239,7 +239,12 @@ class NonGaussianSVAR(_IdentificationModel[SVARResult]):
         Raises:
             SpecificationError: If the result is not a closed system, the
                 labels are malformed, or the effective sample has fewer than
-                ``10 k`` rows -- too few for fourth-order cumulants.
+                ``10 k`` rows. That floor only rules out the degenerate
+                case: fourth-order cumulants are still mostly noise at a few
+                dozen rows, and the module example uses 600 rows to bring
+                the error in a normalized impact column below 0.07. Treat a
+                rotation estimated on fewer than a few hundred rows as
+                unreliable.
 
         Example:
             >>> import numpy as np
@@ -286,6 +291,31 @@ class NonGaussianSVAR(_IdentificationModel[SVARResult]):
             of absolute excess kurtosis, with each shock's skewness and
             excess kurtosis, the co-diagonalization residual and the
             Gaussianity verdict in its diagnostics.
+
+        Note:
+            A shock is counted as statistically Gaussian when its skewness
+            is within ``4 * sqrt(6 / n)`` of zero and its excess kurtosis
+            within ``4 * sqrt(24 / n)``. ``sqrt(6 / n)`` and
+            ``sqrt(24 / n)`` are the large-sample standard errors of the two
+            moments for a Gaussian sample, so they are correct under the
+            hypothesis being checked and understate the noise for a
+            heavy-tailed shock. The factor of four is a choice made for
+            this package, a wide band so that a shock is not called
+            non-Gaussian on sampling noise; it is not a critical value and
+            the count is a screen, not a test. Identification needs at most
+            one shock inside the band.
+
+            Column order and sign are normalizations, and the three
+            statistically identified schemes in this package use three
+            different ones: descending variance ratio with each column's
+            largest entry positive (heteroskedasticity), descending
+            absolute excess kurtosis with the same sign rule
+            (non-Gaussianity), and assignment of each shock to the variable
+            it loads on most with a positive diagonal (stochastic
+            volatility). The same shock therefore generally sits in a
+            different column under each scheme, and can carry a different
+            sign. Compare schemes by correlating the recovered shock
+            series, never by column position.
 
         Raises:
             NumericalError: If the innovation covariance is not positive

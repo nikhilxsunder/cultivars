@@ -813,6 +813,20 @@ class FunctionalCoefficientVAR(
     search, because the bandwidth is this model's tuning axis and searching
     both would let the smoother trade one against the other invisibly.
 
+    Note:
+        Smoothness is an assumption, and the estimator imposes it on data
+        that do not have it. The kernel at an evaluation point averages
+        every observation within one bandwidth on either side, so an abrupt
+        switch at a threshold is returned as a ramp centred on the
+        threshold and two bandwidths wide: a coefficient that jumps from
+        -0.3 to 0.7 at zero is estimated at about 0.2 there and reaches
+        each regime's value only one bandwidth away. A cross-validated
+        bandwidth narrows the ramp as the sample grows but never removes
+        it. A curve with a steep stretch about two bandwidths wide and
+        flat on both sides is the signature;
+        :class:`~cultivars.multivariate.nonlinear.threshold.TVAR` is the
+        model for a genuine switch.
+
     Attributes:
         _endog: The observed panel, from the base model.
         _order: The autoregressive order ``p``, from the base model.

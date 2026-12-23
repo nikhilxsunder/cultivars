@@ -178,7 +178,18 @@ class DFMResult(_SummaryMixin):
         series_names: One label per series.
         factors: The fitted VAR on the estimated factors, a full
             :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult`
-            with variables ``f1 ... fr``.
+            with variables ``f1 ... fr``. It renders and behaves as an
+            ordinary VAR result and carries no warning of its own, so the
+            warning is here: its variables are a basis of the factor
+            space chosen by the principal-components normalization, not
+            quantities with names. Everything that reads individual
+            coefficients or individual factors changes under a rotation
+            of that basis -- Granger-causality tests between factors,
+            orthogonalized responses and variance decompositions in
+            factor space, a spillover table among the factors. What does
+            not change is what depends on the space alone: the companion
+            roots and the stability verdict, the forecast of the panel,
+            and the common component.
         loadings: ``(n_series, r)`` orthonormal loadings on the
             *standardized* panel; the factor space is identified, the basis
             is not.

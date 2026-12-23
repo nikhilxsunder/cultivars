@@ -388,7 +388,11 @@ class BVARSV(_VolatilityBayesianVectorAutoRegressionModel[BVARSVResult]):
         Args:
             n_draws: Total sampler iterations.
             n_burn: Burn-in iterations discarded.
-            thin: Keep every ``thin``-th post-burn draw.
+            thin: Keep every ``thin``-th post-burn draw, at least 1.
+                The result keeps ``ceil((n_draws - n_burn) / thin)`` draws,
+                its ``n_kept``: the first post-burn sweep is always kept, so
+                a remainder rounds up. ``thin`` above ``n_draws - n_burn``
+                would keep one draw and is refused.
             k_vol: Prior scale of the log-volatility random walk; raise
                 toward 0.1 when volatility drifts substantially.
             seed: Seed or generator, for reproducibility.

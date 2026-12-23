@@ -75,7 +75,11 @@ regressors with ``deterministic_columns`` and ``lag_matrix``, seeds the
 threshold from the best hard split over interior quantiles, and hands
 a ``_SmoothTransitionObjective`` -- whose ``least_squares`` is ``ols``
 from ``_core`` on the weighted blocks -- to ``_maximize_likelihood``
-under Nelder-Mead. The packed ``_SmoothTransitionFit`` is assembled by
+under Nelder-Mead. The search is confined to the data: a draw whose
+threshold lies outside the sample range of the transition variable, or
+that leaves either regime fewer effective observations than
+coefficients plus one, scores a penalty, so the fitted threshold is
+always inside that range. The packed ``_SmoothTransitionFit`` is assembled by
 :meth:`STARResult._from_fit`; the result extends
 ``_ObservedRegimeResult``, which supplies the per-regime stability
 verdicts, the refusal of the likelihood-ratio test and ``simulate``

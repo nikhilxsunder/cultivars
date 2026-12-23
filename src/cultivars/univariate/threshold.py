@@ -590,10 +590,23 @@ class SETAR(_ThresholdModel[SETARResult]):
         endog: The series.
         order: Autoregressive order within each regime, at least 1.
         delay: Threshold delay, at least 1; ``None`` searches ``1..order``.
+            A search scores every candidate delay on the same
+            observations, the series less its first ``order``, so the
+            candidates are comparable and ``nobs`` does not depend on the
+            winner. A stated delay above ``order`` shortens the sample to
+            the series less its first ``delay`` observations, so such a fit
+            and a searched one are on different samples and ``compare``
+            refuses the pair.
         trim: Fraction trimmed from each tail of the quantile grid, in
             ``(0, 0.5)``, so that neither regime can be estimated from a
             handful of extreme points.
-        n_grid: Candidate thresholds per delay, at least 1.
+        n_grid: Candidate thresholds per delay, at least 1. The candidates
+            are the distinct values among ``n_grid`` evenly spaced
+            quantiles of the threshold variable inside the trimmed band,
+            so a variable with few distinct values yields fewer candidates
+            than asked for, and a candidate that leaves either regime
+            fewer than ``order + 2`` observations is skipped. Neither
+            reduction is reported.
 
     Raises:
         SpecificationError: If ``order``, ``delay`` or ``n_grid`` is below

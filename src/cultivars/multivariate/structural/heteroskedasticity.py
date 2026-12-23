@@ -244,7 +244,12 @@ class HeteroskedasticSVAR(_IdentificationModel[SVARResult]):
             regimes: One regime label per residual row of the result -- the
                 effective sample, exactly as a proxy's instrument rows index
                 it. Two or more regimes, each with enough observations to
-                estimate a covariance.
+                estimate a covariance. Labels are converted to strings and
+                kept in order of first appearance: integer labels ``1`` and
+                ``0`` become ``'1'`` and ``'0'`` in :attr:`regime_labels`
+                and in the diagnostics keys, so those are indexed by the
+                string, and the first label to appear is the base regime
+                whose variances are normalized to one.
             shock_names: One label per shock column, in descending-ratio
                 order. Defaults to ``shock1 ... shockk``, deliberately not the
                 variable names: these shocks are statistical objects until
@@ -333,6 +338,17 @@ class HeteroskedasticSVAR(_IdentificationModel[SVARResult]):
             uncentered second moment ``resid.T @ resid / n_m`` of that
             regime's residual rows.
 
+        Note:
+            The moments are not centred within a regime. The reduced form
+            already carries the intercept, so the residuals average zero
+            over the whole sample, and the scheme identifies from the
+            variance of the innovation about that common mean. They do not
+            average zero regime by regime: a regime whose residuals have a
+            mean away from zero has that mean squared added to its second
+            moment, which raises its variance ratios. A reduced form whose
+            intercept shifts with the regime shows up here as a variance
+            change.
+
         Example:
             >>> import numpy as np
             >>> from cultivars.multivariate.reduced_form.vector_autoregression import VAR
@@ -365,6 +381,34 @@ class HeteroskedasticSVAR(_IdentificationModel[SVARResult]):
             regime, with the per-regime variance ratios, the minimum ratio
             separation, an identification verdict and -- beyond two regimes
             -- the co-diagonalization residual in its diagnostics.
+
+        Note:
+            Three rules here use the second regime alone, whatever the
+            number of regimes. The column order is by the ratio of the
+            second regime's variance to the first's; shocks whose
+            second-regime ratios are close are therefore ordered by a
+            near-tie even when a later regime separates them clearly. The
+            reported separation is the smallest gap between adjacent
+            second-regime ratios, each gap divided by one plus the larger
+            ratio's magnitude. And the verdict compares that separation
+            with ``4 * sqrt(2 / n_min)``, where ``n_min`` is the size of
+            the smallest regime: ``sqrt(2 / n)`` is the relative standard
+            error of a variance estimated from ``n`` Gaussian observations,
+            and four of them is a deliberately wide band chosen for this
+            package, not a critical value from a test. A separation inside
+            the band is flagged ``WEAK``; one below ``1e-8`` is refused.
+
+            Column order and sign are normalizations, and the three
+            statistically identified schemes in this package use three
+            different ones: descending variance ratio with each column's
+            largest entry positive (heteroskedasticity), descending
+            absolute excess kurtosis with the same sign rule
+            (non-Gaussianity), and assignment of each shock to the variable
+            it loads on most with a positive diagonal (stochastic
+            volatility). The same shock therefore generally sits in a
+            different column under each scheme, and can carry a different
+            sign. Compare schemes by correlating the recovered shock
+            series, never by column position.
 
         Raises:
             NumericalError: If a regime covariance is not positive definite,
