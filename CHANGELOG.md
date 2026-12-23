@@ -9,6 +9,8 @@ listed under Changed.
 
 ## [Unreleased]
 
+## [1.0.0a9] - 2026-12-22
+
 ### Changed
 
 - The engine pin moves to `cultivars-engine==0.0.6`; see its changelog.
@@ -618,7 +620,8 @@ placeholder.
 
 - Initial file dump.
 
-[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.5...HEAD
+[Unreleased]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a9...HEAD
+[1.0.0a9]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a8...v1.0.0a9
 [0.0.5]: https://github.com/nikhilxsunder/cultivars/compare/v0.0.3...v0.0.5
 [1.0.0a8]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a7...v1.0.0a8
 [1.0.0a7]: https://github.com/nikhilxsunder/cultivars/compare/v1.0.0a6...v1.0.0a7
