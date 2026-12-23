@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:24:34+00:00" />
     <title>HeteroskedasticSVAR.identify &#8212; cultivars</title>
   
   
@@ -59,7 +59,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=282f96c0"></script>
+    <script src="../../_static/documentation_options.js?v=8713d33f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR.identify.7511da4c-6563-4379-aae2-214d4194332f.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR.identify.38864f99-53aa-4a21-a527-67f7a5b01b26.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR.identify';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -105,8 +105,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+  <meta name="docsearch:version" content="1.0" />
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -472,7 +472,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -914,7 +914,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -1714,7 +1714,7 @@
 <h1>HeteroskedasticSVAR.identify<a class="headerlink" href="#heteroskedasticsvar-identify" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR.identify">
-<span class="sig-prename descclassname"><span class="pre">HeteroskedasticSVAR.</span></span><span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/main/src/cultivars/multivariate/structural/heteroskedasticity.py#L353-L488"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR.identify" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">HeteroskedasticSVAR.</span></span><span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/nikhilxsunder/cultivars/blob/main/src/cultivars/multivariate/structural/heteroskedasticity.py#L369-L532"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR.identify" title="Link to this definition">#</a></dt>
 <dd><p>Recover the impact matrix from the variance shifts.</p>
 <p>Whitens every later regime’s covariance by the first regime’s
 Cholesky factor, takes the eigenvectors of the whitened second
@@ -1732,10 +1732,43 @@ regime, with the per-regime variance ratios, the minimum ratio
 separation, an identification verdict and – beyond two regimes
 – the co-diagonalization residual in its diagnostics.</p>
 </dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Three rules here use the second regime alone, whatever the
+number of regimes. The column order is by the ratio of the
+second regime’s variance to the first’s; shocks whose
+second-regime ratios are close are therefore ordered by a
+near-tie even when a later regime separates them clearly. The
+reported separation is the smallest gap between adjacent
+second-regime ratios, each gap divided by one plus the larger
+ratio’s magnitude. And the verdict compares that separation
+with <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">sqrt(2</span> <span class="pre">/</span> <span class="pre">n_min)</span></code>, where <code class="docutils literal notranslate"><span class="pre">n_min</span></code> is the size of
+the smallest regime: <code class="docutils literal notranslate"><span class="pre">sqrt(2</span> <span class="pre">/</span> <span class="pre">n)</span></code> is the relative standard
+error of a variance estimated from <code class="docutils literal notranslate"><span class="pre">n</span></code> Gaussian observations,
+and four of them is a deliberately wide band chosen for this
+package, not a critical value from a test. A separation inside
+the band is flagged <code class="docutils literal notranslate"><span class="pre">WEAK</span></code>; one below <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> is refused.</p>
+<p>Column order and sign are normalizations, and the three
+statistically identified schemes in this package use three
+different ones: descending variance ratio with each column’s
+largest entry positive (heteroskedasticity), descending
+absolute excess kurtosis with the same sign rule
+(non-Gaussianity), and assignment of each shock to the variable
+it loads on most with a positive diagonal (stochastic
+volatility). The same shock therefore generally sits in a
+different column under each scheme, and can carry a different
+sign. Compare schemes by correlating the recovered shock
+series, never by column position.</p>
+</div>
+<dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>NumericalError</strong> – If a regime covariance is not positive definite,
     or two variance ratios coincide and the shocks sharing them
     are unidentified.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="cultivars.multivariate.structural.zero_restrictions.SVARResult.html#cultivars.multivariate.structural.zero_restrictions.SVARResult" title="cultivars.multivariate.structural.zero_restrictions.SVARResult"><em>SVARResult</em></a></p>
 </dd>
 </dl>
 <div class="admonition-example admonition">
@@ -1877,7 +1910,7 @@ regimes the over-identified fit reports its residual:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1898,7 +1931,7 @@ regimes the over-identified fit reports its residual:</p>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==0.0.5</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a9</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1997,7 +2030,7 @@ regimes the over-identified fit reports its residual:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 1.0.0a9 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

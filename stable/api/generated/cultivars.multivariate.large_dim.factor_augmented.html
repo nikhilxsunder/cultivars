@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:24:34+00:00" />
     <title>cultivars.multivariate.large_dim.factor_augmented &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=282f96c0"></script>
+    <script src="../../_static/documentation_options.js?v=8713d33f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.factor_augmented.39472e0a-2e26-4861-9e44-6285d02f2bc3.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.factor_augmented.6c989f7a-d435-4d04-91ef-3bbbf5005c3d.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.large_dim.factor_augmented';</script>
@@ -109,8 +109,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+  <meta name="docsearch:version" content="1.0" />
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -1765,6 +1765,13 @@ factor model without an observed block is
 <a class="reference internal" href="cultivars.multivariate.large_dim.dynamic_factor.html#module-cultivars.multivariate.large_dim.dynamic_factor" title="cultivars.multivariate.large_dim.dynamic_factor"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dynamic_factor</span></code></a>; the
 identification step is
 <a class="reference internal" href="cultivars.multivariate.structural.factor_augmented.html#module-cultivars.multivariate.structural.factor_augmented" title="cultivars.multivariate.structural.factor_augmented"><code class="xref py py-mod docutils literal notranslate"><span class="pre">factor_augmented</span></code></a>.</p>
+<p>The dependency between the two runs one way. That module imports this
+one; nothing here imports it or knows a structural scheme exists. What it
+reads from <a class="reference internal" href="cultivars.multivariate.large_dim.factor_augmented.FAVARResult.html#cultivars.multivariate.large_dim.factor_augmented.FAVARResult" title="cultivars.multivariate.large_dim.factor_augmented.FAVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FAVARResult</span></code></a> is the contract this module keeps for it:
+<code class="docutils literal notranslate"><span class="pre">factors</span></code> (the closed system that gets identified), <code class="docutils literal notranslate"><span class="pre">loadings</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cleaned</span></code>, the panel labels, and the private <code class="docutils literal notranslate"><span class="pre">_scales</span></code> that put panel
+responses back in each series’ units. <code class="docutils literal notranslate"><span class="pre">_scales</span></code> is private to users, not
+to that module: changing its meaning changes every panel response.</p>
 <p class="rubric">References</p>
 <p>Bernanke, B. S., Boivin, J., &amp; Eliasz, P. (2005). Measuring the
 effects of monetary policy: A factor-augmented vector autoregressive
@@ -1928,7 +1935,7 @@ structure in the impact responses of the panel:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1949,7 +1956,7 @@ structure in the impact responses of the panel:</p>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==0.0.5</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a9</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -2048,7 +2055,7 @@ structure in the impact responses of the panel:</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 1.0.0a9 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

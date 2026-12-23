@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-10T23:23:16+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:24:34+00:00" />
     <title>Volatility models &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=282f96c0"></script>
+    <script src="../_static/documentation_options.js?v=8713d33f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/volatility.8ab7e1d9-0a5d-496b-a820-06ba7712ee3c.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/volatility.6486af0c-007d-49cd-a38e-b8878d4e8328.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/volatility';</script>
@@ -109,8 +109,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-10"/>
+  <meta name="docsearch:version" content="1.0" />
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -1812,9 +1812,10 @@ ARMA mean is <code class="docutils literal notranslate"><span class="pre">ARMAFI
 <code class="docutils literal notranslate"><span class="pre">method="qml"</span></code> <code class="docutils literal notranslate"><span class="pre">llf</span></code> is the Gaussian likelihood of the linearized
 model; information criteria compare only within one method (the
 comparison label includes the method). QML cannot identify leverage
-(<code class="docutils literal notranslate"><span class="pre">SV(y,</span> <span class="pre">leverage=True).fit()</span></code> returns <code class="docutils literal notranslate"><span class="pre">rho</span> <span class="pre">=</span> <span class="pre">0.0</span></code>) and identifies
-<code class="docutils literal notranslate"><span class="pre">nu</span></code> weakly (on Gaussian data it drifted to about 500); use
-<code class="docutils literal notranslate"><span class="pre">fit(method="particle")</span></code> or <code class="docutils literal notranslate"><span class="pre">sample()</span></code> for either.</p></li>
+(<code class="docutils literal notranslate"><span class="pre">SV(y,</span> <span class="pre">leverage=True).fit()</span></code> raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code>) and
+identifies <code class="docutils literal notranslate"><span class="pre">nu</span></code> weakly (on Gaussian data it drifted to about 500). Use
+<code class="docutils literal notranslate"><span class="pre">fit(method="particle")</span></code> for leverage, and that or <code class="docutils literal notranslate"><span class="pre">sample()</span></code> for
+<code class="docutils literal notranslate"><span class="pre">nu</span></code>; <code class="docutils literal notranslate"><span class="pre">sample()</span></code> refuses a leveraged model.</p></li>
 <li><p><strong>SV sizes and cost.</strong> <code class="docutils literal notranslate"><span class="pre">SV</span></code> needs at least 50 observations and
 <code class="docutils literal notranslate"><span class="pre">UCSV</span></code> at least 40. QML runs a generic Kalman filter inside a
 numerical-gradient optimizer and takes several seconds on a few hundred
@@ -1982,7 +1983,7 @@ checks for the SV posteriors.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -2003,7 +2004,7 @@ checks for the SV posteriors.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==0.0.5</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a9</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -2102,7 +2103,7 @@ checks for the SV posteriors.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-10 &middot; built with
+          cultivars 1.0.0a9 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-23T00:24:34+00:00" />
     <title>cultivars.multivariate.large_dim.bayesian &#8212; cultivars</title>
   
   
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=282f96c0"></script>
+    <script src="../../_static/documentation_options.js?v=8713d33f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.bayesian.ab79b697-1840-4d96-acff-695bb60d9196.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.bayesian.c053e2e0-35fb-46b8-b8ad-520320439bd1.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.large_dim.bayesian';</script>
@@ -109,8 +109,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+  <meta name="docsearch:version" content="1.0" />
+    <meta name="docbuild:last-update" content="2026-12-23"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -918,7 +918,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-external"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
         >Engine reference</a
       >
     </li>
@@ -1738,6 +1738,11 @@ what hyperparameter choice should maximize, and <code class="docutils literal no
 built on this model to do exactly that. There is deliberately no <code class="docutils literal notranslate"><span class="pre">llf</span></code> and
 no information criterion on the result: a posterior has neither, and the
 marginal likelihood is the honest replacement.</p>
+<p>The draws are independent and identically distributed. The posterior is
+known in closed form and is sampled directly, so there is no chain, nothing
+to burn in and nothing to thin: <a class="reference internal" href="cultivars.multivariate.large_dim.bayesian.BVAR.fit.html#cultivars.multivariate.large_dim.bayesian.BVAR.fit" title="cultivars.multivariate.large_dim.bayesian.BVAR.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BVAR.fit()</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">n_draws</span></code> and a
+seed, and has no <code class="docutils literal notranslate"><span class="pre">n_burn</span></code> or <code class="docutils literal notranslate"><span class="pre">thin</span></code> where the Gibbs-sampled siblings in
+this subpackage do. Every draw requested is kept.</p>
 <p>Layout. <a class="reference internal" href="cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVAR</span></code></a> is a thin specification class: it substitutes the
 default prior, guards the order, and delegates to
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">_BayesianVectorAutoRegressionModel._fit_conjugate()</span></code>, which assembles
@@ -1889,7 +1894,7 @@ vector autoregressions. <em>Review of Economics and Statistics</em>, 97(2),
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.5/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.6/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
@@ -1910,7 +1915,7 @@ vector autoregressions. <em>Review of Economics and Statistics</em>, 97(2),
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==0.0.5</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a9</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -2009,7 +2014,7 @@ vector autoregressions. <em>Review of Economics and Statistics</em>, 97(2),
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 0.0.5 &middot; updated 2026-12-09 &middot; built with
+          cultivars 1.0.0a9 &middot; updated 2026-12-23 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
