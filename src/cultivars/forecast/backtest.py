@@ -129,6 +129,7 @@ from cultivars_engine._core._scores import (
 )
 from cultivars_engine._core._validators import (
     _validate_names,
+    _validate_order,
     _variable_names,
 )
 from cultivars_engine._internals._mixins import _SummaryMixin
@@ -336,13 +337,13 @@ class BacktestResult(_SummaryMixin):
         """The slab index of a one-based horizon, after checking it exists.
 
         Args:
-            horizon: A horizon in ``1 .. horizons``.
+            horizon: An integer horizon in ``1 .. horizons``.
 
         Returns:
             ``horizon - 1``.
 
         Raises:
-            SpecificationError: If the horizon is outside the record.
+            SpecificationError: If the horizon is not an integer or is outside the record.
 
         Example:
             >>> import numpy as np
@@ -356,7 +357,8 @@ class BacktestResult(_SummaryMixin):
                 ...
             cultivars_engine.exceptions.SpecificationError: horizon must lie in 1 .. 2; got 3.
         """
-        if not 1 <= horizon <= self.horizons:
+        horizon = _validate_order(horizon, "horizon", minimum=1)
+        if horizon > self.horizons:
             raise SpecificationError(f"horizon must lie in 1 .. {self.horizons}; got {horizon}.")
         return horizon - 1
 
@@ -442,7 +444,7 @@ class BacktestResult(_SummaryMixin):
 
         Args:
             tau: The level, strictly inside ``(0, 1)``.
-            horizon: The horizon, in ``1 .. horizons``.
+            horizon: An integer horizon in ``1 .. horizons``.
 
         Returns:
             The ``(T, k)`` quantile forecasts.
@@ -494,7 +496,7 @@ class BacktestResult(_SummaryMixin):
             kind: ``"squared"`` or ``"absolute"`` on the point forecast;
                 ``"crps"`` or ``"log"`` on the predictive draws;
                 ``"pinball"`` on the ``tau``-quantile forecast.
-            horizon: The horizon to score, in ``1 .. horizons``.
+            horizon: The integer horizon to score, in ``1 .. horizons``.
             name: A series label for a ``(T,)`` series; ``None`` returns
                 ``(T, k)``.
             tau: The quantile level, required by and only by ``"pinball"``.
@@ -555,7 +557,7 @@ class BacktestResult(_SummaryMixin):
         transform is computed from.
 
         Args:
-            horizon: The horizon, in ``1 .. horizons``.
+            horizon: An integer horizon in ``1 .. horizons``.
 
         Returns:
             ``(paths, realized)`` for that horizon.
@@ -901,7 +903,7 @@ class Backtest:
         Args:
             endog: The full sample, ``(n,)`` or ``(n, k)``.
             fit: The fitting function, stored as given.
-            horizons: Checked to be at least one.
+            horizons: A positive integer.
             start: Checked to lie in ``1 .. n - horizons``.
             scheme: Checked to be ``"expanding"`` or ``"rolling"``.
             window: Resolved to ``start`` when ``None``; under the rolling
@@ -912,8 +914,9 @@ class Backtest:
                 ``y1 .. yk``, or ``y`` for a single series.
 
         Raises:
-            SpecificationError: If the scheme is unknown, or the horizon,
-                step, start, or window is out of range.
+            SpecificationError: If the scheme is unknown, the horizon count
+                is not an integer, or the horizon count, step, start, or
+                window is out of range.
             DimensionError: If the sample is not one- or two-dimensional,
                 or the labels do not match its columns.
             NumericalError: If the sample is not finite.
@@ -941,8 +944,7 @@ class Backtest:
             raise NumericalError("endog must be finite.")
         if scheme not in ("expanding", "rolling"):
             raise SpecificationError(f"scheme must be 'expanding' or 'rolling'; got {scheme!r}.")
-        if horizons < 1:
-            raise SpecificationError(f"horizons must be at least 1; got {horizons}.")
+        horizons = _validate_order(horizons, "horizons", minimum=1)
         if step < 1:
             raise SpecificationError(f"step must be at least 1; got {step}.")
         n = data.shape[0]
@@ -961,7 +963,7 @@ class Backtest:
             raise SpecificationError(f"{len(labels)} names for {data.shape[1]} series.")
         self._endog = data
         self._fit = fit
-        self._horizons = int(horizons)
+        self._horizons = horizons
         self._start = int(start)
         self._scheme = scheme
         self._window = resolved_window

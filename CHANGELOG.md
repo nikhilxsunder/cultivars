@@ -148,6 +148,9 @@ listed under Changed.
 - `ARMAGARCHResult._summary_table` now gates the half-life note on
   `np.isfinite`, so non-stationary fits no longer print
   `half-life inf periods` (#41).
+- `Backtest` and its result accessors raise `SpecificationError` for
+  fractional or boolean horizons. Previously the constructor could truncate
+  them and result accessors could select the wrong step or raise a NumPy error.
 - A boolean or fractional `horizon` raises `SpecificationError` (#517).
 - `PanelVARResult.portmanteau_test` charges the pooled lags, not the unit
   dummies, against its degrees of freedom (#336). With dummies charged
