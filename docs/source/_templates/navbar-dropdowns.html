@@ -8,11 +8,14 @@ in ``_static/custom.css``. The ``dropdown`` and ``dropdown-menu`` classes are
 kept so that the theme's own colours, border and shadow apply to the menu. A
 section's ``doc`` and each entry's target are a docname, or an absolute URL,
 which is linked as it is and marked as an external link. A section that lives
-outside the site is never the current one. #} {%- macro nav_href(target) -%} {%-
-if target.startswith("http://") or target.startswith("https://") -%} {{ target
-}} {%- else -%} {{ pathto(target) }} {%- endif -%} {%- endmacro -%} {%- macro
-nav_kind(target) -%} {{ "nav-external" if target.startswith("http://") or
-target.startswith("https://") else "nav-internal" }} {%- endmacro -%}
+outside the site is never the current one. The engine reference is the exception
+to the external mark: it is a site of its own that reads as part of this one, so
+its links are styled as internal. #} {%- macro nav_href(target) -%} {%- if
+target.startswith("http://") or target.startswith("https://") -%} {{ target }}
+{%- else -%} {{ pathto(target) }} {%- endif -%} {%- endmacro -%} {%- macro
+nav_kind(target) -%} {{ "nav-external" if (target.startswith("http://") or
+target.startswith("https://")) and not target.startswith(engine_docs_url) else
+"nav-internal" }} {%- endmacro -%}
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     {%- for section in navbar_dropdowns %} {%- set external =
