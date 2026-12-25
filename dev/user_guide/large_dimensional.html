@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/large_dimensional.f299258c-9e60-4a7d-b919-3884e66072e8.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/large_dimensional.481ea5bf-a9d8-4adb-bec6-2857ac75f9ce.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/large_dimensional';</script>
@@ -579,7 +579,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1021,7 +1021,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1769,7 +1769,7 @@ again; there is no built-in rolling helper.</p>
 closed-system protocol, so <code class="docutils literal notranslate"><span class="pre">Spillover</span></code> refuses it. For a shrunk
 network, fit the point-estimate path with the same prior:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.bayes.priors.html#module-cultivars.bayes.priors"><span class="nn">cultivars.bayes.priors</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.bayes.priors.NormalInverseWishartPrior.html#cultivars.bayes.priors.NormalInverseWishartPrior" title="cultivars.bayes.priors.NormalInverseWishartPrior"><span class="n">NormalInverseWishartPrior</span></a>
-<span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.html#module-cultivars_engine.exceptions"><span class="nn">cultivars_engine.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.SpecificationError.html#cultivars_engine.exceptions.SpecificationError" title="cultivars_engine.exceptions.SpecificationError"><span class="n">SpecificationError</span></a>
 <span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.html#module-cultivars.multivariate.large_dim.bayesian"><span class="nn">cultivars.multivariate.large_dim.bayesian</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a>
 <span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.html#module-cultivars.multivariate.reduced_form.vector_autoregression"><span class="nn">cultivars.multivariate.reduced_form.vector_autoregression</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VAR.html#cultivars.multivariate.reduced_form.vector_autoregression.VAR" title="cultivars.multivariate.reduced_form.vector_autoregression.VAR"><span class="n">VAR</span></a>
 
@@ -1777,7 +1777,7 @@ network, fit the point-estimate path with the same prior:</p>
 <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><span class="n">posterior</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">prior</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.bayes.priors.NormalInverseWishartPrior.html#cultivars.bayes.priors.NormalInverseWishartPrior" title="cultivars.bayes.priors.NormalInverseWishartPrior"><span class="n">prior</span></a><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.fit.html#cultivars.multivariate.large_dim.bayesian.BVAR.fit" title="cultivars.multivariate.large_dim.bayesian.BVAR.fit"><span class="n">fit</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">Spillover</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><span class="n">posterior</span></a><span class="p">)</span>
-<span class="k">except</span> <span class="n">SpecificationError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="k">except</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.SpecificationError.html#cultivars_engine.exceptions.SpecificationError" title="cultivars_engine.exceptions.SpecificationError"><span class="n">SpecificationError</span></a> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
     <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str"><span class="nb">str</span></a><span class="p">(</span><span class="n">err</span><span class="p">)[:</span><span class="mi">60</span><span class="p">])</span>
 <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARResult.html#cultivars.multivariate.reduced_form.vector_autoregression.VARResult" title="cultivars.multivariate.reduced_form.vector_autoregression.VARResult"><span class="n">shrunk</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VAR.html#cultivars.multivariate.reduced_form.vector_autoregression.VAR" title="cultivars.multivariate.reduced_form.vector_autoregression.VAR"><span class="n">VAR</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">prior</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.bayes.priors.NormalInverseWishartPrior.html#cultivars.bayes.priors.NormalInverseWishartPrior" title="cultivars.bayes.priors.NormalInverseWishartPrior"><span class="n">prior</span></a><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VAR.fit.html#cultivars.multivariate.reduced_form.vector_autoregression.VAR.fit" title="cultivars.multivariate.reduced_form.vector_autoregression.VAR.fit"><span class="n">fit</span></a><span class="p">()</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARResult.coefficients.html#cultivars.multivariate.reduced_form.vector_autoregression.VARResult.coefficients" title="cultivars.multivariate.reduced_form.vector_autoregression.VARResult.coefficients"><span class="n">shrunk</span><span class="o">.</span><span class="n">coefficients</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.coefficients.html#cultivars.multivariate.large_dim.bayesian.BVARResult.coefficients" title="cultivars.multivariate.large_dim.bayesian.BVARResult.coefficients"><span class="n">posterior</span><span class="o">.</span><span class="n">coefficients</span></a><span class="p">))</span>
@@ -2012,7 +2012,7 @@ including <code class="docutils literal notranslate"><span class="pre">FactorAug
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

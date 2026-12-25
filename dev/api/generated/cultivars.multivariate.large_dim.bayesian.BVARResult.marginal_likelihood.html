@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood.06eb9f36-db14-47f9-950c-05b47c3e7b55.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood.1592799f-4832-4a91-831a-de573e3cc534.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -579,7 +579,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1021,7 +1021,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1843,7 +1843,7 @@ converts them to posterior model probabilities under the prior
 model probabilities it is given.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">_MarginalLikelihoodSelection</span></code></span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection" title="(in cultivars-engine v0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">_MarginalLikelihoodSelection</span></code></a></span></p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>The record</em> – <code class="docutils literal notranslate"><span class="pre">log_value</span></code>, <code class="docutils literal notranslate"><span class="pre">mcse</span></code>, <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">n_draws</span></code>,
@@ -1861,12 +1861,12 @@ model probabilities it is given.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#range"><span class="nb">range</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">120</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="n">y</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><span class="n">res</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.fit.html#cultivars.multivariate.large_dim.bayesian.BVAR.fit" title="cultivars.multivariate.large_dim.bayesian.BVAR.fit"><span class="n">fit</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">record</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood.html#cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood" title="cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood"><span class="n">res</span><span class="o">.</span><span class="n">marginal_likelihood</span></a><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">record</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">mcse</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">n_draws</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection" title="cultivars_engine._internals._selections._MarginalLikelihoodSelection"><span class="n">record</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood.html#cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood" title="cultivars.multivariate.large_dim.bayesian.BVARResult.marginal_likelihood"><span class="n">res</span><span class="o">.</span><span class="n">marginal_likelihood</span></a><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection.method" title="cultivars_engine._internals._selections._MarginalLikelihoodSelection.method"><span class="n">record</span><span class="o">.</span><span class="n">method</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection.mcse" title="cultivars_engine._internals._selections._MarginalLikelihoodSelection.mcse"><span class="n">record</span><span class="o">.</span><span class="n">mcse</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection.n_draws" title="cultivars_engine._internals._selections._MarginalLikelihoodSelection.n_draws"><span class="n">record</span><span class="o">.</span><span class="n">n_draws</span></a>
 <span class="go">('analytic', 0.0, 0)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">record</span><span class="o">.</span><span class="n">log_value</span> <span class="o">==</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.log_marginal_likelihood.html#cultivars.multivariate.large_dim.bayesian.BVARResult.log_marginal_likelihood" title="cultivars.multivariate.large_dim.bayesian.BVARResult.log_marginal_likelihood"><span class="n">res</span><span class="o">.</span><span class="n">log_marginal_likelihood</span></a>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection.log_value" title="cultivars_engine._internals._selections._MarginalLikelihoodSelection.log_value"><span class="n">record</span><span class="o">.</span><span class="n">log_value</span></a> <span class="o">==</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.log_marginal_likelihood.html#cultivars.multivariate.large_dim.bayesian.BVARResult.log_marginal_likelihood" title="cultivars.multivariate.large_dim.bayesian.BVARResult.log_marginal_likelihood"><span class="n">res</span><span class="o">.</span><span class="n">log_marginal_likelihood</span></a>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">record</span><span class="o">.</span><span class="n">source</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._selections._MarginalLikelihoodSelection.html#cultivars_engine._internals._selections._MarginalLikelihoodSelection.source" title="cultivars_engine._internals._selections._MarginalLikelihoodSelection.source"><span class="n">record</span><span class="o">.</span><span class="n">source</span></a>
 <span class="go">'BVAR(1), niw(l1=0.2, l3=1, l4=100)'</span>
 </pre></div>
 </div>
@@ -2005,7 +2005,7 @@ Statistics</em>, 97(2), 436-451.</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

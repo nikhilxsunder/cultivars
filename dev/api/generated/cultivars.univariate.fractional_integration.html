@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.fractional_integration.44ff5de9-517d-47bd-8155-55d7bb465705.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.fractional_integration.7f8f9768-4660-4623-8bdd-fd17a2134341.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.fractional_integration';</script>
@@ -580,7 +580,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1022,7 +1022,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1881,11 +1881,11 @@ Hall.</p>
 <p class="admonition-title">Example</p>
 <p>A long-memory series is not a short-memory one with a large root:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/index.html#module-numpy"><span class="nn">numpy</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine._core._transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">_fractional_difference_weights</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._transforms.html#module-cultivars_engine._core._transforms"><span class="nn">cultivars_engine._core._transforms</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._transforms._fractional_difference_weights.html#cultivars_engine._core._transforms._fractional_difference_weights" title="cultivars_engine._core._transforms._fractional_difference_weights"><span class="n">_fractional_difference_weights</span></a>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.box_jenkins.html#module-cultivars.univariate.box_jenkins"><span class="nn">cultivars.univariate.box_jenkins</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.box_jenkins.ARMA.html#cultivars.univariate.box_jenkins.ARMA" title="cultivars.univariate.box_jenkins.ARMA"><span class="n">ARMA</span></a>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng" title="numpy.random.default_rng"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span></a><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="mi">600</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="n">_fractional_difference_weights</span><span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._transforms._fractional_difference_weights.html#cultivars_engine._core._transforms._fractional_difference_weights" title="cultivars_engine._core._transforms._fractional_difference_weights"><span class="n">_fractional_difference_weights</span></a><span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/generated/numpy.convolve.html#numpy.convolve" title="numpy.convolve"><span class="n">np</span><span class="o">.</span><span class="n">convolve</span></a><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">300</span><span class="p">),</span> <span class="n">w</span><span class="p">)[</span><span class="mi">300</span> <span class="p">:</span> <span class="mi">300</span> <span class="o">+</span> <span class="n">n</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">long</span> <span class="o">=</span> <span class="n">ARFIMA</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.box_jenkins.ARMAResult.html#cultivars.univariate.box_jenkins.ARMAResult" title="cultivars.univariate.box_jenkins.ARMAResult"><span class="n">short</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.box_jenkins.ARMA.html#cultivars.univariate.box_jenkins.ARMA" title="cultivars.univariate.box_jenkins.ARMA"><span class="n">ARMA</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.box_jenkins.ARMA.fit.html#cultivars.univariate.box_jenkins.ARMA.fit" title="cultivars.univariate.box_jenkins.ARMA.fit"><span class="n">fit</span></a><span class="p">()</span>
@@ -2016,7 +2016,7 @@ Hall.</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

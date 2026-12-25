@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.experimental.e4c678e1-93c0-4967-900e-228eb2165d7e.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.experimental.9d8bcc3a-001a-412d-a57e-f1cf812436ad.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.experimental';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -577,7 +577,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1019,7 +1019,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1812,7 +1812,7 @@ from a recent paper can be used, tested against its published results,
 and criticized before it earns that promise, and the price of that is
 that anything here may change or disappear in any minor release.
 Importing the package says so once, through
-<code class="xref py py-class docutils literal notranslate"><span class="pre">ExperimentalWarning</span></code>; filter that warning
+<a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.warnings.ExperimentalWarning.html#cultivars_engine.warnings.ExperimentalWarning" title="(in cultivars-engine v0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExperimentalWarning</span></code></a>; filter that warning
 with <a class="reference external" href="https://docs.python.org/3/library/warnings.html#module-warnings" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">warnings</span></code></a> if you have read this page and accept the terms.</p>
 <p>The rules a model here follows. It is not imported by the top-level
 package, so <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">cultivars</span></code> never pays for it. It documents what
@@ -1845,9 +1845,9 @@ drift with a latent state.</p>
 <p>The warning is raised once, at import, and names its own class so
 that it can be silenced precisely:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/warnings.html#module-warnings"><span class="nn">warnings</span></a>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExperimentalWarning</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.warnings.html#module-cultivars_engine.warnings"><span class="nn">cultivars_engine.warnings</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.warnings.ExperimentalWarning.html#cultivars_engine.warnings.ExperimentalWarning" title="cultivars_engine.warnings.ExperimentalWarning"><span class="n">ExperimentalWarning</span></a>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-<span class="gp">... </span>    <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/warnings.html#warnings.simplefilter"><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span></a><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">ExperimentalWarning</span><span class="p">)</span>
+<span class="gp">... </span>    <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/warnings.html#warnings.simplefilter"><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span></a><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.warnings.ExperimentalWarning.html#cultivars_engine.warnings.ExperimentalWarning" title="cultivars_engine.warnings.ExperimentalWarning"><span class="n">ExperimentalWarning</span></a><span class="p">)</span>
 <span class="gp">... </span>    <span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.experimental.spectral.html#module-cultivars.experimental.spectral"><span class="nn">cultivars.experimental.spectral</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.experimental.spectral.NSSDN.html#cultivars.experimental.spectral.NSSDN" title="ns_sdn.spectral_decomposition.NSSDN"><span class="n">NSSDN</span></a>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">NSSDN</span><span class="o">.</span><span class="vm">__name__</span>
 <span class="go">'NSSDN'</span>
@@ -1971,7 +1971,7 @@ that it can be silenced precisely:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

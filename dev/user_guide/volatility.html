@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/volatility.55c3e8e1-1a8c-430a-beed-998ec71b031c.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/volatility.a62f9652-f533-4815-bc48-bb8a5f090769.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/volatility';</script>
@@ -579,7 +579,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1021,7 +1021,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1726,11 +1726,11 @@ vol-of-vols under <a class="reference internal" href="../api/generated/cultivars
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">infl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="mf">0.2</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">150</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span>
-<span class="n">ucsv</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.univariate.stochastic_volatility.UCSV.html#cultivars.univariate.stochastic_volatility.UCSV" title="cultivars.univariate.stochastic_volatility.UCSV"><span class="n">UCSV</span></a><span class="p">(</span><span class="n">infl</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.univariate.stochastic_volatility.UCSV.fit.html#cultivars.univariate.stochastic_volatility.UCSV.fit" title="cultivars.univariate.stochastic_volatility.UCSV.fit"><span class="n">fit</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">n_burn</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">ucsv</span><span class="o">.</span><span class="n">n_kept</span><span class="p">,</span> <span class="n">ucsv</span><span class="o">.</span><span class="n">gamma_fixed</span><span class="p">,</span> <span class="n">ucsv</span><span class="o">.</span><span class="n">trend</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">paths</span> <span class="o">=</span> <span class="n">ucsv</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">n_paths</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._UCSVPosterior.html#cultivars_engine._internals._posteriors._UCSVPosterior" title="cultivars_engine._internals._posteriors._UCSVPosterior"><span class="n">ucsv</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.univariate.stochastic_volatility.UCSV.html#cultivars.univariate.stochastic_volatility.UCSV" title="cultivars.univariate.stochastic_volatility.UCSV"><span class="n">UCSV</span></a><span class="p">(</span><span class="n">infl</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.univariate.stochastic_volatility.UCSV.fit.html#cultivars.univariate.stochastic_volatility.UCSV.fit" title="cultivars.univariate.stochastic_volatility.UCSV.fit"><span class="n">fit</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">n_burn</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._UCSVPosterior.html#cultivars_engine._internals._posteriors._UCSVPosterior.n_kept" title="cultivars_engine._internals._posteriors._UCSVPosterior.n_kept"><span class="n">ucsv</span><span class="o">.</span><span class="n">n_kept</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._UCSVPosterior.html#cultivars_engine._internals._posteriors._UCSVPosterior.gamma_fixed" title="cultivars_engine._internals._posteriors._UCSVPosterior.gamma_fixed"><span class="n">ucsv</span><span class="o">.</span><span class="n">gamma_fixed</span></a><span class="p">,</span> <span class="n">ucsv</span><span class="o">.</span><span class="n">trend</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">paths</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._UCSVPosterior.html#cultivars_engine._internals._posteriors._UCSVPosterior.forecast" title="cultivars_engine._internals._posteriors._UCSVPosterior.forecast"><span class="n">ucsv</span><span class="o">.</span><span class="n">forecast</span></a><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">n_paths</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#list"><span class="nb">list</span></a><span class="p">(</span><span class="n">ucsv</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#list"><span class="nb">list</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._mixins._SeriesMixin.html#cultivars_engine._internals._mixins._SeriesMixin.to_pandas" title="cultivars_engine._internals._mixins._SeriesMixin.to_pandas"><span class="n">ucsv</span><span class="o">.</span><span class="n">to_pandas</span></a><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
 </pre></div>
 </div>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>150 True (150,)
@@ -1813,14 +1813,14 @@ from its stationary law. <code class="docutils literal notranslate"><span class=
 variant) always raises
 <code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>, because no finite
 burn-in makes a long-memory variance forget its start.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.html#module-cultivars_engine.exceptions"><span class="nn">cultivars_engine.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.SpecificationError.html#cultivars_engine.exceptions.SpecificationError" title="cultivars_engine.exceptions.SpecificationError"><span class="n">SpecificationError</span></a>
 
 <span class="n">sim</span> <span class="o">=</span> <span class="n">garch</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#round"><span class="nb">round</span></a><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">var</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">sv</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">SpecificationError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="k">except</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.SpecificationError.html#cultivars_engine.exceptions.SpecificationError" title="cultivars_engine.exceptions.SpecificationError"><span class="n">SpecificationError</span></a> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
     <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str"><span class="nb">str</span></a><span class="p">(</span><span class="n">err</span><span class="p">)[:</span><span class="mi">40</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -1893,10 +1893,10 @@ front with an AR mean (<code class="docutils literal notranslate"><span class="p
 and <span class="math notranslate nohighlight">\(n\)</span> otherwise; <code class="docutils literal notranslate"><span class="pre">conditional_variance</span></code>, <code class="docutils literal notranslate"><span class="pre">resid</span></code> and
 <code class="docutils literal notranslate"><span class="pre">fittedvalues</span></code> are aligned with the last <code class="docutils literal notranslate"><span class="pre">nobs</span></code> observations, and
 <code class="docutils literal notranslate"><span class="pre">compare</span></code> refuses to rank fits with different <code class="docutils literal notranslate"><span class="pre">nobs</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DimensionError</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.html#module-cultivars_engine.exceptions"><span class="nn">cultivars_engine.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.DimensionError.html#cultivars_engine.exceptions.DimensionError" title="cultivars_engine.exceptions.DimensionError"><span class="n">DimensionError</span></a>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">garch</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">DimensionError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="k">except</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.DimensionError.html#cultivars_engine.exceptions.DimensionError" title="cultivars_engine.exceptions.DimensionError"><span class="n">DimensionError</span></a> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
     <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">err</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -2086,7 +2086,7 @@ checks for the SV posteriors.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.bayes.priors.DummyInitialObservationPrior.a4f91691-208a-4baa-9b95-d460194c198f.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.bayes.priors.DummyInitialObservationPrior.4322e53e-9a72-4ffd-92df-e837ec0e117d.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.bayes.priors.DummyInitialObservationPrior';</script>
@@ -581,7 +581,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1023,7 +1023,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1890,12 +1890,12 @@ for vector autoregressions. <em>Review of Economics and Statistics</em>,
 weight; one row, with the intercept column at the tightness and the
 means repeated at each lag:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/index.html#module-numpy"><span class="nn">numpy</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.bayes.priors.html#module-cultivars.bayes.priors"><span class="nn">cultivars.bayes.priors</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">PriorContext</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ctx</span> <span class="o">=</span> <span class="n">PriorContext</span><span class="p">(</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.bayes.priors.html#module-cultivars.bayes.priors"><span class="nn">cultivars.bayes.priors</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">PriorContext</span></a>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">ctx</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">PriorContext</span></a><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">k_endog</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">scales</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/generated/numpy.ones.html#numpy.ones" title="numpy.ones"><span class="n">np</span><span class="o">.</span><span class="n">ones</span></a><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
 <span class="gp">... </span>    <span class="n">presample_mean</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">([</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">]),</span>
 <span class="gp">... </span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">target</span><span class="p">,</span> <span class="n">design</span> <span class="o">=</span> <span class="n">DummyInitialObservationPrior</span><span class="p">(</span><span class="n">tightness</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">dummy_observations</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">target</span><span class="p">,</span> <span class="n">design</span> <span class="o">=</span> <span class="n">DummyInitialObservationPrior</span><span class="p">(</span><span class="n">tightness</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">dummy_observations</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">ctx</span></a><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">target</span>
 <span class="go">array([[ 5., 10.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">design</span>
@@ -2058,7 +2058,7 @@ the rows counted on the result:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

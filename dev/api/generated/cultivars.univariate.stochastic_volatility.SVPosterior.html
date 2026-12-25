@@ -86,7 +86,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.stochastic_volatility.SVPosterior.afc6a512-3f34-421b-a0fd-e4bde28f21fd.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.univariate.stochastic_volatility.SVPosterior.66492c8d-3687-4f48-9324-d4072026e949.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.univariate.stochastic_volatility.SVPosterior';</script>
@@ -578,7 +578,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1020,7 +1020,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1870,8 +1870,8 @@ into the model.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <ul class="simple">
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">_VolatilityDrawsFit</span></code>
-and <code class="xref py py-class docutils literal notranslate"><span class="pre">_ParticleChainFit</span></code>
+<li><p><a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._fits._VolatilityDrawsFit.html#cultivars_engine._internals._fits._VolatilityDrawsFit" title="(in cultivars-engine v0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">_VolatilityDrawsFit</span></code></a>
+and <a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._fits._ParticleChainFit.html#cultivars_engine._internals._fits._ParticleChainFit" title="(in cultivars-engine v0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">_ParticleChainFit</span></code></a>
 – the raw sampler outputs this record is assembled from.</p></li>
 <li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">_UCSVPosterior</span></code> – the random-walk-volatility counterpart.</p></li>
 </ul>
@@ -1879,18 +1879,18 @@ and <code class="xref py py-class docutils literal notranslate"><span class="pre
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/index.html#module-numpy"><span class="nn">numpy</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine._internals._simulators</span><span class="w"> </span><span class="kn">import</span> <span class="n">_simulate_stochastic_volatility</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._simulators.html#module-cultivars_engine._internals._simulators"><span class="nn">cultivars_engine._internals._simulators</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._simulators._simulate_stochastic_volatility.html#cultivars_engine._internals._simulators._simulate_stochastic_volatility" title="cultivars_engine._internals._simulators._simulate_stochastic_volatility"><span class="n">_simulate_stochastic_volatility</span></a>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.html#module-cultivars.univariate.stochastic_volatility"><span class="nn">cultivars.univariate.stochastic_volatility</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.html#cultivars.univariate.stochastic_volatility.SV" title="cultivars.univariate.stochastic_volatility.SV"><span class="n">SV</span></a>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng" title="numpy.random.default_rng"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span></a><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_simulate_stochastic_volatility</span><span class="p">(</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._simulators._simulate_stochastic_volatility.html#cultivars_engine._internals._simulators._simulate_stochastic_volatility" title="cultivars_engine._internals._simulators._simulate_stochastic_volatility"><span class="n">_simulate_stochastic_volatility</span></a><span class="p">(</span>
 <span class="gp">... </span>    <span class="mi">150</span><span class="p">,</span> <span class="n">mu</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">phi</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">sigma2</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span>
 <span class="gp">... </span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">post</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.html#cultivars.univariate.stochastic_volatility.SV" title="cultivars.univariate.stochastic_volatility.SV"><span class="n">SV</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="s2">"zero"</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.sample.html#cultivars.univariate.stochastic_volatility.SV.sample" title="cultivars.univariate.stochastic_volatility.SV.sample"><span class="n">sample</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">n_burn</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#isinstance"><span class="nb">isinstance</span></a><span class="p">(</span><span class="n">post</span><span class="p">,</span> <span class="n">_SVPosterior</span><span class="p">),</span> <span class="n">post</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">post</span><span class="o">.</span><span class="n">n_kept</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior" title="cultivars_engine._internals._posteriors._SVPosterior"><span class="n">post</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.html#cultivars.univariate.stochastic_volatility.SV" title="cultivars.univariate.stochastic_volatility.SV"><span class="n">SV</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="s2">"zero"</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.sample.html#cultivars.univariate.stochastic_volatility.SV.sample" title="cultivars.univariate.stochastic_volatility.SV.sample"><span class="n">sample</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">n_burn</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#isinstance"><span class="nb">isinstance</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior" title="cultivars_engine._internals._posteriors._SVPosterior"><span class="n">post</span></a><span class="p">,</span> <span class="n">_SVPosterior</span><span class="p">),</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior.method" title="cultivars_engine._internals._posteriors._SVPosterior.method"><span class="n">post</span><span class="o">.</span><span class="n">method</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior.n_kept" title="cultivars_engine._internals._posteriors._SVPosterior.n_kept"><span class="n">post</span><span class="o">.</span><span class="n">n_kept</span></a>
 <span class="go">(True, 'gibbs', 80)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">post</span><span class="o">.</span><span class="n">h_draws</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">post</span><span class="o">.</span><span class="n">volatility</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">((80, 150), (150,))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">post</span><span class="o">.</span><span class="n">posterior_replications</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior.posterior_replications" title="cultivars_engine._internals._posteriors._SVPosterior.posterior_replications"><span class="n">post</span><span class="o">.</span><span class="n">posterior_replications</span></a><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(5, 150)</span>
 </pre></div>
 </div>
@@ -2120,7 +2120,7 @@ and <code class="xref py py-class docutils literal notranslate"><span class="pre
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

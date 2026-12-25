@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.bayes.priors.MinnesotaPrior.cce1484c-2c0e-44c8-8d25-37b2280f582e.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.bayes.priors.MinnesotaPrior.d7c4557b-f42c-4ef0-a13d-0897c17d7823.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.bayes.priors.MinnesotaPrior';</script>
@@ -581,7 +581,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1023,7 +1023,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1959,15 +1959,15 @@ which the prior shrinks hardest, nearly vanishes:</p>
 <p>The prior’s own moments, on a context of two variables at two lags
 with residual scales one and four: own lags are dimensionless, cross
 lags carry the scale ratio, and the leading intercept row is loose:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.bayes.priors.html#module-cultivars.bayes.priors"><span class="nn">cultivars.bayes.priors</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">PriorContext</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ctx</span> <span class="o">=</span> <span class="n">PriorContext</span><span class="p">(</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.bayes.priors.html#module-cultivars.bayes.priors"><span class="nn">cultivars.bayes.priors</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">PriorContext</span></a>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">ctx</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">PriorContext</span></a><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">k_endog</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">scales</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]),</span>
 <span class="gp">... </span>    <span class="n">presample_mean</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">]),</span>
 <span class="gp">... </span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">MinnesotaPrior</span><span class="p">()</span><span class="o">.</span><span class="n">coefficient_mean</span><span class="p">(</span><span class="n">ctx</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">MinnesotaPrior</span><span class="p">()</span><span class="o">.</span><span class="n">coefficient_mean</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">ctx</span></a><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
 <span class="go">array([[1., 0.],</span>
 <span class="go">       [0., 1.]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">MinnesotaPrior</span><span class="p">()</span><span class="o">.</span><span class="n">coefficient_variance</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">MinnesotaPrior</span><span class="p">()</span><span class="o">.</span><span class="n">coefficient_variance</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._priors._PriorContext.html#cultivars_engine._internals._priors._PriorContext" title="cultivars_engine._internals._priors._PriorContext"><span class="n">ctx</span></a><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="go">array([[4.0e+02, 6.4e+03],</span>
 <span class="go">       [4.0e-02, 1.6e-01],</span>
 <span class="go">       [6.0e-04, 4.0e-02],</span>
@@ -2132,7 +2132,7 @@ lags carry the scale ratio, and the leading intercept row is loose:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

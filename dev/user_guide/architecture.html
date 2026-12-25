@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/architecture.17918fa5-5f5f-4ddd-a3d4-9d8b6d45b48f.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/architecture.af61d88c-d780-4e5b-bea9-74e5ee32aae9.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/architecture';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
@@ -577,7 +577,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1019,7 +1019,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1304,7 +1304,7 @@ bayes                     is the posterior trustworthy, which model?
 literal option sets (<code class="docutils literal notranslate"><span class="pre">Trend</span> <span class="pre">=</span> <span class="pre">"n"</span> <span class="pre">|</span> <span class="pre">"c"</span> <span class="pre">|</span> <span class="pre">"ct"</span></code> and so on), and
 <a class="reference internal" href="../api/generated/cultivars.exceptions.html#module-cultivars.exceptions" title="cultivars.exceptions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cultivars.exceptions</span></code></a> holds the error hierarchy. A third,
 <a class="reference internal" href="../api/generated/cultivars.summary.html#module-cultivars.summary" title="cultivars.summary"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cultivars.summary</span></code></a>, holds the two records every result renders
-through. <code class="xref py py-mod docutils literal notranslate"><span class="pre">cultivars_engine</span></code> contains the private numerical layers;
+through. <a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/index.html#module-cultivars_engine" title="(in cultivars-engine v0.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cultivars_engine</span></code></a> contains the private numerical layers;
 nothing in it is public API. It is a separate distribution,
 <code class="docutils literal notranslate"><span class="pre">cultivars-engine</span></code>, and each cultivars release pins one release of it
 exactly. Data access is a third distribution, <code class="docutils literal notranslate"><span class="pre">cultivars-data</span></code>,
@@ -1462,12 +1462,12 @@ construction. The message names the missing attribute, so you know
 which capability is absent rather than getting a traceback deep inside
 the computation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.html#module-cultivars.multivariate.large_dim.bayesian"><span class="nn">cultivars.multivariate.large_dim.bayesian</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a>
-<span class="kn">from</span><span class="w"> </span><span class="nn">cultivars_engine.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecificationError</span>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.html#module-cultivars_engine.exceptions"><span class="nn">cultivars_engine.exceptions</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.SpecificationError.html#cultivars_engine.exceptions.SpecificationError" title="cultivars_engine.exceptions.SpecificationError"><span class="n">SpecificationError</span></a>
 
 <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><span class="n">bvar</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><span class="n">BVAR</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.fit.html#cultivars.multivariate.large_dim.bayesian.BVAR.fit" title="cultivars.multivariate.large_dim.bayesian.BVAR.fit"><span class="n">fit</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">RecursiveSVAR</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><span class="n">bvar</span></a><span class="p">)</span>
-<span class="k">except</span> <span class="n">SpecificationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="k">except</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine.exceptions.SpecificationError.html#cultivars_engine.exceptions.SpecificationError" title="cultivars_engine.exceptions.SpecificationError"><span class="n">SpecificationError</span></a> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str"><span class="nb">str</span></a><span class="p">(</span><span class="n">error</span><span class="p">)[:</span><span class="mi">111</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -1905,7 +1905,7 @@ brief.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

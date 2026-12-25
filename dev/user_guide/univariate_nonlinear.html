@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/univariate_nonlinear.8bf5f5ae-4615-412f-a87c-be87e9e0aa9e.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/univariate_nonlinear.14692c21-8807-42d8-9bbd-e0415660cf0d.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/univariate_nonlinear';</script>
@@ -579,7 +579,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1021,7 +1021,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -2003,7 +2003,7 @@ regime cannot always be read off the feature columns:</p>
 <code class="docutils literal notranslate"><span class="pre">predict(features)</span></code> and an <code class="docutils literal notranslate"><span class="pre">n_parameters</span></code> attribute satisfies
 <a class="reference internal" href="../api/generated/cultivars.univariate.mean_function.MeanFunctionEngine.html#cultivars.univariate.mean_function.MeanFunctionEngine" title="cultivars.univariate.mean_function.MeanFunctionEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeanFunctionEngine</span></code></a>. A
 least-squares engine reproduces the linear AR and shows the contract:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.univariate.mean_function.html#module-cultivars.univariate.mean_function"><span class="nn">cultivars.univariate.mean_function</span></a><span class="w"> </span><span class="kn">import</span> <span class="n">MeanFunctionEngine</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.univariate.mean_function.html#module-cultivars.univariate.mean_function"><span class="nn">cultivars.univariate.mean_function</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._engines.MeanFunctionEngine.html#cultivars_engine._internals._engines.MeanFunctionEngine" title="cultivars_engine._internals._engines.MeanFunctionEngine"><span class="n">MeanFunctionEngine</span></a>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">LinearEngine</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
@@ -2018,7 +2018,7 @@ least-squares engine reproduces the linear AR and shows the contract:</p>
 
         <span class="k">return</span> <span class="n">Predictor</span><span class="p">()</span>
 
-<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#isinstance"><span class="nb">isinstance</span></a><span class="p">(</span><span class="n">LinearEngine</span><span class="p">(),</span> <span class="n">MeanFunctionEngine</span><span class="p">))</span>
+<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#isinstance"><span class="nb">isinstance</span></a><span class="p">(</span><span class="n">LinearEngine</span><span class="p">(),</span> <a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._engines.MeanFunctionEngine.html#cultivars_engine._internals._engines.MeanFunctionEngine" title="cultivars_engine._internals._engines.MeanFunctionEngine"><span class="n">MeanFunctionEngine</span></a><span class="p">))</span>
 <span class="n">ols</span> <span class="o">=</span> <span class="n">ARNN</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="n">LinearEngine</span><span class="p">())</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">ols</span><span class="o">.</span><span class="n">engine</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#round"><span class="nb">round</span></a><span class="p">(</span><span class="n">ols</span><span class="o">.</span><span class="n">llf</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#round"><span class="nb">round</span></a><span class="p">(</span><span class="n">AR</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">llf</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
@@ -2349,7 +2349,7 @@ comparisons.</p></li>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>

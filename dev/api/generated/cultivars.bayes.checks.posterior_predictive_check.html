@@ -85,7 +85,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.bayes.checks.posterior_predictive_check.9765b644-2513-4600-b91e-0dd85447f1e7.js"></script>
+    <script defer="defer" src="../../_static/tippy/api/generated/cultivars.bayes.checks.posterior_predictive_check.25404ffb-afab-42b1-878d-4288eefbfc60.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cultivars.bayes.checks.posterior_predictive_check';</script>
@@ -579,7 +579,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1021,7 +1021,7 @@
     <li class="nav-item">
       <a
         class="nav-link nav-internal"
-        href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
         >Engine reference</a
       >
     </li>
@@ -1837,7 +1837,7 @@ suggests.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReplicatingResult</span></code></span>) – A fitted result that can replicate its sample, that is,
+<li><p><strong>result</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._protocols.ReplicatingResult.html#cultivars_engine._core._protocols.ReplicatingResult" title="(in cultivars-engine v0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReplicatingResult</span></code></a></span>) – A fitted result that can replicate its sample, that is,
 one satisfying <code class="xref py py-class docutils literal notranslate"><span class="pre">ReplicatingResult</span></code> by
 exposing <code class="docutils literal notranslate"><span class="pre">observed</span></code> and <code class="docutils literal notranslate"><span class="pre">posterior_replications()</span></code>: the
 Bayesian VAR family
@@ -1906,8 +1906,8 @@ volatility clustering:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#range"><span class="nb">range</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">300</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="n">h</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.95</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/generated/numpy.exp.html#numpy.exp" title="numpy.exp"><span class="n">np</span><span class="o">.</span><span class="n">exp</span></a><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">post</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.html#cultivars.univariate.stochastic_volatility.SV" title="cultivars.univariate.stochastic_volatility.SV"><span class="n">SV</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="s2">"zero"</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.sample.html#cultivars.univariate.stochastic_volatility.SV.sample" title="cultivars.univariate.stochastic_volatility.SV.sample"><span class="n">sample</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">n_burn</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">check</span> <span class="o">=</span> <span class="n">posterior_predictive_check</span><span class="p">(</span><span class="n">post</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">"sd"</span><span class="p">,</span> <span class="s2">"arch1"</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior" title="cultivars_engine._internals._posteriors._SVPosterior"><span class="n">post</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.html#cultivars.univariate.stochastic_volatility.SV" title="cultivars.univariate.stochastic_volatility.SV"><span class="n">SV</span></a><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="s2">"zero"</span><span class="p">)</span><span class="o">.</span><a class="sphinx-codeautolink-a" href="../../api/generated/cultivars.univariate.stochastic_volatility.SV.sample.html#cultivars.univariate.stochastic_volatility.SV.sample" title="cultivars.univariate.stochastic_volatility.SV.sample"><span class="n">sample</span></a><span class="p">(</span><span class="n">n_draws</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">n_burn</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">check</span> <span class="o">=</span> <span class="n">posterior_predictive_check</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._posteriors._SVPosterior.html#cultivars_engine._internals._posteriors._SVPosterior" title="cultivars_engine._internals._posteriors._SVPosterior"><span class="n">post</span></a><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">"sd"</span><span class="p">,</span> <span class="s2">"arch1"</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">check</span><span class="o">.</span><span class="n">statistics</span><span class="p">,</span> <span class="n">check</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">check</span><span class="o">.</span><span class="n">kind</span>
 <span class="go">(('sd', 'arch1'), ('y',), 'posterior')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">check</span><span class="o">.</span><span class="n">n_replications</span><span class="p">,</span> <span class="n">check</span><span class="o">.</span><span class="n">nobs</span>
@@ -2031,7 +2031,7 @@ volatility clustering:</p>
           The numerical core and internal layers the public surface is built on,
           for contributors and the curious.
         </p>
-        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/0.0.7/"
+        <a class="cv-footer__cta" href="https://nikhilxsunder.github.io/cultivars-engine/stable/"
           >View the engine<span aria-hidden="true">&nbsp;&rsaquo;</span></a
         >
       </div>
