@@ -7,9 +7,11 @@ from __future__ import annotations
 
 import importlib
 import inspect
+import json
 import os
 import sys
 import tomllib
+import urllib.request
 from importlib.metadata import version as _distribution_version
 from pathlib import Path
 from types import FunctionType, MethodType, ModuleType
@@ -167,17 +169,74 @@ napoleon_custom_sections: list[tuple[str, str]] = [
 
 # -- intersphinx -------------------------------------------------------------
 # The engine reference is built and published from the cultivars-engine
-# repository, one directory per release. This site links to the directory of
-# the release that is installed while it builds, which is the release that
-# pyproject.toml pins: the header link and the cross-references into the engine
-# then describe the code this version of cultivars actually runs on, and keep
-# doing so when an older tag is rebuilt. That release's reference has to be
-# published before this site is built, or the link and the inventory are
-# missing. DOCS_ENGINE_URL overrides the address, for a preview or for a build
-# against an engine release that has no published reference yet.
-_ENGINE_DOCS_URL: str = os.environ.get(
-    "DOCS_ENGINE_URL",
-    f"https://nikhilxsunder.github.io/cultivars-engine/{_distribution_version('cultivars-engine')}/",
+# repository, in the layout this site uses: ``stable/`` is the latest engine
+# release, ``<release>/`` an earlier one, and ``switcher.json`` at the root says
+# which is which. This site links to the reference of the engine release that
+# is installed while it builds, which is the release pyproject.toml pins, so
+# the header link and the cross-references into the engine describe the code
+# this version of cultivars runs on. While that release is the latest one its
+# reference is ``stable/``; once a newer engine supersedes it, it is the
+# numbered directory. DOCS_ENGINE_URL overrides the address, for a preview or
+# for a build against an engine whose reference is not published yet.
+_ENGINE_SITE_URL: str = "https://nikhilxsunder.github.io/cultivars-engine/"
+
+
+def _engine_docs_url(site: str, release: str, *, timeout: float = 10.0) -> str:
+    """Return the address of the engine reference for one engine release.
+
+    The engine site's ``switcher.json`` lists a numbered release under its own
+    number and names its ``stable`` entry after the release ``stable/`` holds,
+    as ``"<release> (stable)"``. A release found under its number resolves to
+    its directory, the release ``stable`` is named after resolves to
+    ``stable/``, and anything else falls back to ``stable/`` with a warning:
+    a release with no published reference, or a site that cannot be read.
+    Only directory names decided here go into the address; nothing from the
+    downloaded file is copied into a page.
+
+    Args:
+        site: Root of the engine documentation site, with a trailing slash.
+        release: The engine release to link, without a ``v`` prefix.
+        timeout: Seconds to wait for ``switcher.json``.
+
+    Returns:
+        The address of that release's reference, with a trailing slash.
+    """
+    logger = sphinx_logging.getLogger(__name__)
+    stable = site + "stable/"
+    try:
+        with urllib.request.urlopen(site + "switcher.json", timeout=timeout) as response:
+            rows = json.load(response)
+    except (OSError, ValueError) as error:
+        logger.warning(
+            "could not read %sswitcher.json (%s); linking the engine reference to %s",
+            site,
+            error,
+            stable,
+            type="cultivars",
+            subtype="engine_docs",
+        )
+        return stable
+    entries = [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+    if any(row.get("version") == release for row in entries):
+        return f"{site}{release}/"
+    if any(
+        row.get("version") == "stable" and row.get("name") == f"{release} (stable)"
+        for row in entries
+    ):
+        return stable
+    logger.warning(
+        "cultivars-engine %s has no published reference on %s; linking to %s",
+        release,
+        site,
+        stable,
+        type="cultivars",
+        subtype="engine_docs",
+    )
+    return stable
+
+
+_ENGINE_DOCS_URL: str = os.environ.get("DOCS_ENGINE_URL") or _engine_docs_url(
+    _ENGINE_SITE_URL, _distribution_version("cultivars-engine")
 )
 if not _ENGINE_DOCS_URL.endswith("/"):
     _ENGINE_DOCS_URL += "/"
