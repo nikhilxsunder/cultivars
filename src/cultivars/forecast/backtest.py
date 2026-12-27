@@ -247,7 +247,7 @@ class BacktestResult(_SummaryMixin):
     names: tuple[str, ...]
     """Series labels, in column order; ``"y1"``, ``"y2"``, ... unless the sample carried names."""
     horizons: int
-    """Longest horizon :math:`H`; every horizon ``1 .. H`` has a slab in the arrays."""
+    """Longest horizon :math:`H`; every horizon from 1 to :math:`H` has a slab in the arrays."""
     origins: npt.NDArray[np.intp] = field(repr=False)
     """``(T,)`` observations available at each origin, ascending, ``step`` apart.
 

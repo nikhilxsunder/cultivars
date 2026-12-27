@@ -686,7 +686,7 @@ def exact_local_whittle(
           question this estimator refines.
         * :class:`~cultivars.univariate.fractional_integration.ARFIMA` --
           the parametric alternative once :math:`d` is in the
-            stationary range.
+          stationary range.
 
     References:
         Shimotsu, K., & Phillips, P. C. B. (2005). Exact local Whittle

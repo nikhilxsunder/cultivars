@@ -1252,7 +1252,7 @@ class VECMXResult(VECMResult):
     """The ``(nobs, k_x)`` weakly exogenous integrated regressors, in levels."""
 
     exog_names: tuple[str, ...]
-    """Labels of the exogenous block, ``x1 ... xk`` unless given."""
+    """Labels of the exogenous block, ``x1`` to ``xk`` unless given."""
 
     impact: npt.NDArray[np.float64]
     r"""The ``(k_y, k_x)`` coefficients :math:`\Lambda_0` on the current exogenous differences.

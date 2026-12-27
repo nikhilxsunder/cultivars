@@ -41,8 +41,8 @@ error the package raises. And it moves out on a schedule: once its
 replication fixture lands and its surface has held for two minor
 releases, it is promoted to its permanent subpackage under a stable
 name; four minor releases without promotion and it is removed. The
-:doc:`roadmap <project/roadmap>` lists what is here, what is next, and
-when each entry was admitted.
+:github:`roadmap <blob/main/ROADMAP.md>` lists what is here, what is next,
+and when each entry was admitted.
 
 What is relaxed is the dependency contract, not the design. The stable
 packages run on numpy and scipy alone; a model here may be estimated by

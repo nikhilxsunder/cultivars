@@ -259,7 +259,7 @@ class FAVARResult(_SummaryMixin):
     observed: npt.NDArray[np.float64] = field(repr=False)
     """The observed block as supplied, ``(nobs, m)``. Kept out of the repr."""
     factors: VARResult = field(repr=False)
-    """The fitted VAR on ``[F, Y]``, variables ``f1 ... fr`` then the observed names."""
+    """The fitted VAR on ``[F, Y]``, variables ``f1`` to ``fr`` then the observed names."""
     loadings: npt.NDArray[np.float64] = field(repr=False)
     """``(n_series, r + m)`` observation-equation coefficients. Kept out of the repr."""
     scores: npt.NDArray[np.float64] = field(repr=False)

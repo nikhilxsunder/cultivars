@@ -517,7 +517,7 @@ class BDSTest(_HypothesisTest):
     nobs: int
     """Observations the correlation integrals were computed on."""
     companions: tuple[BDSTest, ...] = field(default=(), repr=False)
-    """The records at dimensions ``2 .. m - 1``, ascending, each with the same radius.
+    """The records at dimensions 2 to ``m - 1``, ascending, each with the same radius.
 
     Empty when ``dimension`` is ``2`` and on the companions themselves.
     Kept out of the repr.

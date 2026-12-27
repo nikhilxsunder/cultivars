@@ -197,18 +197,18 @@ def rhat(*chains: npt.ArrayLike) -> float | npt.NDArray[np.float64]:
         chain is a reason to run longer or add a second seed, not a verdict.
 
     See Also:
-        :func:`ess_bulk`: The companion size statistic on the same
-            rank-normalized split chains.
-        :func:`convergence`: The full report, which applies the threshold.
+        * :func:`ess_bulk` -- the companion size statistic on the same
+          rank-normalized split chains.
+        * :func:`convergence` -- the full report, which applies the threshold.
 
     References:
-        Gelman, A., & Rubin, D. B. (1992). Inference from iterative
-            simulation using multiple sequences. *Statistical Science*,
-            7(4), 457-472.
-        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner,
-            P.-C. (2021). Rank-normalization, folding, and localization: An
-            improved :math:`\widehat{R}` for assessing convergence of MCMC.
-            *Bayesian Analysis*, 16(2), 667-718.
+        Gelman, A., & Rubin, D. B. (1992). Inference from iterative simulation
+        using multiple sequences. *Statistical Science*, 7(4), 457-472.
+
+        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner, P.-C.
+        (2021). Rank-normalization, folding, and localization: An improved
+        :math:`\widehat{R}` for assessing convergence of MCMC. *Bayesian
+        Analysis*, 16(2), 667-718.
 
     Example:
         Two runs that target the same distribution agree:
@@ -282,18 +282,19 @@ def ess_bulk(*chains: npt.ArrayLike) -> float | npt.NDArray[np.float64]:
         ``min_ess`` times the number of chains.
 
     See Also:
-        :func:`ess_tail`: The same estimator on quantile indicators, for
-            interval endpoints.
-        :func:`mcse`: The standard error that the untransformed version of
-            this size implies for the posterior mean.
+        * :func:`ess_tail` -- the same estimator on quantile indicators, for
+          interval endpoints.
+        * :func:`mcse` -- the standard error that the untransformed version of
+          this size implies for the posterior mean.
 
     References:
-        Geyer, C. J. (1992). Practical Markov chain Monte Carlo.
-            *Statistical Science*, 7(4), 473-483.
-        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner,
-            P.-C. (2021). Rank-normalization, folding, and localization: An
-            improved :math:`\widehat{R}` for assessing convergence of MCMC.
-            *Bayesian Analysis*, 16(2), 667-718.
+        Geyer, C. J. (1992). Practical Markov chain Monte Carlo. *Statistical
+        Science*, 7(4), 473-483.
+
+        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner, P.-C.
+        (2021). Rank-normalization, folding, and localization: An improved
+        :math:`\widehat{R}` for assessing convergence of MCMC. *Bayesian
+        Analysis*, 16(2), 667-718.
 
     Example:
         Independent draws have an effective size close to their count:
@@ -350,13 +351,13 @@ def ess_tail(*chains: npt.ArrayLike) -> float | npt.NDArray[np.float64]:
         NumericalError: If any draw is not finite.
 
     See Also:
-        :func:`ess_bulk`: The size for means and medians.
+        * :func:`ess_bulk` -- the size for means and medians.
 
     References:
-        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner,
-            P.-C. (2021). Rank-normalization, folding, and localization: An
-            improved :math:`\widehat{R}` for assessing convergence of MCMC.
-            *Bayesian Analysis*, 16(2), 667-718.
+        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner, P.-C.
+        (2021). Rank-normalization, folding, and localization: An improved
+        :math:`\widehat{R}` for assessing convergence of MCMC. *Bayesian
+        Analysis*, 16(2), 667-718.
 
     Example:
         >>> import numpy as np
@@ -405,14 +406,14 @@ def mcse(*chains: npt.ArrayLike) -> float | npt.NDArray[np.float64]:
         mean to digits the posterior does not support.
 
     See Also:
-        :func:`ess_bulk`: The rank-normalized size, which is the one to
-            read for a convergence verdict.
+        * :func:`ess_bulk` -- the rank-normalized size, which is the one to
+          read for a convergence verdict.
 
     References:
-        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner,
-            P.-C. (2021). Rank-normalization, folding, and localization: An
-            improved :math:`\widehat{R}` for assessing convergence of MCMC.
-            *Bayesian Analysis*, 16(2), 667-718.
+        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner, P.-C.
+        (2021). Rank-normalization, folding, and localization: An improved
+        :math:`\widehat{R}` for assessing convergence of MCMC. *Bayesian
+        Analysis*, 16(2), 667-718.
 
     Example:
         Ten thousand independent standard normal draws pin the mean to
@@ -482,10 +483,10 @@ def geweke(
         reports it for reading and leaves it out of the verdict.
 
     References:
-        Geweke, J. (1992). Evaluating the accuracy of sampling-based
-            approaches to the calculation of posterior moments. In J. M.
-            Bernardo, J. O. Berger, A. P. Dawid, & A. F. M. Smith (Eds.),
-            *Bayesian Statistics 4* (pp. 169-193). Oxford University Press.
+        Geweke, J. (1992). Evaluating the accuracy of sampling-based approaches
+        to the calculation of posterior moments. In J. M. Bernardo, J. O.
+        Berger, A. P. Dawid, & A. F. M. Smith (Eds.), *Bayesian Statistics 4*
+        (pp. 169-193). Oxford University Press.
 
     Example:
         One score per chain:
@@ -577,13 +578,13 @@ def convergence(
         NumericalError: If any draw is not finite.
 
     See Also:
-        :class:`ConvergenceTest`: The record and its summary.
+        * :class:`ConvergenceTest` -- the record and its summary.
 
     References:
-        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner,
-            P.-C. (2021). Rank-normalization, folding, and localization: An
-            improved :math:`\widehat{R}` for assessing convergence of MCMC.
-            *Bayesian Analysis*, 16(2), 667-718.
+        Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., & Bürkner, P.-C.
+        (2021). Rank-normalization, folding, and localization: An improved
+        :math:`\widehat{R}` for assessing convergence of MCMC. *Bayesian
+        Analysis*, 16(2), 667-718.
 
     Example:
         Three quantities drawn jointly from one run:

@@ -250,7 +250,7 @@ class DFMResult(_SummaryMixin):
     series_names: tuple[str, ...]
     """One label per series, in column order."""
     factors: VARResult = field(repr=False)
-    """The fitted VAR on the factor scores, variables ``f1 ... fr``. Kept out of the repr."""
+    """The fitted VAR on the factor scores, variables ``f1`` to ``fr``. Kept out of the repr."""
     loadings: npt.NDArray[np.float64] = field(repr=False)
     """``(n_series, r)`` orthonormal loadings on the standardized panel. Kept out of the repr."""
     means: npt.NDArray[np.float64] = field(repr=False)

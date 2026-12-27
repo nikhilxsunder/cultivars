@@ -30,7 +30,18 @@ sys.path.insert(0, str(_ROOT / "src"))
 with open(_ROOT / "pyproject.toml", "rb") as _f:
     _META = tomllib.load(_f)["project"]
 
+import cultivars  # noqa: E402
 from cultivars.__about__ import __version__  # noqa: E402
+
+# cultivars binds three engine modules under its own name (``cultivars.exceptions``,
+# ``cultivars.summary``, ``cultivars.typing``) without making them submodules, so
+# the attribute exists and ``import cultivars.exceptions`` fails. autosummary and
+# autodoc import by dotted path; without an entry here they fall back to the last
+# component, look for a top-level ``exceptions``, ``summary`` or ``typing``, and
+# the three pages come out with no members.
+for _bound in ("exceptions", "summary", "typing"):
+    sys.modules.setdefault(f"cultivars.{_bound}", getattr(cultivars, _bound))
+del _bound
 
 project: str = "cultivars"
 copyright: str = "2026, Nikhil Sunder and John Bernardin"
@@ -96,6 +107,12 @@ suppress_warnings: list[str] = [
     # Unpicklable config values disable the environment cache but not the
     # build; every value below is picklable, this is insurance.
     "config.cache",
+    # A doctest block that shows a traceback cannot be matched to its HTML;
+    # the block renders, it only carries no links.
+    "codeautolink.match_block",
+    # sphinx-gallery links the names in an example itself, so codeautolink
+    # does not find them where it expects to.
+    "codeautolink.match_name",
 ]
 
 # sphinx -b doctest runs only explicit .. testcode:: / .. doctest:: blocks.
@@ -490,7 +507,8 @@ sphinx_gallery_conf: dict[str, object] = {
     "examples_dirs": [str(_ROOT / "examples")],  # needs examples/GALLERY_HEADER.rst
     "gallery_dirs": ["auto_examples"],  # relative to docs/source
     "filename_pattern": r"/plot_\d{2}_\w+\.py$",  # plot_NN_name.py only; rejects "name 2.py"
-    "ignore_pattern": r"/_",
+    # Matched against the bare file name, so a leading "/" never matches.
+    "ignore_pattern": r"(^|/)_",
     "within_subsection_order": "ExampleTitleSortKey",
     "doc_module": ("cultivars",),
     "reference_url": {"cultivars": None},  # None = link into this build
