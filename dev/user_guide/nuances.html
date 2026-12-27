@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=5d43f811"></script>
+    <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,7 +87,7 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/nuances.fc7cf31d-4a19-452a-8f3b-c91e148ee453.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/nuances.62eaa7a6-b725-48f4-8f08-3541b29907be.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/nuances';</script>
@@ -125,13 +125,13 @@
         "@type": "SoftwareSourceCode",
         "@id": "https://github.com/nikhilxsunder/cultivars#software",
         "name": "cultivars",
-        "alternateName": "cultivars 1.0.0a10",
+        "alternateName": "cultivars 1.0.0a11",
         "description": "Research-grade time series econometrics for Python: ARIMA to state space, VAR to structural identification, Bayesian and spectral methods, on numpy and scipy alone.",
         "codeRepository": "https://github.com/nikhilxsunder/cultivars",
         "url": "https://nikhilxsunder.github.io/cultivars/",
         "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python"},
         "runtimePlatform": "Python 3.12+",
-        "version": "1.0.0a10",
+        "version": "1.0.0a11",
         "license": "https://opensource.org/license/mit",
         "isAccessibleForFree": true,
         "applicationCategory": "Econometrics",
@@ -153,7 +153,7 @@
           "name": "cultivars",
           "operatingSystem": "Linux, macOS, Windows",
           "applicationCategory": "DeveloperApplication",
-          "softwareVersion": "1.0.0a10",
+          "softwareVersion": "1.0.0a11",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
         }
       },
@@ -205,7 +205,7 @@
           {"@id": "https://nikhilxsunder.github.io/cultivars/#author-jbbernardin"}
         ],
         "license": "https://opensource.org/license/mit",
-        "version": "1.0.0a10",
+        "version": "1.0.0a11",
         "dateModified": "2026-11-24",
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -1303,7 +1303,7 @@ the original positions. Drop the first <code class="docutils literal notranslate
 attaching them. See <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a>.</p>
 <p><strong>Comparisons need a common sample.</strong> <code class="docutils literal notranslate"><span class="pre">compare</span></code> and
 <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test</span></code> raise
-<code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code> when two results have
+<a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> when two results have
 different <code class="docutils literal notranslate"><span class="pre">nobs</span></code>, as a VAR(1) and a VAR(2) on the same data do. Trim
 the data so both effective samples coincide. See <a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics and specification testing</span></a>.</p>
 <p><strong>Missing values are refused, not dropped.</strong> Only the state-space
@@ -1393,10 +1393,10 @@ attempt budget runs out with some but not all draws accepted, the result
 holds fewer draws and no warning is raised. Check <code class="docutils literal notranslate"><span class="pre">n_accepted</span></code> and
 <code class="docutils literal notranslate"><span class="pre">acceptance_rate</span></code> on the result. When no draw is
 accepted the sampler raises
-<code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code>. The remedies are to
+<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>. The remedies are to
 shorten the horizons, loosen a sign or raise <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code>.
 <code class="docutils literal notranslate"><span class="pre">SetIdentifiedSVAR</span></code> signals an empty set with
-<code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code> instead.</p>
+<a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a> instead.</p>
 <p><strong>Narrative events are indexed on the effective sample.</strong> Subtract the
 VAR order from the raw position of the event date. See
 <a class="reference internal" href="structural_identification.html"><span class="doc">Structural identification</span></a>.</p>
@@ -1697,7 +1697,7 @@ report anything not listed here.</p></li>
           </p>
           <pre
             class="cv-footer__code"
-          ><code>pip install --pre cultivars==1.0.0a10</code></pre>
+          ><code>pip install --pre cultivars==1.0.0a11</code></pre>
         </div>
 
         <nav class="cv-footer__links" aria-label="Resources">
@@ -1796,7 +1796,7 @@ report anything not listed here.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a10 &middot; updated 2026-11-24 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-11-24 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
