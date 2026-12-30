@@ -86,7 +86,7 @@ bandwidth, evaluates the curves and their sandwich standard errors, and
 packs a ``_VectorFunctionalFit``. :class:`FunctionalCoefficientVARResult`
 takes its summary from ``_SummaryMixin`` and builds the state-frozen
 companion for ``irf`` and ``stability_curve`` through
-:func:`~cultivars_engine._core.companion_matrix`. The two-system and two-anchor
+:func:`~cultivars_engine._core._matrices._companion_matrix`. The two-system and two-anchor
 members of the family are :mod:`~cultivars.multivariate.nonlinear.threshold`
 and :mod:`~cultivars.multivariate.nonlinear.smooth_transition`; the
 model whose coefficients drift in time rather than in a state is
@@ -278,11 +278,11 @@ class FunctionalCoefficientVARResult(_SummaryMixin):
     order: int
     """The autoregressive order ``p``, at least one."""
     trend: str
-    """The deterministic specification: ``"n"``, ``"c"`` or ``"ct"``."""
+    """The deterministic specification, ``"n"``, ``"c"`` or ``"ct"``."""
     delay: int
     """Delay ``d`` of the state: ``z_t = s_{t-d}``."""
     state_name: str
-    """The state's label: a name from ``names``, or ``"external"``."""
+    """The state's label, a name from ``names``, or ``"external"``."""
     state_values: npt.NDArray[np.float64] = field(repr=False)
     """``(nobs,)`` delayed state ``z_t``, aligned with ``resid``. Kept out of the repr."""
     transition_series: npt.NDArray[np.float64] = field(repr=False)

@@ -395,12 +395,14 @@ class VARMAResult(
         """Eigenvalue verdict for the moving-average companion matrix.
 
         Returns:
-            The :class:`_StabilityAssessment`; the moving-average polynomial is
-            invertible exactly when every root lies inside the unit circle.
-            Invertibility is what makes the innovations recoverable from the
-            observed history, so a non-invertible estimate means the residuals
-            -- and everything computed from them -- identify a different,
-            observationally equivalent representation.
+            The
+            :class:`~cultivars_engine._internals._assessments._StabilityAssessment`;
+            the moving-average polynomial is invertible exactly when every root
+            lies inside the unit circle. Invertibility is what makes the
+            innovations recoverable from the observed history, so a
+            non-invertible estimate means the residuals -- and everything
+            computed from them -- identify a different, observationally
+            equivalent representation.
 
         Example:
             >>> import numpy as np
@@ -527,7 +529,7 @@ class VARMAResult(
         refinement explained and an unstable system flagged first.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.VARMAResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -611,7 +613,7 @@ class VARMA(_VectorAutoRegressionModel[VARMAResult]):
         _ma_order: Moving-average order ``q``.
 
     See Also:
-        * :class:`VARMAResult` -- the record ``fit()`` returns.
+        * :class:`VARMAResult` -- the record :meth:`~.VARMA.fit` returns.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`
           -- the ``q = 0`` model, one pass instead of three.
         * :class:`~cultivars.univariate.box_jenkins.ARMA` -- the scalar counterpart,

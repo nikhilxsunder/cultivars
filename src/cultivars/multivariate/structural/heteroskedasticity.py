@@ -61,7 +61,7 @@ Layout. :class:`HeteroskedasticSVAR` is an ``_IdentificationModel`` from
 in ``_core``, the first regime's factor comes from ``_lower_cholesky`` in
 ``_core``, the multi-regime refinement minimizes the shared
 ``_CoDiagonalObjective`` from ``_internals`` with ``_solve``, and the
-rotation is packaged into ``SVARResult`` from
+rotation is packaged into :class:`.SVARResult` from
 :mod:`~cultivars.multivariate.structural.zero_restrictions` with
 ``scheme="heteroskedasticity"``. The same idea with the variance path
 estimated rather than declared is

@@ -238,7 +238,7 @@ Three records are *not* hypothesis tests and have no ``reject``:
 :class:`~cultivars.diagnostics.breaks.MultipleBreakTest` (a selection
 over break counts, with ``summary()``),
 :class:`~cultivars.diagnostics.cointegration.JohansenRankTest` (two
-sequences, read with ``selected_rank()`` and rendered with
+sequences, read with :meth:`~cultivars.diagnostics.cointegration.JohansenRankTest.selected_rank` and rendered with
 ``to_table()``) and the deterministic
 :class:`~cultivars.diagnostics.stability.StabilityAssessment`.
 
@@ -596,7 +596,7 @@ companions locate any instability:
      - Meaning
    * - ``period``
      - required
-     - even, at least 2; odd periods raise ``SpecificationError``
+     - even, at least 2; odd periods raise :class:`~cultivars.exceptions.SpecificationError`
    * - ``trend``
      - ``"c"``
      - ``"n"``, ``"c"``, ``"ct"``
@@ -1111,7 +1111,7 @@ yourself:
    a likelihood-ratio test requires a common sample; got 249 and 248 observations.
    LikelihoodRatioTest(statistic=2.0384, df=4, pvalue=0.7287)
 
-Univariate results (``ARResult``, ``ARMAResult``, ``GARCHResult``) carry
+Univariate results (:class:`~cultivars.univariate.autoregression.ARResult`, :class:`~cultivars.univariate.box_jenkins.ARMAResult`, :class:`~cultivars.univariate.conditional_variance.GARCHResult`) carry
 no residual tests of their own: no Ljung-Box, no Jarque-Bera, no ARCH
 LM. The tools at hand are the ``stability``/``invertibility``
 properties and :func:`~cultivars.diagnostics.nonlinearity.bds` on

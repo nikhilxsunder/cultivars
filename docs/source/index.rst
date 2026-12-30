@@ -324,7 +324,7 @@ How the library is designed
    .. grid-item-card:: One pattern
 
       A model is a validated specification; ``fit()``, ``identify()``,
-      ``filter()``, ``compute()`` or ``date()`` returns a frozen result.
+      ``filter()``, ``compute()`` or :meth:`~cultivars.spectral.cycles.TurningPoints.date` returns a frozen result.
       Results carry integer positions and leave your index alone; inputs
       are anything :func:`numpy.asarray` accepts.
 

@@ -66,7 +66,7 @@ Layout. :class:`NonGaussianSVAR` is an ``_IdentificationModel`` from
 ``_internals``; it whitens through ``_lower_cholesky`` in ``_core``, builds
 the slices with ``_cumulant_slices`` in ``_core``, and minimizes the shared
 ``_CoDiagonalObjective`` from ``_internals`` with ``_solve``, then packages
-the rotation into ``SVARResult`` from
+the rotation into :class:`~cultivars.multivariate.structural.zero_restrictions.SVARResult` from
 :mod:`~cultivars.multivariate.structural.zero_restrictions` with
 ``scheme="non-Gaussian"``. The second-moment route to the same kind of
 statistical identification is
@@ -159,7 +159,7 @@ class NonGaussianSVAR(_IdentificationModel[SVARResult]):
         scheme imposes -- it rules out, for instance, common volatility
         across shocks, which makes the shocks dependent through their second
         moments even when uncorrelated -- and the at-most-one-Gaussian
-        condition is what the ``Identification`` diagnostic checks. As with
+        condition is what the :class:`~cultivars.typing.Identification` diagnostic checks. As with
         heteroskedasticity, the data identify and the user labels: the
         default names are ``shock1 ... shockk`` on purpose, and an economic
         name for a column is a claim argued from outside the model.

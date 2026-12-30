@@ -32,13 +32,13 @@ from fitted values to the regime a date "is in", is an expectation under
 that posterior rather than a fact about the data, and the results say so.
 
 One module, :mod:`~cultivars.multivariate.regime_switching.markov_switching`,
-holds three models. ``MarkovSwitchingVAR`` lets the intercepts, the lag
+holds three models. :class:`.MarkovSwitchingVAR` lets the intercepts, the lag
 coefficients and the innovation covariance of a VAR switch in any
 combination, estimated by EM on the Hamilton filter and Kim smoother with
 multi-start screening, and exposes each regime as a closed linear system.
-``MarkovSwitchingSVAR`` applies one identifying declaration to every one of
+:class:`.MarkovSwitchingSVAR` applies one identifying declaration to every one of
 those systems and packages the per-regime structural answers.
-``MarkovSwitchingDFM`` is the Kim-Nelson coincident index: one factor whose
+:class:`.MarkovSwitchingDFM` is the Kim-Nelson coincident index: one factor whose
 intercept switches, estimated through the continuous-state Kim filter, with
 the smoothed low-state probability as the business-cycle chronology. The
 scalar family on the same filter is

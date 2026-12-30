@@ -243,7 +243,7 @@ class LinearityTest(_HypothesisTest):
         here in its light.
 
     See Also:
-        * :func:`terasvirta`, :func:`tsay`, :func:`reset`,
+        * :func:`terasvirta`, :func:`tsay`, :func:`ramsey_reset`,
           :func:`hansen_threshold` -- the four producers.
         * :class:`BDSTest` -- the independence test that catches any
           dependence, linear or not.
@@ -286,12 +286,12 @@ class LinearityTest(_HypothesisTest):
     """
 
     name: str
-    """The test: ``"Teräsvirta"``, ``"Tsay"``, ``"RESET"``, ``"Hansen sup-F"``, or a step name.
+    """The test, ``"Teräsvirta"``, ``"Tsay"``, ``"RESET"``, ``"Hansen sup-F"``, or a step name.
 
     An escalation-step companion is named ``"H04"``, ``"H03"``, or ``"H02"``.
     """
     pvalue: float
-    """Upper-tail p-value: from the ``F`` reference, or simulated for Hansen."""
+    """Upper-tail p-value, from the ``F`` reference or simulated for Hansen."""
     df: tuple[int, int] | None
     """``(numerator, denominator)`` degrees of freedom of the ``F`` reference, or ``None``.
 
@@ -370,7 +370,7 @@ class LinearityTest(_HypothesisTest):
         values and Teräsvirta's model-selection reading.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``str()``
+            The :class:`~cultivars.summary.SummaryTable` that ``str()``
             and the notebook renderer display.
 
         Example:
@@ -545,7 +545,7 @@ class BDSTest(_HypothesisTest):
         below 500 observations, the size warning.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``str()``
+            The :class:`~cultivars.summary.SummaryTable` that ``str()``
             and the notebook renderer display.
 
         Example:

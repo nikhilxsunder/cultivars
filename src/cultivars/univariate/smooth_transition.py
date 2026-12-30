@@ -80,7 +80,7 @@ threshold lies outside the sample range of the transition variable, or
 that leaves either regime fewer effective observations than
 coefficients plus one, scores a penalty, so the fitted threshold is
 always inside that range. The packed ``_SmoothTransitionFit`` is assembled by
-:meth:`STARResult._from_fit`; the result extends
+``STARResult._from_fit``; the result extends
 ``_ObservedRegimeResult``, which supplies the per-regime stability
 verdicts, the refusal of the likelihood-ratio test and ``simulate``
 through ``_simulate_two_regime``, and emits its mean as a
@@ -416,13 +416,13 @@ class STARResult(_ObservedRegimeResult):
         """Whether the fitted transition is so fast it is a hard threshold.
 
         A large ``gamma`` drives the logistic weight to an indicator, at which
-        point the smooth model is a :class:`SETAR` with two extra parameters
+        point the smooth model is a :class:`.SETAR` with two extra parameters
         and a flat likelihood in ``gamma``. Reported so the flatness is visible
         rather than mistaken for a converged estimate.
 
         Example:
             A hard switch fitted as a smooth one lands at an enormous
-            ``gamma`` and the same threshold as :class:`SETAR`:
+            ``gamma`` and the same threshold as :class:`~cultivars.univariate.threshold.SETAR`:
 
             >>> import numpy as np
             >>> from cultivars.univariate.threshold import SETAR
@@ -548,7 +548,7 @@ class STARResult(_ObservedRegimeResult):
         specifications but do not test for nonlinearity.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> import numpy as np

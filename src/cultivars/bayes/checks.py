@@ -64,12 +64,12 @@ and replications of any provenance, and is the whole comparison;
 :func:`posterior_predictive_check` and :func:`prior_predictive_check` are
 that function preceded by the simulation and the labelling. The
 simulation belongs to the models: a result that can replicate its sample
-satisfies :class:`~cultivars_engine._core.ReplicatingResult` by exposing
+satisfies :class:`~cultivars_engine._core._protocols.ReplicatingResult` by exposing
 ``observed`` and ``posterior_replications()`` -- the conjugate, Gibbs,
 Student-t, and stochastic-volatility BVARs through
-:class:`~cultivars_engine._internals._ReplicationMixin`, and the
+:class:`~cultivars_engine._internals._mixins._ReplicationMixin`, and the
 stochastic-volatility posterior on its own -- and a model that can draw
-from its prior satisfies :class:`~cultivars_engine._core.ReplicatingModel` by
+from its prior satisfies :class:`~cultivars_engine._core._protocols.ReplicatingModel` by
 exposing ``prior_replications()``: the conjugate and Student-t BVARs with
 any dummy observations folded into the prior, the Gibbs BVAR under a
 static prior without dummies, and the stochastic-volatility model with
@@ -304,7 +304,7 @@ class PredictiveCheckTest:
     """
 
     statistics: tuple[str, ...]
-    """Names of the discrepancy statistics, one per row of :attr:`observed`.
+    """Names of the discrepancy statistics, one per row of :attr:`~.PredictiveCheckTest.observed`.
 
     Drawn from ``mean``, ``sd``, ``min``, ``max``, ``skewness``,
     ``kurtosis`` (excess), ``acf1`` (lag-one autocorrelation), and
@@ -316,7 +316,7 @@ class PredictiveCheckTest:
     """
 
     names: tuple[str, ...]
-    """Variable labels, one per column of :attr:`observed`, in column order.
+    """Variable labels, one per column of :attr:`~.PredictiveCheckTest.observed`, in column order.
 
     Taken from the replicating result when it carries names, else
     ``y1 ... yk``, or ``y`` for a single series. These are the keys
@@ -347,7 +347,7 @@ class PredictiveCheckTest:
     """
 
     n_replications: int
-    r"""Replicated data sets :math:`R`, the leading axis of :attr:`replicated`.
+    r"""Replicated data sets :math:`R`, the leading axis of ``replicated``.
 
     Also the resolution of every tail probability, :math:`1 / R`. For a
     posterior check it is at most the number of retained draws, one
@@ -608,7 +608,7 @@ class PredictiveCheckTest:
             level: The tail size on each side that marks a row.
 
         Returns:
-            The :class:`~cultivars_engine._core._SummaryTable`, titled
+            The :class:`~cultivars.summary.SummaryTable`, titled
             ``"{Kind} predictive check: {source}"``; ``print`` it, display
             it in a notebook, or call its ``to_pandas()``.
 
@@ -884,7 +884,7 @@ def posterior_predictive_check(
 
     Args:
         result: A fitted result that can replicate its sample, that is,
-            one satisfying :class:`~cultivars_engine._core.ReplicatingResult` by
+            one satisfying :class:`~cultivars_engine._core._protocols.ReplicatingResult` by
             exposing ``observed`` and ``posterior_replications()``: the
             Bayesian VAR family
             (:class:`~cultivars.multivariate.large_dim.bayesian.BVAR`,
@@ -1015,7 +1015,7 @@ def prior_predictive_check(
 
     Args:
         model: An unfitted model that can draw from its prior, that is,
-            one satisfying :class:`~cultivars_engine._core.ReplicatingModel` by
+            one satisfying :class:`~cultivars_engine._core._protocols.ReplicatingModel` by
             exposing ``observed`` and ``prior_replications()``:
             :class:`~cultivars.multivariate.large_dim.bayesian.BVAR`,
             :class:`~cultivars.multivariate.large_dim.student.StudentBVAR`,

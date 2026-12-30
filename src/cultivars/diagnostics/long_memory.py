@@ -202,7 +202,7 @@ class LongMemoryEstimate(_HypothesisTest):
         * :func:`~cultivars.diagnostics.unit_roots.adf` -- the integer
           alternative, which cannot tell :math:`d = 1` from
           :math:`d = 0.7`.
-        * :class:`~cultivars.univariate.fractional.ARFIMA` -- the
+        * :class:`~cultivars.univariate.fractional_integration.ARFIMA` -- the
           parametric estimate of :math:`d` jointly with a short-run model.
 
     References:
@@ -247,7 +247,7 @@ class LongMemoryEstimate(_HypothesisTest):
     null_d: float
     """The value of ``d`` the ``statistic`` and ``pvalue`` are against; ``0.0`` as built."""
     method: str
-    """Which estimator: ``"gph"``, ``"local_whittle"`` or ``"exact_local_whittle"``."""
+    """The estimator used, ``"gph"``, ``"local_whittle"`` or ``"exact_local_whittle"``."""
     bandwidth: int
     r"""Fourier frequencies used, :math:`m`, the one tuning choice.
 
@@ -343,7 +343,7 @@ class LongMemoryEstimate(_HypothesisTest):
         while the GPH record notes its efficiency loss.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``str()``
+            The :class:`~cultivars.summary.SummaryTable` that ``str()``
             and the notebook renderer display.
 
         Example:

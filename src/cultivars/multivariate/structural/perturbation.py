@@ -288,7 +288,7 @@ class PerturbationDSGEResult(_SummaryMixin):
     """The ``(n_params,)`` estimate, in the model's own (constrained) space."""
 
     solution: PerturbationDSGESolution = field(repr=False)
-    """The perturbation solution at :attr:`theta`. Kept out of the repr."""
+    """The perturbation solution at :attr:`~.PerturbationDSGEResult.theta`. Kept out of the repr."""
 
     llf: float
     """The maximized criterion; exact only under ``"kalman"``."""
@@ -550,7 +550,8 @@ class PerturbationDSGEResult(_SummaryMixin):
         verdict; one note naming exactly what the criterion is.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.PerturbationDSGEResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -638,7 +639,7 @@ class PerturbationDSGE(_PerturbationModel[PerturbationDSGEResult]):
         _bounds: The ``(n_params, 2)`` parameter bounds.
 
     See Also:
-        * :class:`PerturbationDSGEResult` -- the record ``fit()`` returns.
+        * :class:`PerturbationDSGEResult` -- the record :meth:`~.PerturbationDSGE.fit` returns.
         * :mod:`~cultivars.state_space.nonlinear` -- the filters the
           second-order likelihood is evaluated through.
 

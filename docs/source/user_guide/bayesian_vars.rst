@@ -210,7 +210,7 @@ Minnesota default multiplies them by :math:`\lambda_2^2 = 0.25`:
 
 Hyperparameters are validated when the prior is used, not when it is
 built: ``NormalInverseWishartPrior(tightness=-1)`` constructs, and so
-does a model holding it; the ``SpecificationError`` surfaces at ``fit``.
+does a model holding it; the :class:`~cultivars.exceptions.SpecificationError` surfaces at ``fit``.
 
 Which model accepts which prior
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -907,7 +907,7 @@ Nuances and gotchas
   halving every variance. ``MinnesotaPrior(sum_of_coefficients=1.0) +
   SumOfCoefficientsPrior()`` adds the same rows twice.
 - **Orthogonalized responses depend on column order**, for every model
-  here. ``BVARResult.irf`` and ``HierarchicalBVARResult.irf`` take only
+  here. :meth:`.BVARResult.irf` and :meth:`.HierarchicalBVARResult.irf` take only
   ``horizon``, ``orthogonalized`` and ``cumulative``; the
   ``GibbsBVAR``, ``StudentBVAR`` and ``BVARSV`` results additionally take
   ``shocks=`` and ``responses=`` name subsets to bound memory.

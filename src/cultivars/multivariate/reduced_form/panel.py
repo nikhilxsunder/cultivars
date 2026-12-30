@@ -175,9 +175,10 @@ class PanelVARResult(
 
     The residual matrix is a stack of units rather than one series, and every
     inherited method that reads residual history reads it through
-    :attr:`_sample_blocks`, so no lagged cross-product and no shock propagation
-    ever crosses a unit boundary. ``irf``, ``fevd``, and ``stability_check``
-    depend only on the pooled matrices and are unqualified.
+    :attr:`~cultivars_engine._internals._mixins._VectorInferenceMixin._sample_blocks`,
+    so no lagged cross-product and no shock propagation ever crosses a unit
+    boundary. ``irf``, ``fevd``, and ``stability_check`` depend only on the
+    pooled matrices and are unqualified.
 
     :meth:`forecast` is unit-specific and says so: the slopes are pooled but the
     intercept and the lag history are not, so there is no single path to return.
@@ -628,7 +629,7 @@ class PanelVARResult(
         flagged first.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.PanelVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -710,7 +711,7 @@ class PanelVAR(_PanelVectorAutoRegressionModel[PanelVARResult]):
         _effects: ``"unit"`` or ``"none"``.
 
     See Also:
-        * :class:`PanelVARResult` -- the record ``fit()`` returns.
+        * :class:`PanelVARResult` -- the record :meth:`~.PanelVAR.fit` returns.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`
           -- the single-unit model.
         * :class:`~cultivars.multivariate.reduced_form.closed_global.GVAR`

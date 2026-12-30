@@ -70,19 +70,20 @@ Layout. :class:`UnobservedComponents` validates ``trend``, ``cycle`` and
 ``_fit_structural`` hands a ``_StructuralObjective`` -- log variances and
 sigmoid-mapped cycle shape, so the surface is unconstrained -- to
 ``_maximize_likelihood`` under L-BFGS-B from data-scaled starts, then
-smooths through ``_LinearGaussianStateSpace._from_structural_system``
-and packs a ``_StructuralFit``. The system matrices and the state layout
-come from ``_structural_matrices`` in ``_internals._systems``; the
+smooths through
+:meth:`~cultivars_engine._internals._substrates._LinearGaussianStateSpace._from_structural_system`
+and packs a ``_StructuralFit``. The system matrices and the state layout come
+from ``_structural_matrices`` in
+:mod:`_internals._systems <cultivars_engine._internals._systems>`; the
 parameter record is ``_StructuralParameters``.
 :class:`UnobservedComponentsResult` rebuilds that record from its public
 fields, exposes the fitted system as a
-:class:`~cultivars.state_space.linear_gaussian.LinearGaussianSSM`, and
-takes the summary, the aligned series and the comparison machinery from
+:class:`~cultivars.state_space.linear_gaussian.LinearGaussianSSM`, and takes
+the summary, the aligned series and the comparison machinery from
 ``_SummaryMixin``, ``_SeriesMixin`` and ``_ComparisonMixin``. The
 constant-variance assumption is relaxed in
-:class:`~cultivars.univariate.stochastic_volatility.UCSV`; the
-penalized smoothers this family subsumes are in
-:mod:`~cultivars.spectral.filters`.
+:class:`~cultivars.univariate.stochastic_volatility.UCSV`; the penalized
+smoothers this family subsumes are in :mod:`~cultivars.spectral.filters`.
 
 References:
     Harvey, A. C. (1989). *Forecasting, Structural Time Series Models and
@@ -281,7 +282,7 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     endog: npt.NDArray[np.float64] = field(repr=False)
     """The observed series, shape ``(n,)``. Kept out of the repr."""
     trend: str
-    """The trend specification: ``"level"``, ``"lltrend"`` or ``"smooth"``."""
+    """The trend specification, ``"level"``, ``"lltrend"`` or ``"smooth"``."""
     has_cycle: bool
     """Whether a damped stochastic cycle was estimated."""
     seasonal_period: int | None
@@ -671,7 +672,7 @@ class UnobservedComponentsResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
 
     @property
     def signal(self) -> npt.NDArray[np.float64]:
-        """The systematic part: level plus cycle plus seasonal, shape ``(n,)``.
+        """The systematic part, level plus cycle plus seasonal, of shape ``(n,)``.
 
         Everything except the irregular, so ``signal + irregular`` is the
         observed series exactly.

@@ -70,7 +70,7 @@ confident wrong number is worse than one that declines, so :class:`MFVAR`
 takes its parameters -- from a VAR fitted on whatever high-frequency sample
 exists, through ``from_result`` -- and filters with them. Second, both
 results are honest about what is conditional. The MIDAS standard errors
-condition on the estimated polynomial and say so, with ``joint_stderr()`` as
+condition on the estimated polynomial and say so, with :meth:`~.MIDASVARResult.joint_stderr` as
 the full-information alternative; both forecasts condition on a supplied
 future high-frequency path and refuse to invent one; and the MFVAR record,
 which carries the whole propagation surface because the smoothed path is
@@ -78,22 +78,21 @@ complete, labels its coefficients as supplied rather than estimated.
 
 Layout. :class:`MFVAR` validates its parameters and calendar in place,
 builds the stacked system through ``_mixed_frequency_system`` in
-``_core._converters`` with the per-kind weights of ``_aggregation_weights``,
-and runs the filter and the Durbin-Koopman smoother of
-``_LinearGaussianStateSpace`` from the state-space layer; ``smooth()`` packs
-the path into :class:`MFVARResult`, which takes its summary from
-``_SummaryMixin`` and its propagation surface from
+:mod:`_core._converters <cultivars_engine._core._converters>` with the per-kind
+weights of ``_aggregation_weights``, and runs the filter and the Durbin-Koopman
+smoother of ``_LinearGaussianStateSpace`` from the state-space layer;
+``smooth()`` packs the path into :class:`MFVARResult`, which takes its summary
+from ``_SummaryMixin`` and its propagation surface from
 ``_VectorPropagationMixin``. :class:`MIDASVAR` extends
-``_VectorAutoRegressionModel`` in ``_internals``, stacks the sub-period
-windows with ``_midas_windows`` and the weight curves with
-``_midas_weights`` from ``_core._polynomials``, hands the profile problem to
-``_MidasProfileObjective`` and ``_maximize_likelihood``, and reuses the
-base's Gaussian moments for everything conditional on ``theta``;
+``_VectorAutoRegressionModel`` in ``_internals``, stacks the sub-period windows
+with ``_midas_windows`` and the weight curves with ``_midas_weights`` from
+:mod:`_core._polynomials <cultivars_engine._core._polynomials>`, hands the
+profile problem to ``_MidasProfileObjective`` and ``_maximize_likelihood``, and
+reuses the base's Gaussian moments for everything conditional on ``theta``;
 :class:`MIDASVARResult` is a full ``_VectorResult`` with the summary,
-comparison, inference and propagation mixins. The closed-system estimator
-both lean on is
-:mod:`~cultivars.multivariate.reduced_form.vector_autoregression`; the
-filtering substrate is :mod:`~cultivars.state_space`. A Bayesian route to
+comparison, inference and propagation mixins. The closed-system estimator both
+lean on is :mod:`~cultivars.multivariate.reduced_form.vector_autoregression`;
+the filtering substrate is :mod:`~cultivars.state_space`. A Bayesian route to
 an *estimated* mixed-frequency VAR (Schorfheide and Song) would belong to
 :mod:`~cultivars.bayes`; nothing there implements it yet.
 
@@ -280,7 +279,7 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
           estimated.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult`
           -- the estimated high-frequency result whose parameters
-          ``MFVAR.from_result`` carries here.
+          :meth:`.MFVAR.from_result` carries here.
 
     References:
         Mariano, R. S., & Murasawa, Y. (2003). A new coincident index of
@@ -353,7 +352,7 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
     """Gaussian log-likelihood of the observed entries at the supplied parameters."""
 
     kinds: tuple[Frequency, ...]
-    """The frequency role of each variable: ``"high"``, ``"stock"`` or ``"flow"``."""
+    """The frequency role of each variable, ``"high"``, ``"stock"`` or ``"flow"``."""
 
     period: int
     """High-frequency sub-periods per low-frequency period."""
@@ -368,7 +367,7 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
     """``"c"`` when an intercept was supplied, ``"n"`` otherwise."""
 
     nobs: int
-    """Effective sample size: the rows of :attr:`resid`, ``periods - order``."""
+    """Effective sample size, the rows of :attr:`~.MFVARResult.resid`, ``periods - order``."""
 
     weights: tuple[npt.NDArray[np.float64] | None, ...] | None = field(default=None, repr=False)
     """Per-variable explicit sub-period weights, most recent first, or ``None``.
@@ -509,7 +508,7 @@ class MFVARResult(_SummaryMixin, _VectorPropagationMixin):
         Cholesky ordering; an unstable system is flagged first.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.MFVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -786,7 +785,7 @@ class MFVAR:
         Args:
             result: Any fitted result exposing ``coefficients``, ``sigma_u``,
                 and ``names``.
-            kinds: One :data:`Frequency` per variable.
+            kinds: One :data:`~cultivars.typing.Frequency` per variable.
             period: High-frequency sub-periods per low-frequency period.
             weights: Optional per-variable sub-period weights.
 
@@ -1497,7 +1496,7 @@ class MIDASVARResult(
         the Cholesky ordering, with an unstable system flagged first.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.MIDASVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1598,7 +1597,7 @@ class MIDASVAR(_VectorAutoRegressionModel[MIDASVARResult]):
         _midas_lags: Sub-periods each weight curve spans.
 
     See Also:
-        * :class:`MIDASVARResult` -- the record ``fit()`` returns.
+        * :class:`MIDASVARResult` -- the record :meth:`~.MIDASVAR.fit` returns.
         * :class:`MFVAR` -- the high-frequency model, which infers a latent
           path from supplied parameters instead of estimating.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARX`

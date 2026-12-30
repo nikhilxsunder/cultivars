@@ -92,18 +92,18 @@ Layout. :class:`SV` validates ``mean``, ``dist`` and ``leverage`` on
 smooths on the linear substrate, ``_fit_particle`` runs a
 ``_ParticleLikelihoodObjective`` from the QML start, ``_sample_gibbs``
 and ``_sample_chain`` are the two samplers, and ``_SVPosterior`` in
-``_internals._posteriors`` packs the draws. :class:`UCSV` validates
-``gamma`` on ``_TrendVolatilityModel`` and its ``_sample_gibbs`` packs a
-``_UCSVPosterior``. The emitters ``_volatility_state_space`` and
-``_quasi_volatility_state_space`` in ``_internals._emitters`` build the
-nonlinear and linear substrates the results expose as ``state_space``
-and ``quasi_state_space``; the priors are
+:mod:`_internals._posteriors <cultivars_engine._internals._posteriors>` packs
+the draws. :class:`UCSV` validates ``gamma`` on ``_TrendVolatilityModel`` and
+its ``_sample_gibbs`` packs a ``_UCSVPosterior``. The emitters
+``_volatility_state_space`` and ``_quasi_volatility_state_space`` in
+:mod:`_internals._emitters <cultivars_engine._internals._emitters>` build the
+nonlinear and linear substrates the results expose as ``state_space`` and
+``quasi_state_space``; the priors are
 :class:`~cultivars.bayes.priors.VolatilityPrior` and
 :class:`~cultivars.bayes.priors.RandomWalkVolatilityPrior`, with the
-Kim-Shephard-Chib defaults in ``_core``. The observation-driven
-alternative is :mod:`~cultivars.univariate.conditional_variance`; the
-constant-variance trend models are
-:mod:`~cultivars.univariate.unobserved_components`.
+Kim-Shephard-Chib defaults in ``_core``. The observation-driven alternative is
+:mod:`~cultivars.univariate.conditional_variance`; the constant-variance trend
+models are :mod:`~cultivars.univariate.unobserved_components`.
 
 References:
     Taylor, S. J. (1986). *Modelling Financial Time Series*. Wiley.
@@ -324,7 +324,7 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """Observations the criterion was evaluated on."""
 
     n_params: float
-    """Free parameters: three for the log variance plus the mean if estimated."""
+    """Free parameters, three for the log variance plus the mean if estimated."""
 
     log_variance: npt.NDArray[np.float64] = field(repr=False)
     """``(n,)`` smoothed log-variance path. Kept out of the repr."""
@@ -684,7 +684,7 @@ class SVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         about ``nu`` under QML.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> import numpy as np

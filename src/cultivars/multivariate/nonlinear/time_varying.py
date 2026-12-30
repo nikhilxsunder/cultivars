@@ -82,13 +82,14 @@ resolves the training split, builds the Kronecker-stacked observation
 matrices, calibrates the priors by OLS on the training rows, and in
 ``_fit_tvp`` runs the sampler: a ``_LinearGaussianStateSpace`` from the
 state-space layer supplies the simulation smoother, ``_draw_inverse_wishart``
-and ``_draw_triangular_volatility_block`` from ``_core._samplers`` the
-covariance and volatility blocks, and a ``_TimeVaryingFit`` is packed.
-:class:`TVPVARResult` and :class:`TVPVARSVResult` take their summary from
-``_SummaryMixin`` and their chain diagnostics from ``_ConvergenceMixin``;
-:class:`TVPSVAR` reads either into a :class:`TVPSVARResult` through
-:func:`~cultivars_engine._core.companion_matrix`. The constant-coefficient
-posteriors these paths relax are in
+and ``_draw_triangular_volatility_block`` from
+:mod:`_core._samplers <cultivars_engine._core._samplers>` the covariance and
+volatility blocks, and a ``_TimeVaryingFit`` is packed. :class:`TVPVARResult`
+and :class:`TVPVARSVResult` take their summary from ``_SummaryMixin`` and their
+chain diagnostics from ``_ConvergenceMixin``; :class:`TVPSVAR` reads either
+into a :class:`TVPSVARResult` through
+:func:`~cultivars_engine._core._matrices._companion_matrix`. The
+constant-coefficient posteriors these paths relax are in
 :mod:`~cultivars.multivariate.large_dim.bayesian` and
 :mod:`~cultivars.multivariate.large_dim.volatility`; the models whose
 parameters switch rather than drift are the rest of this package and
@@ -284,7 +285,7 @@ class TVPVARResult(_SummaryMixin, _ConvergenceMixin):
     order: int
     """The autoregressive order ``p``."""
     trend: str
-    """The deterministic specification: ``"n"``, ``"c"`` or ``"ct"``."""
+    """The deterministic specification, ``"n"``, ``"c"`` or ``"ct"``."""
     training: int
     """Rows split off the front to calibrate the priors, then discarded."""
     nobs: int
@@ -1404,7 +1405,7 @@ class TVPSVAR:
 
     See Also:
         * :class:`TVPSVARResult` -- the record ``identify`` returns.
-        * :class:`~cultivars.multivariate.structural.zero_restrictions.Recursive`
+        * :class:`~cultivars.multivariate.structural.zero_restrictions.RecursiveSVAR`
           -- the same declaration on a constant-coefficient system.
 
     References:

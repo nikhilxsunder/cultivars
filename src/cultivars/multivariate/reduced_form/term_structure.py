@@ -271,7 +271,7 @@ class DynamicNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
     r"""The loading decay :math:`\lambda`, fitted or held fixed."""
 
     decay_fixed: bool
-    """Whether :attr:`decay` was held at a supplied value rather than estimated."""
+    """Whether ``decay`` was held at a supplied value rather than estimated."""
 
     mu: npt.NDArray[np.float64]
     """The ``(3,)`` unconditional factor means, in the order level, slope, curvature."""
@@ -298,7 +298,7 @@ class DynamicNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
     """Curve dates in the panel."""
 
     n_params: float
-    """Free parameters: ``3 + 3 + 6 + p``, plus one when the decay was estimated."""
+    """Free parameters, ``3 + 3 + 6 + p`` plus one when the decay was estimated."""
 
     @property
     def n_maturities(self) -> int:
@@ -646,7 +646,8 @@ class DynamicNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
         the per-maturity measurement noise.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.DynamicNelsonSiegelResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -736,7 +737,8 @@ class DynamicNelsonSiegel:
         _fixed_decay: The decay to hold fixed, or ``None`` to estimate it.
 
     See Also:
-        * :class:`DynamicNelsonSiegelResult` -- the record ``fit()`` returns.
+        * :class:`DynamicNelsonSiegelResult` -- the record
+          :meth:`~.DynamicNelsonSiegel.fit` returns.
         * :class:`TimeVaryingNelsonSiegel` -- the extension with a
           random-walk decay.
         * :class:`~cultivars.multivariate.reduced_form.functional.FunctionalVAR`
@@ -1066,13 +1068,13 @@ class TimeVaryingNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
     """The chosen filter's Gaussian approximation to the log-likelihood."""
 
     filter: str
-    """``"extended"`` or ``"unscented"``: the filter that produced :attr:`llf` and the paths."""
+    """``"extended"`` or ``"unscented"``: the filter that produced ``llf`` and the paths."""
 
     nobs: int
     """Curve dates in the panel."""
 
     n_params: float
-    """Free parameters: the constant-decay count plus the decay mean, persistence and sd."""
+    """Free parameters, the constant-decay count plus the decay mean, persistence and sd."""
 
     @classmethod
     def _from_fit(
@@ -1423,7 +1425,8 @@ class TimeVaryingNelsonSiegelResult(_SummaryMixin, _ComparisonMixin):
         unconditional and smoothed decays put the curvature hump.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.TimeVaryingNelsonSiegelResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1507,7 +1510,7 @@ class TimeVaryingNelsonSiegel(_DecayNelsonSiegelModel[TimeVaryingNelsonSiegelRes
         _maturities: The validated ``(p,)`` maturities.
 
     See Also:
-        * :class:`TimeVaryingNelsonSiegelResult` -- the record ``fit()``
+        * :class:`TimeVaryingNelsonSiegelResult` -- the record :meth:`~.TimeVaryingNelsonSiegel.fit`
           returns.
         * :class:`DynamicNelsonSiegel` -- the constant-decay model, exact
           likelihood, and the warm start of this one.

@@ -80,7 +80,7 @@ Layout. :class:`GibbsBVAR` validates the specification on
 ``_fit_gibbs`` builds the design, lays the prior's moments and any dummy
 rows out through ``_gibbs_static_inputs``, runs the sweep -- the GLS
 coefficient draw inline, ``_draw_inverse_wishart`` from
-``_core._samplers`` for the covariance, and the prior's own
+:mod:`_core._samplers <cultivars_engine._core._samplers>` for the covariance, and the prior's own
 ``_draw_scales`` and ``_scale_variance`` for an adaptive hierarchy -- and
 packs a ``_VectorGibbsFit``; its ``_marginal_likelihood`` evaluates the
 Chib identity. :class:`GibbsBVARResult` extends
@@ -272,7 +272,7 @@ class GibbsBVARResult(_VectorPosteriorDrawsResult):
     order: int
     """The autoregressive order ``p``."""
     trend: str
-    """The deterministic specification: ``"n"``, ``"c"`` or ``"ct"``."""
+    """The deterministic specification, ``"n"``, ``"c"`` or ``"ct"``."""
     prior_label: str
     """Short description of the prior estimated under."""
     coefficients: npt.NDArray[np.float64] = field(repr=False)
@@ -666,7 +666,7 @@ class GibbsBVAR(_GibbsBayesianVectorAutoRegressionModel[GibbsBVARResult]):
         names: One label per variable. Defaults to ``y1 ... yk``.
 
     Raises:
-        SpecificationError: If the prior is improper (``NoPrior``),
+        SpecificationError: If the prior is improper (:class:`~cultivars.bayes.priors.NoPrior`),
             ``trend`` is not one of the three names, or ``names`` does not
             have one entry per column. An adaptive prior inside a
             composition is accepted here and refused at ``fit``.

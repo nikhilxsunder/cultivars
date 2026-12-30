@@ -165,7 +165,7 @@ assume. All of them take a fitted reduced form; see
        :class:`~cultivars.multivariate.structural.set_identification.SetIdentifiedSVAR`
      - :doc:`structural_identification`
    * - signs plus facts about particular historical episodes
-     - ``NarrativeSignRestrictedSVAR`` in
+     - :class:`~cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR` in
        :mod:`~cultivars.multivariate.structural.sign_restrictions`
      - :doc:`structural_identification`
    * - an external instrument correlated with one shock
@@ -176,7 +176,7 @@ assume. All of them take a fitted reduced form; see
        :class:`~cultivars.multivariate.structural.non_gaussian.NonGaussianSVAR`
      - :doc:`structural_identification`
    * - shocks whose effects drift over time
-     - ``TVPSVAR`` in :mod:`~cultivars.multivariate.nonlinear.time_varying`
+     - :class:`~cultivars.multivariate.nonlinear.time_varying.TVPSVAR` in :mod:`~cultivars.multivariate.nonlinear.time_varying`
      - :doc:`nonlinear_multivariate`
 
 Nonlinear and changing systems

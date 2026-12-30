@@ -80,18 +80,19 @@ Layout. :class:`STVAR` validates on
 takes the named-or-external transition variable, its delay and the
 aligned design from ``_ObservedRegimeVectorModel``, adds the transition
 family, and builds a ``_VectorSmoothTransitionObjective`` from
-``_internals._objectives`` seeded by a grid of hard splits;
-``_fit_regimes`` runs it through ``_solve`` from ``_internals._solvers``,
-reads the concentrated coefficients and residuals at the optimum, and
-packs a ``_VectorSmoothTransitionFit``. :class:`STVARResult` extends
+:mod:`_internals._objectives <cultivars_engine._internals._objectives>` seeded
+by a grid of hard splits; ``_fit_regimes`` runs it through ``_solve`` from
+:mod:`_internals._solvers <cultivars_engine._internals._solvers>`, reads the
+concentrated coefficients and residuals at the optimum, and packs a
+``_VectorSmoothTransitionFit``. :class:`STVARResult` extends
 ``_VectorObservedRegimeResult`` -- the two coefficient stacks, the
-regime-conditional propagation surface, the forecast, regime-wise
-stability and comparison by information criteria -- supplying the weight
-function and the single covariance the smooth form admits. The abrupt
-member of the family is :mod:`~cultivars.multivariate.nonlinear.threshold`;
-the nonparametric check on the transition's shape is
-:mod:`~cultivars.multivariate.nonlinear.functional_coefficient`; the
-univariate models are :mod:`~cultivars.univariate.smooth_transition`.
+regime-conditional propagation surface, the forecast, regime-wise stability and
+comparison by information criteria -- supplying the weight function and the
+single covariance the smooth form admits. The abrupt member of the family is
+:mod:`~cultivars.multivariate.nonlinear.threshold`; the nonparametric check on
+the transition's shape is
+:mod:`~cultivars.multivariate.nonlinear.functional_coefficient`; the univariate
+models are :mod:`~cultivars.univariate.smooth_transition`.
 
 References:
     Auerbach, A. J., & Gorodnichenko, Y. (2012). Measuring the output
@@ -267,7 +268,7 @@ class STVARResult(_VectorObservedRegimeResult):
     """
 
     transition: str
-    """The transition family: ``"logistic"`` or ``"exponential"``."""
+    """The transition family, ``"logistic"`` or ``"exponential"``."""
     gamma: float
     """Transition speed per standard deviation of the transition variable."""
     transition_scale: float

@@ -56,29 +56,29 @@ the Gaussian are indistinguishable there; on data whose innovations are
 Gaussian the posterior settles in the teens and twenties at macro sample
 sizes, which is the model's way of saying the tails were not needed, and
 only a long Gaussian sample pushes it to the grid's top. Second, the
-latent weights are reported, as :attr:`StudentBVARResult.weight_mean` -- a
+latent weights are reported, as :attr:`.StudentBVARResult.weight_mean` -- a
 per-date outlier map, and often the most readable diagnostic the fit
 produces: the dates the t distribution absorbed are exactly the dates with
-small weights, and :meth:`StudentBVARResult.outlier_dates` lists them.
+small weights, and :meth:`.StudentBVARResult.outlier_dates` lists them.
 
 Deliberately absent: the marginal likelihood. The t likelihood breaks the
 conjugacy that made the Gaussian model's evidence a closed form, and a
 simulated stand-in would not deserve the name; rank tail specifications
 by predictive performance instead.
 
-Layout. :class:`StudentBVAR` defaults the prior to
+Layout. :class:`~cultivars.multivariate.large_dim.student.StudentBVAR` defaults the prior to
 :class:`~cultivars.bayes.priors.NormalInverseWishartPrior` and validates
 on ``_StudentBayesianVectorAutoRegressionModel`` in ``_internals``, which
 extends the conjugate ``_BayesianVectorAutoRegressionModel``; its
 ``_fit_student`` runs the three-block sampler, drawing ``(B, Sigma)``
 through ``_draw_conjugate`` on the reweighted rows and ``nu`` through
 ``_draw_degrees`` on ``_STUDENT_DF_GRID`` from ``_core``, and packs a
-``_VectorStudentFit``. :class:`StudentBVARResult` extends
+``_VectorStudentFit``. :class:`~cultivars.multivariate.large_dim.student.StudentBVARResult` extends
 ``_VectorPosteriorDrawsResult`` -- credible intervals, impulse responses
 with posterior bands, the predictive, the stability share, the chain
 diagnostics -- and overrides its three noise hooks so that the
-predictive, :meth:`~StudentBVARResult.simulate` and
-:meth:`~StudentBVARResult.posterior_replications` all draw t innovations.
+predictive, :meth:`~cultivars.multivariate.large_dim.student.StudentBVARResult.simulate` and
+:meth:`~.StudentBVARResult.posterior_replications` all draw t innovations.
 The Gaussian conjugate model is
 :mod:`~cultivars.multivariate.large_dim.bayesian`; the other account of
 fat marginal tails, through time-varying volatility, is

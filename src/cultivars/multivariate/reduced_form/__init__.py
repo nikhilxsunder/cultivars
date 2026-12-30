@@ -32,11 +32,11 @@ on the right-hand side and in how the system is solved, not in what the
 fitted object can then be asked.
 
 The root is :mod:`~cultivars.multivariate.reduced_form.vector_autoregression`
-(``VAR``, ``VARX``): least squares on a lag design, with an optional
+(:class:`.VAR`, :class:`.VARX`): least squares on a lag design, with an optional
 distributed lag of weakly exogenous regressors. Four modules keep that
 design and change the solve or the restriction.
 :mod:`~cultivars.multivariate.reduced_form.error_correction` (``VECM``,
-``VECMX``) imposes a reduced-rank long-run matrix for cointegrated levels
+:class:`.VECMX`) imposes a reduced-rank long-run matrix for cointegrated levels
 and returns to the levels VAR on request;
 :mod:`~cultivars.multivariate.reduced_form.moving_average` (``VARMA``) adds
 a moving-average block and estimates it by Hannan-Rissanen regressions
@@ -50,11 +50,11 @@ propagation surface and the weak-exogeneity diagnostics but no
 coefficient inference. Three modules change the observation side and
 estimate through a state space instead of a regression:
 :mod:`~cultivars.multivariate.reduced_form.mixed_frequency` (``MFVAR``,
-``MIDASVAR``) reads a panel sampled at more than one frequency,
+:class:`.MIDASVAR`) reads a panel sampled at more than one frequency,
 :mod:`~cultivars.multivariate.reduced_form.functional` (``FunctionalVAR``)
 reads curves through a basis, and
 :mod:`~cultivars.multivariate.reduced_form.term_structure`
-(``DynamicNelsonSiegel``, ``TimeVaryingNelsonSiegel``) reads yield curves
+(:class:`.DynamicNelsonSiegel`, :class:`.TimeVaryingNelsonSiegel`) reads yield curves
 through the Nelson-Siegel loadings.
 
 The structural step -- declaring what the innovations mean -- is

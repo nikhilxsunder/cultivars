@@ -300,7 +300,7 @@ class UnitRootTest(_TabulatedTest):
     """
 
     trend: str
-    """Deterministic specification: ``"n"``, ``"c"``, or ``"ct"``, as the producer accepted it.
+    """Deterministic specification, ``"n"``, ``"c"``, or ``"ct"``, as the producer accepted it.
 
     The seasonal tests append ``"+s"`` when dummies were included; the
     break-allowing tests name the break form the same way the producer
@@ -320,7 +320,7 @@ class UnitRootTest(_TabulatedTest):
     break_index: int | None = None
     """First observation of the new regime for a break-allowing test; ``None`` otherwise.
 
-    Set by :func:`zivot_andrews` at the date that minimizes the
+    Set by :func:`~cultivars.diagnostics.unit_roots.zivot_andrews` at the date that minimizes the
     statistic, whether or not the null is rejected.
     """
 

@@ -333,7 +333,7 @@ class VARResult(
         instability warning first when the system is not stable.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.VARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -401,7 +401,7 @@ class VAR(_VectorAutoRegressionModel[VARResult]):
         _prior: The prior, or ``_NoPrior`` for least squares.
 
     See Also:
-        * :class:`VARResult` -- the record ``fit()`` returns.
+        * :class:`VARResult` -- the record :meth:`~.VAR.fit` returns.
         * :class:`VARX` -- the same model with exogenous regressors.
         * :class:`~cultivars.multivariate.large_dim.bayesian.BVAR` -- full
           posterior simulation rather than a shrunk point estimate.
@@ -559,10 +559,10 @@ class VARXResult(
     """The ``(d, k)`` deterministic coefficients, one row per term in the order constant, trend."""
 
     exog: npt.NDArray[np.float64]
-    """The ``(n, m)`` exogenous sample as supplied, aligned with :attr:`endog` row for row."""
+    """The ``(n, m)`` exogenous sample as supplied, aligned with ``endog`` row for row."""
 
     exog_names: tuple[str, ...]
-    """The exogenous labels, in the column order of :attr:`exog`."""
+    """The exogenous labels, in the column order of :attr:`~.VARXResult.exog`."""
 
     exog_order: int
     """Exogenous lags ``s`` beyond the contemporaneous term."""
@@ -861,7 +861,7 @@ class VARXResult(
         conditional on a supplied exogenous path.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.VARXResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -942,7 +942,7 @@ class VARX(_ExogenousVectorAutoRegressionModel[VARXResult]):
         _prior: Always ``_NoPrior``.
 
     See Also:
-        * :class:`VARXResult` -- the record ``fit()`` returns.
+        * :class:`VARXResult` -- the record :meth:`~.VARX.fit` returns.
         * :class:`VAR` -- the model without the exogenous block.
         * :class:`~cultivars.multivariate.reduced_form.error_correction.VECMX`
           -- the exogenous block under a cointegration restriction.

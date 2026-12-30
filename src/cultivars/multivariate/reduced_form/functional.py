@@ -63,18 +63,19 @@ machinery.
 Layout. :class:`FunctionalVAR` validates the panel through
 ``_validate_curves`` and the grid in place, builds the basis in
 ``_fpca_basis`` (a thin SVD of the centered panel), ``_nelson_siegel_basis``
-(``_nelson_siegel_loadings`` from ``_core._polynomials`` at a fixed or
-profiled decay) or ``_bspline_basis`` (a clamped :class:`scipy.interpolate.BSpline`
-design at quantile knots), projects the curves with ``_projection_scores``
-from ``_core``, and fits a
-:class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR` to
-the scores. :class:`FunctionalVARResult` takes its summary from
-``_SummaryMixin`` and otherwise holds the basis, the mean curve, the scores
-and the factor result, with the curve-level maps as thin products with
-:math:`\Phi`. The dedicated yield-curve models that fix the Nelson-Siegel
-structure and estimate the decay jointly are in
-:mod:`~cultivars.multivariate.reduced_form.term_structure`; the factor
-models that estimate loadings from a wide panel rather than a grid are in
+(``_nelson_siegel_loadings`` from
+:mod:`_core._polynomials <cultivars_engine._core._polynomials>` at a fixed or
+profiled decay) or ``_bspline_basis`` (a clamped
+:class:`scipy.interpolate.BSpline` design at quantile knots), projects the
+curves with ``_projection_scores`` from ``_core``, and fits a
+:class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR` to the
+scores. :class:`FunctionalVARResult` takes its summary from ``_SummaryMixin``
+and otherwise holds the basis, the mean curve, the scores and the factor
+result, with the curve-level maps as thin products with :math:`\Phi`. The
+dedicated yield-curve models that fix the Nelson-Siegel structure and estimate
+the decay jointly are in
+:mod:`~cultivars.multivariate.reduced_form.term_structure`; the factor models
+that estimate loadings from a wide panel rather than a grid are in
 :mod:`~cultivars.multivariate.large_dim`.
 
 References:
@@ -264,7 +265,7 @@ class FunctionalVARResult(_SummaryMixin):
     """The ``(n_points,)`` strictly increasing evaluation points. Kept out of the repr."""
 
     basis: str
-    """The basis family: ``"fpca"``, ``"nelson-siegel"`` or ``"bspline"``."""
+    """The basis family, ``"fpca"``, ``"nelson-siegel"`` or ``"bspline"``."""
 
     basis_matrix: npt.NDArray[np.float64] = field(repr=False)
     r"""The ``(n_points, r)`` matrix :math:`\Phi` of basis functions on the grid.
@@ -279,7 +280,7 @@ class FunctionalVARResult(_SummaryMixin):
     """The ``(nobs, r)`` basis coordinates the factor VAR was fitted to. Kept out of the repr."""
 
     factors: VARResult = field(repr=False)
-    """The fitted factor VAR on :attr:`scores`, named by the basis. Kept out of the repr."""
+    """The fitted factor VAR on ``scores``, named by the basis. Kept out of the repr."""
 
     explained_variance: npt.NDArray[np.float64] | None = field(default=None, repr=False)
     """Per-component shares of centered variance under ``"fpca"``, else ``None``.
@@ -471,7 +472,8 @@ class FunctionalVARResult(_SummaryMixin):
         used, and the reconstruction floor.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.FunctionalVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -571,7 +573,7 @@ class FunctionalVAR:
         _degree: Spline degree.
 
     See Also:
-        * :class:`FunctionalVARResult` -- the record ``fit()`` returns.
+        * :class:`FunctionalVARResult` -- the record :meth:`~.FunctionalVAR.fit` returns.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`
           -- the factor model fitted on the scores.
         * :mod:`~cultivars.multivariate.reduced_form.term_structure` -- the
@@ -647,7 +649,7 @@ class FunctionalVAR:
                 or the basis, its parameters, or the grid are malformed for
                 the chosen basis.
             DimensionError: If the shapes disagree. A sample too short for
-                the factor VAR the projection implies is caught at ``fit()``.
+                the factor VAR the projection implies is caught at :meth:`~.FunctionalVAR.fit`.
             NumericalError: If the curves or the grid are non-finite.
 
         Example:

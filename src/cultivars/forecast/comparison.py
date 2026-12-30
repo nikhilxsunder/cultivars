@@ -250,7 +250,7 @@ class ClarkWestTest(ForecastComparisonTest):
         the reference distribution.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.ClarkWestTest.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
@@ -286,7 +286,7 @@ class ClarkWestTest(ForecastComparisonTest):
         """Represent the test as a string.
 
         The statistic, p-value, horizon, and origin count; the MSPEs
-        and the differential are left to ``summary()``.
+        and the differential are left to :meth:`~.ClarkWestTest.summary`.
 
         Returns:
             The one-line representation.
@@ -381,7 +381,7 @@ class MincerZarnowitzTest(ForecastComparisonTest):
         and the multi-step over-rejection warning when it applies.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.MincerZarnowitzTest.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
@@ -523,7 +523,7 @@ class EncompassingTest(ForecastComparisonTest):
         and notes giving the combination weight and the reference.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.EncompassingTest.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
@@ -673,7 +673,7 @@ class GiacominiWhiteTest(ForecastComparisonTest):
         differential, and the covariance and estimation-scheme caveats.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.GiacominiWhiteTest.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
@@ -716,7 +716,7 @@ class GiacominiWhiteTest(ForecastComparisonTest):
         """Represent the test as a string.
 
         The statistic, p-value, degrees of freedom, horizon, and retained
-        origin count; the rule and instruments are left to ``summary()``.
+        origin count; the rule and instruments are left to :meth:`~.GiacominiWhiteTest.summary`.
 
         Returns:
             The one-line representation.
@@ -847,8 +847,9 @@ class ForecastComparisonResult(_SummaryMixin):
         restate the nested-model caveat.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
-            ``str()``, and the notebook renderer display.
+            The :class:`~cultivars.summary.SummaryTable` that
+            :meth:`~.ForecastComparisonResult.summary`, ``str()``, and the
+            notebook renderer display.
 
         Example:
             >>> import numpy as np

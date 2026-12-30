@@ -1,3 +1,24 @@
+# MIT License
+#
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 """Sphinx configuration file for the cultivars project."""
 # Configuration file for the Sphinx documentation builder.
 #
@@ -15,12 +36,19 @@ import urllib.request
 from importlib.metadata import version as _distribution_version
 from pathlib import Path
 from types import FunctionType, MethodType, ModuleType
-from typing import TypeAliasType
+from typing import TYPE_CHECKING, TypeAliasType
 
 import sphinx
+from docutils import nodes
 from sphinx.application import Sphinx
+from sphinx.ext.intersphinx import InventoryAdapter
 from sphinx.pycode import ModuleAnalyzer
 from sphinx.util import logging as sphinx_logging
+from sphinx.util.nodes import make_refnode
+
+if TYPE_CHECKING:
+    from sphinx.addnodes import pending_xref
+    from sphinx.environment import BuildEnvironment
 
 # -- Path setup --------------------------------------------------------------
 _ROOT = Path(__file__).resolve().parents[2]
@@ -729,8 +757,154 @@ def _skip_foreign_modules(
     return None
 
 
+# The engine modules cultivars binds under its own name, and the two records
+# whose defining module documents them under a private alias.
+_BOUND_ENGINE_MODULES: tuple[str, ...] = ("exceptions", "summary", "typing")
+_BOUND_ENGINE_ALIASES: dict[str, str] = {
+    "cultivars_engine._core._containers._SummaryTable": "cultivars.summary.SummaryTable",
+    "cultivars_engine._core._containers._InformationCriteria": (
+        "cultivars.summary.InformationCriteria"
+    ),
+}
+
+
+def _resolve_bound_engine_names(
+    app: Sphinx,
+    env: BuildEnvironment,
+    node: pending_xref,
+    contnode: nodes.Element,
+) -> nodes.Element | None:
+    """Point a reference to a re-exported engine name at its page in this reference.
+
+    ``cultivars.summary``, ``cultivars.exceptions`` and ``cultivars.typing``
+    are engine modules, so annotations and inherited docstrings name their
+    members by the engine path (``cultivars_engine.summary.SummaryTable``).
+    Left to intersphinx those links leave for the engine site, and the two
+    that go through the private alias in ``_core._containers`` do not resolve
+    at all. The same objects are documented here, so the reference is
+    answered locally. Connected ahead of intersphinx.
+    """
+    if node.get("refdomain") != "py":
+        return None
+    target = node.get("reftarget", "")
+    local = _BOUND_ENGINE_ALIASES.get(target)
+    if local is None:
+        for name in _BOUND_ENGINE_MODULES:
+            prefix = f"cultivars_engine.{name}"
+            if target == prefix or target.startswith(f"{prefix}."):
+                local = f"cultivars.{target.removeprefix('cultivars_engine.')}"
+                break
+    if local is None:
+        return None
+    entry = env.get_domain("py").objects.get(local)
+    if entry is None:
+        return None
+    shown, private = contnode.astext(), target.rpartition(".")[2]
+    if shown == private and private.startswith("_"):
+        # The docstring wrote the alias; show the name the class is public under.
+        contnode = contnode.deepcopy()
+        contnode.children = [nodes.Text(local.rpartition(".")[2])]
+    return make_refnode(app.builder, node["refdoc"], entry.docname, entry.node_id, contnode, local)
+
+
+# Roles that intersphinx leaves unanswered because of how the target is listed,
+# not because it is missing. Keys of ``_REFERENCE_KINDS`` are role names, values
+# the inventory object types a role of that name may land on.
+_REFERENCE_KINDS: dict[str, tuple[str, ...]] = {
+    "class": ("py:class", "py:exception"),
+    "exc": ("py:exception", "py:class"),
+    "func": ("py:function",),
+    "meth": ("py:method", "py:classmethod", "py:staticmethod", "py:property"),
+    "attr": ("py:attribute", "py:property", "py:method"),
+    "data": ("py:data", "py:attribute"),
+    "mod": ("py:module",),
+}
+_ENGINE_FACADES: tuple[str, ...] = ("cultivars_engine._core.", "cultivars_engine._internals.")
+# Libraries whose inventory has no entry for the name a reader would write.
+_EXTERNAL_PAGES: dict[str, str] = {
+    "polars": "https://docs.pola.rs/api/python/stable/reference/index.html",
+    "polars.DataFrame": "https://docs.pola.rs/api/python/stable/reference/dataframe/index.html",
+    "polars.dataframe.frame.DataFrame": (
+        "https://docs.pola.rs/api/python/stable/reference/dataframe/index.html"
+    ),
+    "fedfred": "https://nikhilxsunder.github.io/fedfred/",
+}
+_engine_suffixes: dict[str, list[tuple[str, str, str]]] = {}
+
+
+def _engine_candidates(env: BuildEnvironment, suffix: str) -> list[tuple[str, str, str]]:
+    """Engine inventory entries whose dotted name ends with ``suffix``.
+
+    Args:
+        env: The build environment holding the loaded inventories.
+        suffix: A dotted tail such as ``_WaldTest`` or ``_Prior._label``.
+
+    Returns:
+        ``(object type, full name, address)`` for every match, in inventory order.
+    """
+    if not _engine_suffixes:
+        named = InventoryAdapter(env).named_inventory.get("cultivars-engine", {})
+        for kind, entries in named.items():
+            if not kind.startswith("py:"):
+                continue
+            for name, item in entries.items():
+                parts = name.split(".")
+                for start in range(1, len(parts)):
+                    key = ".".join(parts[start:])
+                    _engine_suffixes.setdefault(key, []).append((kind, name, item.uri))
+    return _engine_suffixes.get(suffix, [])
+
+
+def _resolve_listed_elsewhere(
+    app: Sphinx,
+    env: BuildEnvironment,
+    node: pending_xref,
+    contnode: nodes.Element,
+) -> nodes.Element | None:
+    """Answer a reference that intersphinx could not, from the same inventories.
+
+    Three cases, each a target that exists but is not listed where the lookup
+    goes. An engine docstring inherited onto a page here names its neighbours
+    bare (``_StabilityAssessment``) or by a facade path
+    (``cultivars_engine._core.PredictiveResult``); the engine reference lists
+    them under the defining module, so the name is matched by its dotted tail
+    and used when exactly one entry of a fitting kind ends with it. NumPy
+    lists its scalar types (``numpy.float64``) as attributes, which a class
+    lookup from an annotation skips. And ``polars`` and ``fedfred`` have no
+    inventory entry for the module or for ``polars.DataFrame``, so those go to
+    the page a reader would open. Connected after intersphinx.
+    """
+    if node.get("refdomain") != "py":
+        return None
+    target = node.get("reftarget", "")
+    address: str | None = _EXTERNAL_PAGES.get(target)
+    if address is None and target.startswith("numpy."):
+        scalars = InventoryAdapter(env).named_inventory.get("numpy", {}).get("py:attribute", {})
+        if target in scalars:
+            address = scalars[target].uri
+    if address is None:
+        kinds = _REFERENCE_KINDS.get(node.get("reftype", ""), ())
+        tail: str | None = None
+        for facade in _ENGINE_FACADES:
+            if target.startswith(facade):
+                tail = target.removeprefix(facade)
+        if tail is None and target.startswith("_") and not target.startswith("__"):
+            tail = target
+        if tail is None:
+            return None
+        found = [entry for entry in _engine_candidates(env, tail) if entry[0] in kinds]
+        if len(found) != 1:
+            return None
+        address = found[0][2]
+    reference = nodes.reference("", "", internal=False, refuri=address)
+    reference.append(contnode)
+    return reference
+
+
 def setup(app: Sphinx) -> None:
     """Setup hook for Sphinx."""
     _document_reexports_as_classes()
+    app.connect("missing-reference", _resolve_bound_engine_names, priority=400)
+    app.connect("missing-reference", _resolve_listed_elsewhere, priority=600)
     app.connect("autodoc-process-docstring", _document_type_alias)
     app.connect("autodoc-skip-member", _skip_foreign_modules)

@@ -514,7 +514,7 @@ How the pieces connect
   ``UnobservedComponents(trend="smooth")`` is the likelihood-based
   counterpart of :class:`~cultivars.spectral.filters.HodrickPrescottFilter`
   (:doc:`spectral`).
-- **State space.** ``UnobservedComponentsResult.state_space`` is a
+- **State space.** :attr:`.UnobservedComponentsResult.state_space` is a
   :class:`~cultivars.state_space.linear_gaussian.LinearGaussianSSM`
   whose ``loglikelihood`` on the estimation sample reproduces ``llf``;
   filter new data through it (:doc:`state_space`).
@@ -607,7 +607,7 @@ Nuances and gotchas
      123.29 0.25
      True
 
-- **Two intercept conventions.** ``ARResult.const`` is the recursion
+- **Two intercept conventions.** :attr:`.ARResult.const` is the recursion
   intercept :math:`c`; ``ARMAResult.beta[0]`` (``params["const"]``) is
   the mean of the differenced series. On the same AR(1) data the two
   differ by the factor :math:`1 - \phi`:

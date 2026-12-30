@@ -487,7 +487,7 @@ class VECMResult(
         return np.asarray(self.beta / pivots, dtype=np.float64)
 
     def normalized_alpha(self, *, on: int = 0) -> npt.NDArray[np.float64]:
-        """Adjustment loadings rescaled to pair with :meth:`normalized_beta`.
+        """Adjustment loadings rescaled to pair with :meth:`~.VECMResult.normalized_beta`.
 
         Rescaling a cointegrating vector rescales its loading inversely, so the
         product and every test statistic are invariant and only the split
@@ -800,7 +800,8 @@ class VECMResult(
             variable: One of :attr:`names`.
 
         Returns:
-            A :class:`_WaldTest` with ``rank`` degrees of freedom.
+            A :class:`~cultivars_engine._internals._tests._WaldTest` with
+            ``rank`` degrees of freedom.
 
         Raises:
             SpecificationError: If the variable is unknown, or the rank is zero
@@ -878,8 +879,8 @@ class VECMResult(
             effect: The equation the restriction applies to.
 
         Returns:
-            A :class:`_WaldTest` with ``order - 1 + (rank > 0)`` degrees
-            of freedom.
+            A :class:`~cultivars_engine._internals._tests._WaldTest` with
+            ``order - 1 + (rank > 0)`` degrees of freedom.
 
         Raises:
             SpecificationError: If either name is unknown, they are the same
@@ -1019,7 +1020,7 @@ class VECMResult(
         flagged first.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.VECMResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1075,7 +1076,7 @@ class VECM(_VectorErrorCorrectionModel[VECMResult]):
     counts lags of the *levels* system, so ``order=p`` carries ``p - 1``
     lagged differences and the inherited ``lag_order_selection`` chooses it
     the standard way, on the unrestricted levels VAR. The rank is a property
-    of the data, not of this object, so ``rank_test()`` -- the trace and
+    of the data, not of this object, so :meth:`~.VECM.rank_test` -- the trace and
     maximum-eigenvalue sequence with simulated critical values -- can be read
     from a model built at any rank before committing to one.
 
@@ -1094,7 +1095,7 @@ class VECM(_VectorErrorCorrectionModel[VECMResult]):
             irrelevant without a block.
 
     See Also:
-        * :class:`VECMResult` -- the record ``fit()`` returns.
+        * :class:`VECMResult` -- the record :meth:`~.VECM.fit` returns.
         * :class:`VECMX` -- the conditional model with weakly exogenous
           integrated regressors.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`
@@ -1490,9 +1491,9 @@ class VECMXResult(VECMResult):
         x_{t-i} + \mu_t + u_t` reproduces every fitted value exactly.
 
         Returns:
-            A :class:`_ConditionalLevels` record with ``phi`` of shape
-            ``(p, k_y, k_y)``, ``impact`` of ``(k_y, k_x)`` and ``exog_lags``
-            of ``(p, k_y, k_x)``.
+            A :class:`~cultivars_engine._internals._levels._ConditionalLevels`
+            record with ``phi`` of shape ``(p, k_y, k_y)``, ``impact`` of
+            ``(k_y, k_x)`` and ``exog_lags`` of ``(p, k_y, k_x)``.
 
         Example:
             >>> import numpy as np
@@ -1538,7 +1539,7 @@ class VECMXResult(VECMResult):
 
     @property
     def companion(self) -> npt.NDArray[np.float64]:
-        """Unavailable: a conditional model has no closed companion.
+        """Unavailable, because a conditional model has no closed companion.
 
         Raises:
             SpecificationError: Always.
@@ -1784,7 +1785,7 @@ class VECMXResult(VECMResult):
         modelled and then the exogenous variables.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.VECMXResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1892,7 +1893,7 @@ class VECMX(_ExogenousVectorErrorCorrectionModel[VECMXResult]):
     gets equations, the exogenous block ``x`` is carried through the
     cointegrating space, the lagged differences and, by default, a
     contemporaneous difference, but is never modelled. The rank may reach
-    ``k_y``, and the inherited ``rank_test()`` reads it against the
+    ``k_y``, and the inherited :meth:`~.VECMX.rank_test` reads it against the
     conditional null distribution, whose critical values are materially
     larger than the closed-system ones. This is the unit specification a
     :class:`~cultivars.multivariate.reduced_form.closed_global.GVAR` links,
@@ -1913,7 +1914,7 @@ class VECMX(_ExogenousVectorErrorCorrectionModel[VECMXResult]):
         _contemporaneous: Whether the current exogenous difference enters.
 
     See Also:
-        * :class:`VECMXResult` -- the record ``fit()`` returns.
+        * :class:`VECMXResult` -- the record :meth:`~.VECMX.fit` returns.
         * :class:`VECM` -- the closed model, the case where the exogenous
           block is empty.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARX`

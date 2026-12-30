@@ -75,14 +75,14 @@ conditional estimate, and hands a ``_FractionalIntegrationObjective`` to
 ``_maximize_likelihood``. The objective's ``differenced`` applies
 ``fractional_difference`` with the weights of
 ``fractional_difference_weights``, and its ``state_space`` builds the
-short-memory block through ``_LinearGaussianStateSpace._from_arma``,
+short-memory block through
+:meth:`~cultivars_engine._internals._substrates._LinearGaussianStateSpace._from_arma`,
 the same form :mod:`~cultivars.univariate.box_jenkins` uses. The packed
-``_FractionalIntegrationFit`` is assembled by
-:meth:`ARFIMAResult._from_fit`. Semiparametric estimates of :math:`d`
-that need no short-memory specification are
-:func:`~cultivars.diagnostics.long_memory.gph` and
-:func:`~cultivars.diagnostics.long_memory.local_whittle`; long memory in
-the variance is :class:`~cultivars.univariate.conditional_variance.FIGARCH`.
+``_FractionalIntegrationFit`` is assembled by ``ARFIMAResult._from_fit``.
+Semiparametric estimates of :math:`d` that need no short-memory specification
+are :func:`~cultivars.diagnostics.long_memory.gph` and
+:func:`~cultivars.diagnostics.long_memory.local_whittle`; long memory in the
+variance is :class:`~cultivars.univariate.conditional_variance.FIGARCH`.
 
 References:
     Granger, C. W. J., & Joyeux, R. (1980). An introduction to
@@ -254,7 +254,7 @@ class ARFIMAResult(
     """Observations the likelihood was evaluated on."""
 
     n_params: float
-    """Free parameters: the mean if estimated, ``d``, ``p + q``, and ``sigma2``."""
+    """Free parameters, counting the mean if estimated, ``d``, ``p + q`` and ``sigma2``."""
 
     order: tuple[int, int]
     """Short-memory ``(p, q)``."""
@@ -418,7 +418,7 @@ class ARFIMAResult(
         range the estimator confines ``d`` to.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> import numpy as np

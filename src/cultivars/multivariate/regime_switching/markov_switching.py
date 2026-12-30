@@ -330,7 +330,7 @@ class MarkovSwitchingVARResult(_SummaryMixin, _ComparisonMixin):
     """``Pr(S_t = m | y_1..T)``, shape ``(nobs, M)``. Kept out of the repr."""
 
     ergodic_prob: npt.NDArray[np.float64] = field(repr=False)
-    """The stationary distribution of :attr:`transition`, shape ``(M,)``. Kept out of the repr."""
+    """The stationary distribution of ``transition``, shape ``(M,)``. Kept out of the repr."""
 
     expected_durations: npt.NDArray[np.float64] = field(repr=False)
     """``1 / (1 - P_mm)`` per regime, in periods. Kept out of the repr."""
@@ -351,7 +351,7 @@ class MarkovSwitchingVARResult(_SummaryMixin, _ComparisonMixin):
     """Effective sample size ``n - p``."""
 
     n_params: float
-    """Free parameters: transitions, the switching and common blocks, the covariance(s)."""
+    """Free parameters across transitions, the switching and common blocks and the covariance(s)."""
 
     label_ordering: str
     """The quantity regimes were sorted by, ascending."""
@@ -801,7 +801,8 @@ class MarkovSwitchingVARResult(_SummaryMixin, _ComparisonMixin):
         :meth:`regime` view.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.MarkovSwitchingVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -924,7 +925,7 @@ class MarkovSwitchingVAR(_MarkovSwitchingVectorAutoRegressionModel[MarkovSwitchi
         _sw_var: Whether the covariance switches.
 
     See Also:
-        * :class:`MarkovSwitchingVARResult` -- the record ``fit()`` returns.
+        * :class:`MarkovSwitchingVARResult` -- the record :meth:`~.MarkovSwitchingVAR.fit` returns.
         * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`
           -- the one-regime model, and the first screening start.
 
@@ -1147,7 +1148,8 @@ class MarkovSwitchingSVARResult(_SummaryMixin):
             regime: Regime label in ``0..M-1``.
 
         Returns:
-            The :class:`StructuralResult` identified from that regime.
+            The :class:`~cultivars_engine._core._protocols.StructuralResult`
+            identified from that regime.
 
         Raises:
             SpecificationError: If ``regime`` is out of range.
@@ -1244,7 +1246,8 @@ class MarkovSwitchingSVARResult(_SummaryMixin):
         common-restriction, frozen-regime and label-ordering notes.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.MarkovSwitchingSVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1320,7 +1323,7 @@ class MarkovSwitchingSVAR:
         _order: The recursive ordering, or ``None`` for ``names`` order.
 
     See Also:
-        * :class:`MarkovSwitchingSVARResult` -- the record ``identify()``
+        * :class:`MarkovSwitchingSVARResult` -- the record :meth:`~.MarkovSwitchingSVAR.identify`
           returns.
         * :class:`~cultivars.multivariate.structural.zero_restrictions.RecursiveSVAR`
           -- the scheme applied per regime by default.
@@ -1607,7 +1610,7 @@ class MarkovSwitchingDFMResult(_SummaryMixin):
     """The maximized Kim-approximate log-likelihood."""
 
     n_params: int
-    """Free parameters the likelihood was maximized over: ``2 n_series + 5``."""
+    """Free parameters the likelihood was maximized over, ``2 n_series + 5``."""
 
     converged: bool
     """Whether the optimizer reported convergence."""
@@ -1709,7 +1712,8 @@ class MarkovSwitchingDFMResult(_SummaryMixin):
         the identification convention and the chronology accessor.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.MarkovSwitchingDFMResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1783,7 +1787,7 @@ class MarkovSwitchingDFM:
         _series_names: The resolved series labels.
 
     See Also:
-        * :class:`MarkovSwitchingDFMResult` -- the record ``fit()`` returns.
+        * :class:`MarkovSwitchingDFMResult` -- the record :meth:`~.MarkovSwitchingDFM.fit` returns.
         * :class:`MarkovSwitchingVAR` -- the switching model without the
           factor structure, for a handful of series.
 

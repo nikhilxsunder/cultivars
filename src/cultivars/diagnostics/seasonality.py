@@ -154,7 +154,7 @@ class SeasonalUnitRootTest(UnitRootTest):
 
     one factor per frequency :math:`\omega_k = 2\pi k / s`, and a
     seasonal test is a question asked at each factor. This record is a
-    :class:`UnitRootTest` whose ``companions`` are the other frequencies
+    :class:`.UnitRootTest` whose ``companions`` are the other frequencies
     of the same regression, and whose rows may reject in different
     tails: HEGY's :math:`t` statistics at the two real roots,
     :math:`\omega = 0` and :math:`\omega = \pi`, reject in the lower
@@ -181,7 +181,7 @@ class SeasonalUnitRootTest(UnitRootTest):
 
     See Also:
         * :func:`hegy` and :func:`canova_hansen` -- the producers.
-        * :class:`UnitRootTest` -- the base, with the zero-frequency
+        * :class:`.UnitRootTest` -- the base, with the zero-frequency
           tests.
         * :func:`~cultivars.diagnostics.unit_roots.kpss` -- the
           zero-frequency counterpart of Canova-Hansen.
@@ -220,7 +220,7 @@ class SeasonalUnitRootTest(UnitRootTest):
     """
 
     family: str
-    """Which test: ``"HEGY"``, unit root under the null, or ``"Canova-Hansen"``, stationarity."""
+    """The test, ``"HEGY"`` (unit root under the null) or ``"Canova-Hansen"`` (stationarity)."""
 
     period: int
     """Seasonal period :math:`s`; even, since the Nyquist root :math:`\\omega = \\pi` is tested."""

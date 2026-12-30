@@ -77,7 +77,7 @@ validates and sorts the levels, runs the :math:`k \times Q` programs over
 the shared design, computes the unconditional-quantile benchmark losses,
 and packs a ``_VectorQuantileFit``. :class:`QVARResult` takes its summary
 from ``_SummaryMixin`` and builds each level's companion through
-:func:`~cultivars_engine._core.companion_matrix`. The conditional-mean system on
+:func:`~cultivars_engine._core._matrices._companion_matrix`. The conditional-mean system on
 the same design is
 :mod:`~cultivars.multivariate.reduced_form.vector_autoregression`; the
 other members of this package model the mean's coefficients as functions
@@ -276,7 +276,7 @@ class QVARResult(_SummaryMixin):
     order: int
     """The autoregressive order ``p``."""
     trend: str
-    """The deterministic specification: ``"n"``, ``"c"`` or ``"ct"``."""
+    """The deterministic specification, ``"n"``, ``"c"`` or ``"ct"``."""
     quantiles: tuple[float, ...]
     """The estimated levels, ascending, each strictly inside ``(0, 1)``."""
     coefficient_stacks: npt.NDArray[np.float64] = field(repr=False)

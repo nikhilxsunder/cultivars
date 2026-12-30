@@ -73,13 +73,14 @@ Layout. :class:`SparseVAR` validates the specification on
 level, solves each level through ``_solve_penalized`` -- the lasso and
 group penalties directly, the adaptive lasso with ridge-pilot weights,
 SCAD and MCP through ``_nonconvex_weights`` and a reweighted pass -- on
-``_fista_penalized`` from ``_internals._solvers``, selects by rolling
-origin, and packs a ``_VectorSparseFit``. :class:`SparseVARResult` takes
-the summary from ``_SummaryMixin`` and computes ``ma_representation``
-and ``granger_adjacency`` itself. The penalty names are
+``_fista_penalized`` from
+:mod:`_internals._solvers <cultivars_engine._internals._solvers>`, selects by
+rolling origin, and packs a ``_VectorSparseFit``. :class:`SparseVARResult`
+takes the summary from ``_SummaryMixin`` and computes ``ma_representation`` and
+``granger_adjacency`` itself. The penalty names are
 :data:`~cultivars.typing.Penalty`. The second-stage precision network is
-:mod:`~cultivars.multivariate.large_dim.graphical`; the shrinkage
-alternatives are :mod:`~cultivars.multivariate.large_dim.bayesian` and
+:mod:`~cultivars.multivariate.large_dim.graphical`; the shrinkage alternatives
+are :mod:`~cultivars.multivariate.large_dim.bayesian` and
 :mod:`~cultivars.multivariate.large_dim.gibbs`.
 
 References:
@@ -277,7 +278,7 @@ class SparseVARResult(_SummaryMixin):
     order: int
     """The autoregressive order ``p``."""
     trend: str
-    """The deterministic specification: ``"n"``, ``"c"`` or ``"ct"``."""
+    """The deterministic specification, ``"n"``, ``"c"`` or ``"ct"``."""
     coefficients: npt.NDArray[np.float64] = field(repr=False)
     """``(p, k, k)`` lag stack at the selected penalty, original units. Kept out of the repr."""
     deterministic: npt.NDArray[np.float64] = field(repr=False)
@@ -289,7 +290,7 @@ class SparseVARResult(_SummaryMixin):
     fittedvalues: npt.NDArray[np.float64] = field(repr=False)
     """``(nobs, k)`` one-step means over the effective sample. Kept out of the repr."""
     penalty: str
-    """The penalty family: ``lasso``, ``adaptive``, ``scad``, ``mcp`` or ``group``."""
+    """The penalty family, ``lasso``, ``adaptive``, ``scad``, ``mcp`` or ``group``."""
     lam: float
     """The penalty level estimated at, on the standardized scale."""
     lambda_path: npt.NDArray[np.float64] = field(repr=False)

@@ -76,7 +76,7 @@ the frozen record ``fit()`` returns, with ``decompose``, ``forecast``,
 ``predict`` and ``spectral_state``; :class:`NSSDNStage` and
 :class:`NSSDNPenalties` are the schedule records the constructor takes;
 :class:`NSSDNSpectralState` is the measure-valued reading returned by
-``spectral_state()``; :class:`NSSDNSummaryTable` and
+:meth:`~cultivars.experimental.spectral.NSSDNResult.spectral_state`; :class:`NSSDNSummaryTable` and
 :class:`NSSDNInformationCriteria` are the reporting records;
 :class:`NSSDNAlignment`, :class:`NSSDNObjective`, :class:`NSSDNScaling`
 and :class:`NSSDNTransition` are the categorical option aliases; and

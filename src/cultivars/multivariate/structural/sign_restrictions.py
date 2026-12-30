@@ -251,7 +251,7 @@ class SignRestrictedSVARResult(_SummaryMixin):
     """The ``(n_accepted, k, k)`` accepted impact matrices. Kept out of the repr."""
 
     shock_names: tuple[str, ...]
-    """One label per column: declared shocks first, then ``unrestricted1 ...``."""
+    """One label per column, declared shocks first, then ``unrestricted1 ...``."""
 
     horizons: tuple[int, ...]
     """Leads at which the traditional signs were imposed."""
@@ -466,7 +466,8 @@ class SignRestrictedSVARResult(_SummaryMixin):
         the pointwise-quantile caveat.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.SignRestrictedSVARResult.summary`.
 
         Example:
             >>> import numpy as np

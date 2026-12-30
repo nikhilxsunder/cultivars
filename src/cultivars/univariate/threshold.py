@@ -304,7 +304,7 @@ class SETARResult(_ObservedRegimeResult):
 
     @property
     def regime_weight(self) -> npt.NDArray[np.float64]:
-        """Indicator of the upper regime: ``1.0`` above the threshold, else ``0.0``.
+        """Indicator of the upper regime, ``1.0`` above the threshold and ``0.0`` otherwise.
 
         The comparison is strict on the upper side, matching the estimator's
         ``z <= r`` assignment to the lower regime, so a transition value
@@ -346,7 +346,7 @@ class SETARResult(_ObservedRegimeResult):
                 system is read through, strictly positive.
 
         Returns:
-            The :class:`NonlinearSSM` with ``max(order, delay)`` states.
+            The :class:`.NonlinearSSM` with ``max(order, delay)`` states.
 
         Raises:
             SpecificationError: If the transition variable is external

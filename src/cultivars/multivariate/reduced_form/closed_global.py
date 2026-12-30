@@ -327,7 +327,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
     """Variables each unit contributes; the partition of the ``k`` global columns."""
 
     order: int
-    """Lags of the global system: the deepest levels lag any unit uses."""
+    """Lags of the global system, the deepest levels lag any unit uses."""
 
     trend: str
     """Deterministic specification of the global representation, ``"n"``, ``"c"`` or ``"ct"``."""
@@ -359,7 +359,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
     r"""The ``(nobs, k)`` global innovations :math:`G_0^{-1} u_t` on the common sample."""
 
     nobs: int
-    """Rows of the common sample: the shortest unit residual series."""
+    """Rows of the common sample, the shortest unit residual series."""
 
     units: tuple[VARXResult | VECMXResult, ...]
     """The fitted unit results in global column order, exactly as they were passed in."""
@@ -777,7 +777,7 @@ class GVARResult(_SummaryMixin, _VectorPropagationMixin):
         propagation pair; an ill-conditioned linkage is flagged first.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind :meth:`~.GVARResult.summary`.
 
         Example:
             >>> import numpy as np

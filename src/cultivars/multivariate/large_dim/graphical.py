@@ -74,16 +74,17 @@ Layout. :class:`GraphicalVAR` validates the specification on
 ``_SparseVectorAutoRegressionModel`` in ``_internals`` and shares its
 first stage with :class:`~cultivars.multivariate.large_dim.sparse.SparseVAR`:
 ``_fit_sparse`` builds the geometric path, solves each level with
-``_fista_penalized`` from ``_internals._solvers`` warm-started along the
-path, and selects by rolling-origin error; ``_fit_graphical`` then runs
-the nodewise regressions on the residuals with the same solver under
+``_fista_penalized`` from
+:mod:`_internals._solvers <cultivars_engine._internals._solvers>` warm-started
+along the path, and selects by rolling-origin error; ``_fit_graphical`` then
+runs the nodewise regressions on the residuals with the same solver under
 K-fold selection and packs a ``_VectorGraphicalFit``.
 :class:`GraphicalVARResult` extends
 :class:`~cultivars.multivariate.large_dim.sparse.SparseVARResult`, which
 supplies the closed-system surface, ``granger_adjacency`` and the path
 diagnostics. The forecast-error-variance reading of connectedness is
-:mod:`~cultivars.multivariate.large_dim.spillover`; the shrinkage
-alternative to sparsity is :mod:`~cultivars.multivariate.large_dim.gibbs`.
+:mod:`~cultivars.multivariate.large_dim.spillover`; the shrinkage alternative
+to sparsity is :mod:`~cultivars.multivariate.large_dim.gibbs`.
 
 References:
     Barigozzi, M., & Brownlees, C. (2019). NETS: Network estimation for

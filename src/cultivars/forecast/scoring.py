@@ -268,7 +268,7 @@ class DensityScoreResult(_SummaryMixin):
         are exact, and that the averaging is for display only.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.DensityScoreResult.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
@@ -490,7 +490,7 @@ class DensityScore:
         The CRPS is computed on every ``(horizon, series)`` column at
         once by flattening the sample to ``(n_draws, h * k)``; the energy
         score once per horizon on the ``(n_draws, k)`` joint sample; the
-        log score through :meth:`_kernel_log_score`; and the point losses
+        log score through ``_kernel_log_score``; and the point losses
         from the sample mean (squared error) and median (absolute error).
         Deterministic: nothing here draws.
 

@@ -245,7 +245,7 @@ class StudentBVARResult(_VectorPosteriorDrawsResult):
     order: int
     """The autoregressive order ``p``."""
     trend: str
-    """The deterministic specification: ``"n"``, ``"c"`` or ``"ct"``."""
+    """The deterministic specification, ``"n"``, ``"c"`` or ``"ct"``."""
     prior_label: str
     """Short description of the prior estimated under."""
     coefficients: npt.NDArray[np.float64] = field(repr=False)
@@ -261,7 +261,7 @@ class StudentBVARResult(_VectorPosteriorDrawsResult):
     sigma_draws: npt.NDArray[np.float64] = field(repr=False)
     """``(S, k, k)`` scale-matrix draws. Kept out of the repr."""
     df: float
-    """Degrees of freedom: posterior mean of the kept draws, or the stated value."""
+    """Degrees of freedom, the posterior mean of the kept draws or the stated value."""
     df_draws: npt.NDArray[np.float64] = field(repr=False)
     """``(S,)`` kept degrees-of-freedom draws; shape ``(0,)`` when fixed. Kept out of the repr."""
     weight_mean: npt.NDArray[np.float64] = field(repr=False)

@@ -374,7 +374,8 @@ class FactorAugmentedSVARResult(_SummaryMixin):
         slow-variable cleaning.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.FactorAugmentedSVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -458,7 +459,7 @@ class FactorAugmentedSVAR(_IdentificationModel[FactorAugmentedSVARResult]):
             the observed block last.
 
     See Also:
-        * :class:`FactorAugmentedSVARResult` -- the record ``identify()``
+        * :class:`FactorAugmentedSVARResult` -- the record :meth:`~.FactorAugmentedSVAR.identify`
           returns.
         * :class:`~cultivars.multivariate.structural.zero_restrictions.RecursiveSVAR`
           -- the default factor-space scheme.

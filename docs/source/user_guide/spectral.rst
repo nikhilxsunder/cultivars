@@ -117,9 +117,9 @@ The argument names for bands differ by class:
      - ``low=6.0, high=32.0`` (periods)
    * - ``ButterworthFilter``
      - ``period=32.0`` (cutoff period), ``order=2``
-   * - ``SpectralCausalityResult.band``
+   * - :meth:`.SpectralCausalityResult.band`
      - ``low_period=..., high_period=...`` (keyword-only)
-   * - ``WaveletCoherenceResult.lead``
+   * - :meth:`.WaveletCoherenceResult.lead`
      - ``scale_band=(low, high)`` (periods, inclusive)
 
 Nonparametric spectra from data
@@ -628,9 +628,9 @@ only, the second series lagging by three observations:
 Level 4 (periods 16 to 32) holds the cycle's variance; coherence is
 significant throughout the first half and nowhere in the second, which
 no full-sample spectrum can show; and ``lead`` recovers the three-period
-delay. ``MODWTResult`` also gives ``coefficients``, ``scaling``,
+delay. :class:`~cultivars.spectral.wavelets.MODWTResult` also gives ``coefficients``, ``scaling``,
 ``degrees_of_freedom``, ``variance_interval(alpha)``, ``scales`` and
-``summary()``; ``WaveletCoherenceResult`` gives ``phase``, ``scales``,
+``summary()``; :class:`~cultivars.spectral.wavelets.WaveletCoherenceResult` gives ``phase``, ``scales``,
 ``cone`` (``True`` inside the cone of influence), ``significance`` and
 ``summary()``.
 
@@ -710,7 +710,7 @@ Nuances and gotchas
   at :math:`\pi`. Welch uses the segment's grid, ``segment // 2 + 1``
   points. Check ``np.allclose`` on the two ``frequencies`` arrays before
   comparing ordinates.
-* **Phase signs differ between modules.** ``SpectralDensityResult.phase``
+* **Phase signs differ between modules.** :meth:`.SpectralDensityResult.phase`
   is negative when ``cause`` leads ``effect``. ``WaveletCoherenceResult``
   ``phase`` and ``lead`` are positive when the *first* series leads.
 * **Axis order of causality arrays is** ``[effect, cause]``.
@@ -728,7 +728,7 @@ Nuances and gotchas
   ``ceil(cutoff)`` rows at each edge as ``provisional`` (80 of 240 at
   ``penalty=1600``); a sample shorter than twice the cutoff is
   provisional throughout.
-* **The band-pass "trend" is not a trend.** ``BandPassResult.trend`` is
+* **The band-pass "trend" is not a trend.** :attr:`.BandPassResult.trend` is
   the input minus the cycle, so it holds the frequencies above the band
   as well as below it. Its summary's "cycle share of variance" uses that
   trend, so for a trending level it is close to zero; filter a detrended
@@ -746,7 +746,7 @@ Nuances and gotchas
   :math:`(2^j - 1)(L - 1)` coefficients at level :math:`j` wrap around,
   and the variance excludes them, so the deepest level has very few
   degrees of freedom (``degrees_of_freedom`` shows it). Coherence inside
-  ``cone`` is contaminated by padding; ``significant()`` and ``lead``
+  ``cone`` is contaminated by padding; :meth:`~cultivars.spectral.wavelets.WaveletCoherenceResult.significant` and ``lead``
   ignore it, and ``significant()`` raises if ``surrogates=0``.
 * **Univariate inputs.** ``MODWT``, ``TurningPoints`` and
   ``WaveletCoherence`` take 1-D series; the periodogram estimators and

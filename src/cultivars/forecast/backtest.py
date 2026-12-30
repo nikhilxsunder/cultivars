@@ -68,7 +68,7 @@ is the exact sample CRPS, ``_kernel_log_score`` the negative log
 predictive density by Gaussian kernel, and ``_pinball_loss`` the
 quantile loss; ``PredictiveResult`` is the protocol that marks a result
 as a density forecaster, and ``_validate_names`` / ``_variable_names``
-resolve the series labels. :class:`~cultivars_engine._internals._SummaryMixin`
+resolve the series labels. :class:`~cultivars_engine._internals._mixins._SummaryMixin`
 gives the record its ``summary()``, ``str()``, and notebook rendering.
 
 References:
@@ -306,7 +306,7 @@ class BacktestResult(_SummaryMixin):
 
     @property
     def is_density(self) -> bool:
-        """Whether predictive draws were recorded, which the density losses and :meth:`record` need.
+        """Whether predictive draws were recorded, which the density losses and ``record()`` need.
 
         ``paths is not None``.
         """
@@ -656,7 +656,7 @@ class BacktestResult(_SummaryMixin):
         tools the record can feed.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.BacktestResult.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
@@ -1094,7 +1094,7 @@ class Backtest:
 
         The loop the class exists for. At each origin the fitting function
         is called on the window, the result is asked to forecast through
-        :meth:`_forecast`, and the forecast is stored beside the outcomes
+        ``_forecast``, and the forecast is stored beside the outcomes
         ``endog[origin : origin + horizons]``. Whether the exercise is a
         point or a density backtest is decided by the first origin's
         forecast and then enforced: every origin must produce the same

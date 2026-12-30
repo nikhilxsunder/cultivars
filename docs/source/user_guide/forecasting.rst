@@ -138,25 +138,25 @@ were read from the source; defaults differ between families.
    * - Result
      - Method
      - Returns
-   * - ``VARResult``, ``VARMAResult``, ``VECMResult``, ``GVARResult``,
-       ``MFVARResult``
+   * - :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult`, :class:`~cultivars.multivariate.reduced_form.moving_average.VARMAResult`, :class:`~cultivars.multivariate.reduced_form.error_correction.VECMResult`, :class:`~cultivars.multivariate.reduced_form.closed_global.GVARResult`,
+       :class:`~cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult`
      - ``forecast(steps=1)``
      - ``(steps, k)`` point path
-   * - ``VARXResult``, ``VECMXResult``, ``MIDASVARResult``
+   * - :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARXResult`, :class:`~cultivars.multivariate.reduced_form.error_correction.VECMXResult`, :class:`~cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult`
      - ``forecast(steps=1, *, exog_future=...)``
        (``exog_high_future`` for MIDAS)
      - ``(steps, k)``; the future exogenous path is required
-   * - ``PanelVARResult``
+   * - :class:`~cultivars.multivariate.reduced_form.panel.PanelVARResult`
      - ``forecast(steps=1, *, unit=None)``
      - ``(steps, k)`` for one unit
-   * - ``TVARResult``, ``STVARResult``
+   * - :class:`~cultivars.multivariate.nonlinear.threshold.TVARResult`, :class:`~cultivars.multivariate.nonlinear.smooth_transition.STVARResult`
      - ``forecast(steps=1, *, transition_future=None)``
      - ``(steps, k)`` point path
-   * - ``DFMResult``
+   * - :class:`~cultivars.multivariate.large_dim.dynamic_factor.DFMResult`
      - ``forecast(steps=8)``
      - ``(steps, n_series)`` in original units
-   * - ``BVARResult``, ``GibbsBVARResult``, ``StudentBVARResult``,
-       ``BVARSVResult``, ``HierarchicalBVARResult``
+   * - :class:`~cultivars.multivariate.large_dim.bayesian.BVARResult`, :class:`~cultivars.multivariate.large_dim.gibbs.GibbsBVARResult`, :class:`~cultivars.multivariate.large_dim.student.StudentBVARResult`,
+       :class:`~cultivars.multivariate.large_dim.volatility.BVARSVResult`, ``HierarchicalBVARResult``
      - ``forecast_paths(steps=8, *, seed=None)``;
        ``forecast(steps=8, *, seed=None)``
      - ``(n_kept, steps, k)`` draws; ``(steps, k, 3)`` summary
@@ -167,35 +167,35 @@ were read from the source; defaults differ between families.
      - ``forecast_paths(steps=8, *, n_draws=None, seed=None)``;
        ``forecast(...)``
      - mixture draws; ``(steps, k, 3)`` summary
-   * - ``QVARResult``
+   * - :class:`~cultivars.multivariate.nonlinear.quantile.QVARResult`
      - ``forecast(quantile)``
      - ``(k,)`` one-step quantile forecast
-   * - ``FunctionalCoefficientVARResult``
+   * - :class:`~cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult`
      - ``forecast()``
      - ``(k,)`` one-step forecast
-   * - ``FunctionalVARResult``
+   * - :class:`~cultivars.multivariate.reduced_form.functional.FunctionalVARResult`
      - ``forecast_curves(steps=1)``
      - forecast curves
-   * - ``DynamicNelsonSiegelResult``
+   * - :class:`~cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult`
      - ``forecast(steps)``
      - tuple ``(mean, std)``, each ``(steps, p)``
-   * - ``UnobservedComponentsResult``
+   * - :class:`~cultivars.univariate.unobserved_components.UnobservedComponentsResult`
      - ``forecast(steps)``
      - tuple ``(mean, std)``, each ``(steps,)``
-   * - ``UCSVPosterior``
+   * - :class:`~cultivars.univariate.stochastic_volatility.UCSVPosterior`
      - ``forecast(steps, *, n_paths=2000, seed=None)``
      - ``(n_paths, steps)`` predictive draws
-   * - ``SVResult``
+   * - :class:`~cultivars.univariate.stochastic_volatility.SVResult`
      - ``forecast_variance(steps)``
      - ``(steps,)`` expected variance
 
 **No forecast method.** The univariate linear and nonlinear results do not
-forecast: ``ARResult``, ``ARMAResult`` (returned by ``ARMA``, ``ARIMA``,
-``SARIMA``), the GARCH family (``GARCHResult``, ``FIGARCHResult``,
-``ARMAGARCHResult``, ``ARMAFIGARCHResult``), ``SETARResult``,
-``STARResult``, ``MarkovSwitchingARResult`` and ``SVPosterior`` have
-neither ``forecast`` nor ``forecast_paths``. ``ARNNResult`` and
-``TARNNResult`` have ``predict(features)``, a one-step map from a design
+forecast: :class:`~cultivars.univariate.autoregression.ARResult`, :class:`~cultivars.univariate.box_jenkins.ARMAResult` (returned by :class:`~cultivars.univariate.box_jenkins.ARMA`, :class:`~cultivars.univariate.box_jenkins.ARIMA`,
+:class:`~cultivars.univariate.box_jenkins.SARIMA`), the GARCH family (``GARCHResult``, ``FIGARCHResult``,
+:class:`~cultivars.univariate.conditional_variance.ARMAGARCHResult`, ``ARMAFIGARCHResult``), ``SETARResult``,
+:class:`~cultivars.univariate.smooth_transition.STARResult`, ``MarkovSwitchingARResult`` and ``SVPosterior`` have
+neither ``forecast`` nor ``forecast_paths``. :class:`~cultivars.univariate.mean_function.ARNNResult` and
+:class:`~cultivars.univariate.mean_function.TARNNResult` have ``predict(features)``, a one-step map from a design
 matrix you build. The section `Backtesting a model without forecast()`_
 shows how to evaluate these models anyway.
 
@@ -776,7 +776,7 @@ How the pieces connect
   Bayesian VARs, ``ConditionalForecastResult`` and
   ``ModelCombinationSelection`` satisfy it, and so does any object of your
   own with that method.
-- ``BacktestResult.losses`` feeds
+- :meth:`.BacktestResult.losses` feeds
   :class:`~cultivars.forecast.comparison.ForecastComparison`,
   :func:`~cultivars.forecast.comparison.giacomini_white` and, stacked as
   columns, :func:`~cultivars.forecast.confidence_set.model_confidence_set`.
@@ -798,10 +798,10 @@ Nuances and gotchas
   pass ``steps``.
 - **The univariate families do not forecast.** AR, ARMA/ARIMA/SARIMA,
   GARCH-type, SETAR, STAR and Markov-switching results have no
-  ``forecast``. A ``Backtest`` on them raises ``SpecificationError``
+  ``forecast``. A ``Backtest`` on them raises :class:`~cultivars.exceptions.SpecificationError`
   ("offers neither forecast_paths() nor forecast(); pass predict=").
   Write a hook as shown above. There is no conditional-variance forecast on
-  GARCH results; ``SVResult.forecast_variance`` is the only variance
+  GARCH results; :meth:`.SVResult.forecast_variance` is the only variance
   forecast among univariate results.
 - **Tuple-returning forecasts are misread by Backtest.**
   ``UnobservedComponentsResult.forecast`` and
@@ -837,19 +837,19 @@ Nuances and gotchas
 - **Minimum window lengths.** ``ForecastComparison`` and the forecast tests
   need at least 8 origins; ``Calibration`` needs 10;
   ``model_confidence_set`` needs ``n_bootstrap >= 100``.
-- **Density backtests need a seed.** ``run()`` without ``seed`` gives
+- **Density backtests need a seed.** :meth:`~cultivars.forecast.backtest.Backtest.run` without ``seed`` gives
   different paths on every run, even when the fitting function seeds the
   posterior sampler, because the predictive shocks are drawn separately.
 - **Every origin must produce the same kind of forecast.** A density
   backtest whose hook returns a different number of draws at different
-  origins raises ``DimensionError`` rather than padding.
+  origins raises :class:`~cultivars.exceptions.DimensionError` rather than padding.
 - **Shape detection by size.** The harness recognizes a ``(steps, k, 3)``
   summary by shape. With ``k = 3``, ``horizons = 3`` and exactly 3
   predictive draws, a density forecast is misread as a summary and
   recorded as a point forecast. Use more than 3 draws.
 - **Multi-step calibration and Mincer-Zarnowitz over-reject.** Overlapping
   multi-step errors are serially correlated; the summaries of
-  ``Calibration`` and ``MincerZarnowitzTest`` say so. Read the formal
+  ``Calibration`` and :class:`~cultivars.forecast.comparison.MincerZarnowitzTest` say so. Read the formal
   verdicts at horizon one.
 
 See also

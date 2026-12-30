@@ -64,7 +64,7 @@ networks at every candidate split.
 
 Two commitments shape the surface. First, the training backend is a
 plug-in. Anything exposing ``fit(features, target) -> MeanPredictor``
-satisfies the ``MeanFunctionEngine`` protocol, so a torch, jax, or
+satisfies the :class:`.MeanFunctionEngine` protocol, so a torch, jax, or
 scikit-learn learner drops in by adapting one method. The package ships
 one reference implementation and maintains no others; the result
 records which engine trained it, because with a plug-in backend the
@@ -94,12 +94,13 @@ and an aligned ``threshold_variable`` on ``_NeuralThresholdModel``.
 calls ``engine.fit`` once (or once per regime, after ``trailing_lag``
 produces the split variable), and packs a ``_NeuralAutoRegressionFit``
 or ``_NeuralThresholdFit``. ``NumpyMLPEngine`` in
-``_internals._engines`` is the reference backend, returning a
-``MeanPredictor`` from ``_internals._predictors``. The results extend
-``_MeanFunctionResult``, whose ``_capacity_note``, ``_criteria_note``
-and ``_engine_note`` are the shared diagnostics, and each emits its
-mean as a ``NonlinearSSM`` through
-``NonlinearSSM._lag_stack_state_space``. Parametric nonlinear means
+:mod:`_internals._engines <cultivars_engine._internals._engines>` is the
+reference backend, returning a ``MeanPredictor`` from
+:mod:`_internals._predictors <cultivars_engine._internals._predictors>`. The
+results extend ``_MeanFunctionResult``, whose ``_capacity_note``,
+``_criteria_note`` and ``_engine_note`` are the shared diagnostics, and each
+emits its mean as a :class:`~cultivars.state_space.nonlinear.NonlinearSSM`
+through ``NonlinearSSM._lag_stack_state_space``. Parametric nonlinear means
 with coefficients are :mod:`~cultivars.univariate.threshold` and
 :mod:`~cultivars.univariate.smooth_transition`.
 
@@ -223,7 +224,7 @@ class ARNNResult(_MeanFunctionResult):
     """
 
     predictor: MeanPredictor
-    """The trained network; use :meth:`predict` rather than calling it."""
+    """The trained network; use :meth:`~.ARNNResult.predict` rather than calling it."""
 
     @classmethod
     def _from_fit(
@@ -283,7 +284,7 @@ class ARNNResult(_MeanFunctionResult):
                 ``[y_{t-1}, ..., y_{t-order}]`` to match how the learner was
                 trained. Passing them in the other order will not raise -- the
                 widths match -- it will silently return nonsense, so build the
-                matrix with :func:`~cultivars_engine._core.lag_matrix` rather than by
+                matrix with :func:`~cultivars_engine._core._matrices._lag_matrix` rather than by
                 hand.
 
         Returns:
@@ -341,7 +342,7 @@ class ARNNResult(_MeanFunctionResult):
                 system is read through, strictly positive.
 
         Returns:
-            The :class:`NonlinearSSM`.
+            The :class:`~cultivars.state_space.nonlinear.NonlinearSSM`.
 
         Raises:
             SpecificationError: If the variance is not strictly positive.
@@ -379,12 +380,13 @@ class ARNNResult(_MeanFunctionResult):
     def _summary_table(self) -> SummaryTable:
         """Structured summary rendered by every display path.
 
-        The coefficient table is empty by design; :class:`SummaryTable` omits
-        the block entirely when there are no rows, so the summary reads as
-        header plus diagnostics rather than as a table with a hole in it.
+        The coefficient table is empty by design;
+        :class:`~cultivars.summary.SummaryTable` omits the block entirely
+        when there are no rows, so the summary reads as header plus
+        diagnostics rather than as a table with a hole in it.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> import numpy as np
@@ -569,7 +571,7 @@ class TARNNResult(_MeanFunctionResult):
 
     @property
     def regime_weight(self) -> npt.NDArray[np.float64]:
-        """Indicator of the upper regime: ``1.0`` above the threshold, else ``0.0``.
+        """Indicator of the upper regime, ``1.0`` above the threshold and ``0.0`` otherwise.
 
         Strict on the upper side, matching the estimator's ``z <= r``
         assignment to the lower regime, so an observation landing exactly on
@@ -701,7 +703,7 @@ class TARNNResult(_MeanFunctionResult):
                 system is read through, strictly positive.
 
         Returns:
-            The :class:`NonlinearSSM`.
+            The :class:`~cultivars.state_space.nonlinear.NonlinearSSM`.
 
         Raises:
             SpecificationError: If the threshold variable is external --
@@ -769,7 +771,7 @@ class TARNNResult(_MeanFunctionResult):
         external-variable flag when it applies.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> import numpy as np

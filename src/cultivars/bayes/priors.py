@@ -23,11 +23,11 @@ r"""Priors for the Bayesian vector autoregressions: moments, dummies, and hierar
 
 A prior here is a frozen record that answers three questions about a VAR
 whose coefficients :math:`B` are ``(width, k)`` in design-column order:
-what the coefficients are centred on, :meth:`coefficient_mean`; how far
-the data may pull each one away, :meth:`coefficient_variance`; and which
+what the coefficients are centred on, :meth:`~.Prior.coefficient_mean`; how far
+the data may pull each one away, :meth:`~.Prior.coefficient_variance`; and which
 pseudo-observations, if any, are stacked under the sample,
-:meth:`dummy_observations`. Every model that takes ``prior=`` reads the
-prior through those three hooks and a :class:`~cultivars_engine._internals._PriorContext`
+:meth:`~.Prior.dummy_observations`. Every model that takes ``prior=`` reads the
+prior through those three hooks and a :class:`~cultivars_engine._internals._priors._PriorContext`
 describing the sample, so a prior knows nothing about the estimator and an
 estimator knows nothing about the prior beyond its moments and its rows.
 The Minnesota family lives in that interface directly. Litterman's prior
@@ -71,7 +71,7 @@ the same moments for the per-equation point path. The conjugate model
 refuses a prior whose variance does not factor rather than quietly
 pinning the weight itself. Second, hyperparameters are checked when they
 are used, not at construction: a prior is a plain frozen dataclass, and
-the ``SpecificationError`` for a negative tightness surfaces at the
+the :class:`~cultivars.exceptions.SpecificationError` for a negative tightness surfaces at the
 model's fit, where the context that makes the check meaningful exists.
 
 Layout. The nine classes defined here are the public priors:
@@ -85,9 +85,9 @@ under public names: :class:`NoPrior`, the identity of composition, and
 the two volatility-law priors :class:`VolatilityPrior` and
 :class:`RandomWalkVolatilityPrior`, which the stochastic-volatility
 models read and which do not enter coefficient composition at all. The
-abstract base :class:`~cultivars_engine._internals._Prior`, the adaptive base
-:class:`~cultivars_engine._internals._AdaptivePrior`, the composite built by
-``+``, and the :class:`~cultivars_engine._internals._PriorContext` record live in
+abstract base :class:`~cultivars_engine._internals._priors._Prior`, the adaptive base
+:class:`~cultivars_engine._internals._priors._AdaptivePrior`, the composite built by
+``+``, and the :class:`~cultivars_engine._internals._priors._PriorContext` record live in
 ``_internals``; the generalized-inverse-Gaussian sampler the
 Dirichlet-Laplace and Normal-Gamma conditionals need lives in ``_core``.
 The consumers are :class:`~cultivars.multivariate.large_dim.bayesian.BVAR`
@@ -299,7 +299,7 @@ class MinnesotaPrior(Prior):
         * :class:`SumOfCoefficientsPrior` and
           :class:`DummyInitialObservationPrior` -- the dummy-observation
           components, for stacking with ``+``.
-        * :func:`~cultivars_engine._core.minnesota_scales` -- the univariate
+        * :func:`~cultivars_engine._core._estimators._minnesota_scales` -- the univariate
           residual scales :math:`s_i`, computed once per sample by the
           estimator and passed in through the context.
 
@@ -399,7 +399,7 @@ class MinnesotaPrior(Prior):
     both. Must be positive when given.
     """
     persistence: float | Sequence[float] = 1.0
-    """Prior mean of each variable's own first lag: a scalar, or one value per variable.
+    """Prior mean of each variable's own first lag, a scalar or one value per variable.
 
     One is the random-walk prior for series in levels; zero suits
     differenced or otherwise stationary data; a value between is a stated
@@ -831,7 +831,7 @@ class NormalInverseWishartPrior(Prior):
     be positive.
     """
     persistence: float | Sequence[float] = 1.0
-    """Prior mean of each variable's own first lag: a scalar, or one value per variable.
+    """Prior mean of each variable's own first lag, a scalar or one value per variable.
 
     One is the random-walk prior for series in levels; zero suits
     differenced or otherwise stationary data. A sequence gives each
@@ -868,7 +868,7 @@ class NormalInverseWishartPrior(Prior):
         """Each variable's own first lag at ``persistence``, everything else zero.
 
         Delegates to :meth:`MinnesotaPrior.coefficient_mean` through
-        :meth:`_minnesota`.
+        ``_minnesota``.
 
         Args:
             context: The sample description; ``k_endog``, ``width``, and
@@ -898,7 +898,7 @@ class NormalInverseWishartPrior(Prior):
         r"""Litterman's variances with the cross-equation weight at one.
 
         Delegates to :meth:`MinnesotaPrior.coefficient_variance` through
-        :meth:`_minnesota`, so an own lag at lag :math:`l` gets
+        ``_minnesota``, so an own lag at lag :math:`l` gets
         :math:`(\lambda_1 / l^{\lambda_3})^2`, a cross lag the same times
         :math:`(s_i / s_j)^2`, and the deterministic and exogenous block
         :math:`(\lambda_1 \lambda_4 s_i)^2`. Every column of the result is
@@ -1637,7 +1637,7 @@ class IndependentNormalWishartPrior(Prior):
     be positive when given.
     """
     persistence: float | Sequence[float] = 1.0
-    """Prior mean of each variable's own first lag: a scalar, or one value per variable.
+    """Prior mean of each variable's own first lag, a scalar or one value per variable.
 
     One is the random-walk prior for series in levels; zero suits
     differenced or otherwise stationary data. A sequence gives each
@@ -1672,7 +1672,7 @@ class IndependentNormalWishartPrior(Prior):
         """Each variable's own first lag at ``persistence``, everything else zero.
 
         Delegates to :meth:`MinnesotaPrior.coefficient_mean` through
-        :meth:`_minnesota`.
+        ``_minnesota``.
 
         Args:
             context: The sample description; ``k_endog``, ``width``, and
@@ -1702,7 +1702,7 @@ class IndependentNormalWishartPrior(Prior):
         r"""Litterman's variances, the cross-equation weight kept.
 
         Delegates to :meth:`MinnesotaPrior.coefficient_variance` through
-        :meth:`_minnesota`: own lags :math:`(\lambda_1 / l^{\lambda_3})^2`,
+        ``_minnesota``: own lags :math:`(\lambda_1 / l^{\lambda_3})^2`,
         cross lags the same times :math:`(\lambda_2 s_i / s_j)^2`, the
         deterministic and exogenous block :math:`(\lambda_1 \lambda_4
         s_i)^2`. With :math:`\lambda_2 \ne 1` a column is no longer
@@ -1746,7 +1746,7 @@ class IndependentNormalWishartPrior(Prior):
         """The sum-of-coefficients rows, when that restriction is asked for.
 
         Delegates to :meth:`MinnesotaPrior.dummy_observations` through
-        :meth:`_minnesota`: one row per variable centred on
+        ``_minnesota``: one row per variable centred on
         ``persistence`` times its pre-sample mean, scaled by
         ``sum_of_coefficients``, or the empty blocks when that field is
         ``None``.
@@ -3163,9 +3163,9 @@ class NormalGammaPrior(_AdaptivePrior):
     Sets the marginal's excess kurtosis, :math:`3 / \lambda`: one is the
     Laplace of the Bayesian lasso, and smaller values pile more mass at
     zero while fattening the tails. Below one half the variance
-    conditional at an exact zero is improper, which :meth:`_draw_scales`
-    guards with a floor. Written ``theta`` in the label. Must be
-    positive.
+    conditional at an exact zero is improper, which
+    :meth:`~cultivars_engine._internals._priors._AdaptivePrior._draw_scales`
+    guards with a floor. Written ``theta`` in the label. Must be positive.
     """
     deterministic_scale: float = 10.0
     """Prior standard deviation of the unshrunk rows, in residual-scale units.

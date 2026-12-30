@@ -89,12 +89,12 @@ Layout. :class:`MarkovSwitchingAR` validates ``order`` and
 starts through ``initial_transition``, runs each through ``_run_em`` for
 ``screen_iter`` iterations, and refines the best to ``max_iter``. Each
 EM step builds a ``_MarkovSwitchingStateSpace`` in
-``_internals._substrates`` -- the same engine
+:mod:`_internals._substrates <cultivars_engine._internals._substrates>` -- the same engine
 :mod:`cultivars.state_space.regime_switching` exposes -- whose
 ``filter`` and ``smooth`` are ``hamilton_filter`` and ``kim_smoother``
 from ``_internals``; the M-step state lives in
 ``_ExpectationMaximizationState``. The packed ``_MarkovSwitchingFit``
-is assembled by :meth:`MarkovSwitchingARResult._from_fit`, the result's
+is assembled by ``MarkovSwitchingARResult._from_fit``, the result's
 ``state_space`` rebuilds the substrate for out-of-sample filtering, and
 ``simulate`` runs ``_simulate_markov_switching``. The vector model is
 :mod:`cultivars.multivariate.regime_switching.markov_switching`; a
@@ -277,7 +277,7 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """``(nobs,)`` smoothed-posterior-weighted one-step means."""
 
     resid: npt.NDArray[np.float64]
-    """``(nobs,)`` residuals against :attr:`fittedvalues`."""
+    """``(nobs,)`` residuals against :attr:`~.MarkovSwitchingARResult.fittedvalues`."""
 
     llf: float
     """Log-likelihood from the Hamilton filter at the final parameters."""
@@ -325,7 +325,7 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """``(nobs, K)`` full-sample posterior ``Pr(S_t | y_1..T)``."""
 
     ergodic_prob: npt.NDArray[np.float64]
-    """``(K,)`` stationary distribution of :attr:`transition`."""
+    """``(K,)`` stationary distribution of :attr:`~.MarkovSwitchingARResult.transition`."""
 
     expected_durations: npt.NDArray[np.float64]
     """``(K,)`` mean regime spell lengths ``1 / (1 - P_jj)``."""
@@ -594,8 +594,9 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
             regime: Regime index in ``0..K-1``.
 
         Returns:
-            The :class:`_StabilityAssessment` for that regime read as a linear
-            autoregression.
+            The
+            :class:`~cultivars_engine._internals._assessments._StabilityAssessment`
+            for that regime read as a linear autoregression.
 
         Raises:
             SpecificationError: If ``regime`` is out of range.
@@ -708,7 +709,7 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         a fixed-width row.
 
         Returns:
-            A :class:`SummaryTable` with one row per regime.
+            A :class:`~cultivars.summary.SummaryTable` with one row per regime.
 
         Example:
             >>> import numpy as np
@@ -750,7 +751,7 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         r"""The estimated transition matrix, rows indexed by the origin regime.
 
         Returns:
-            A :class:`SummaryTable` whose entry ``(i, j)`` is
+            A :class:`~cultivars.summary.SummaryTable` whose entry ``(i, j)`` is
             ``Pr(S_t = j | S_{t-1} = i)``.
 
         Example:
@@ -884,7 +885,7 @@ class MarkovSwitchingARResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         of the transition rows, and the untestability of ``K``.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> import numpy as np

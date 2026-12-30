@@ -59,20 +59,22 @@ this subpackage do. Every draw requested is kept.
 
 Layout. :class:`BVAR` is a thin specification class: it substitutes the
 default prior, guards the order, and delegates to
-:meth:`_BayesianVectorAutoRegressionModel._fit_conjugate`, which assembles
-the design and the prior's dummy rows, runs the closed-form update through
-``_solvers._conjugate_posterior``, and packs the numerics into a
-:class:`_VectorConjugateFit`. :meth:`BVARResult._from_fit` joins that packed
-fit with the specification into the frozen public record. The result's own
-code is the propagation -- lag-stack slicing, companion powers for the
-responses, draw-by-draw simulation for the predictive -- and the summary;
-:meth:`~BVARResult.summary`, :meth:`~BVARResult.convergence`,
-:meth:`~BVARResult.simulate`, and :meth:`~BVARResult.posterior_replications`
-come from the shared mixins. The other Bayesian VARs in this package share
-the layout and differ in the innovation model or the sampler:
-``student.py`` for Student-t innovations, ``volatility.py`` for stochastic
-volatility, ``gibbs.py`` for non-conjugate priors, ``hierarchical.py`` for
-estimated tightness.
+:meth:`~cultivars_engine._internals._models._BayesianVectorAutoRegressionModel._fit_conjugate`,
+which assembles the design and the prior's dummy rows, runs the closed-form
+update through
+:func:`_solvers._conjugate_posterior <cultivars_engine._internals._solvers._conjugate_posterior>`,
+and packs the numerics into a
+:class:`~cultivars_engine._internals._fits._VectorConjugateFit`.
+``BVARResult._from_fit`` joins that packed fit with the specification into the
+frozen public record. The result's own code is the propagation -- lag-stack
+slicing, companion powers for the responses, draw-by-draw simulation for the
+predictive -- and the summary; :meth:`~BVARResult.summary`,
+:meth:`~BVARResult.convergence`, :meth:`~BVARResult.simulate`, and
+:meth:`~BVARResult.posterior_replications` come from the shared mixins. The
+other Bayesian VARs in this package share the layout and differ in the
+innovation model or the sampler: ``student.py`` for Student-t innovations,
+``volatility.py`` for stochastic volatility, ``gibbs.py`` for non-conjugate
+priors, ``hierarchical.py`` for estimated tightness.
 
 References:
     Litterman, R. B. (1986). Forecasting with Bayesian vector
@@ -201,7 +203,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
     is :math:`\log p(Y \mid Y_d) = \log p(Y, Y_d) - \log p(Y_d)`. That makes
     the number comparable across priors with different dummy content:
     differences across priors on the same sample are log Bayes factors, and
-    the hierarchical layer, :class:`~cultivars.multivariate.HierarchicalBVAR`,
+    the hierarchical layer, :class:`.HierarchicalBVAR`,
     chooses hyperparameters by maximizing it.
 
     Deliberately absent: ``llf``, ``n_params``, and information criteria. A
@@ -324,21 +326,21 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
     See Also:
         * :class:`BVAR` -- the model whose :meth:`~BVAR.fit` produces this
           result.
-        * :class:`~cultivars.multivariate.HierarchicalBVAR` -- treats the
+        * :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR` -- treats the
           prior tightnesses as unknowns and integrates over them.
-        * :class:`~cultivars.multivariate.GibbsBVAR` -- the same system under
+        * :class:`~cultivars.multivariate.large_dim.gibbs.GibbsBVAR` -- the same system under
           an independent Normal-Wishart prior, sampled rather than exact.
-        * :class:`~cultivars.multivariate.StudentBVAR` and
-          :class:`~cultivars.multivariate.BVARSV` -- heavy-tailed and
+        * :class:`~cultivars.multivariate.large_dim.student.StudentBVAR` and
+          :class:`~cultivars.multivariate.large_dim.volatility.BVARSV` -- heavy-tailed and
           stochastic-volatility members of the family.
-        * :class:`~cultivars.multivariate.VAR` -- the point-estimate path,
-          which also accepts a :class:`~cultivars.bayes.MinnesotaPrior` with
+        * :class:`.VAR` -- the point-estimate path,
+          which also accepts a :class:`~cultivars.bayes.priors.MinnesotaPrior` with
           cross-equation shrinkage.
-        * :func:`~cultivars.bayes.compare` -- ranks :meth:`marginal_likelihood`
+        * :func:`~cultivars.bayes.evidence.compare` -- ranks :meth:`marginal_likelihood`
           records across models.
-        * :func:`~cultivars.bayes.posterior_predictive_check` -- scores
+        * :func:`~cultivars.bayes.checks.posterior_predictive_check` -- scores
           :meth:`posterior_replications` against :attr:`observed`.
-        * :func:`~cultivars.forecast.fan_chart` -- draws
+        * :func:`~cultivars.forecast.fan.fan_chart` -- draws
           :meth:`forecast_paths` as a fan.
 
     References:
@@ -371,7 +373,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
     :attr:`fittedvalues`, :attr:`observed` -- aligns with ``endog[p:]``.
     """
     names: tuple[str, ...]
-    """Variable labels, one per column of :attr:`endog`, in column order.
+    """Variable labels, one per column of :attr:`~.BVARResult.endog`, in column order.
 
     They name the equations of :attr:`beta_mean` and the lag blocks of
     :attr:`coefficients`, and they are the order in which each draw's
@@ -380,9 +382,9 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
     assumption.
     """
     order: int
-    """Autoregressive order ``p``: the number of lag blocks in :attr:`coefficients`."""
+    """Autoregressive order ``p``: the number of lag blocks in :attr:`~.BVARResult.coefficients`."""
     trend: str
-    """Deterministic specification: ``"n"`` (none), ``"c"`` (constant), or ``"ct"``.
+    """Deterministic specification, ``"n"`` (none), ``"c"`` (constant), or ``"ct"``.
 
     Sets ``n_det``, the number of rows in :attr:`deterministic` and of
     leading rows in :attr:`beta_mean`: 0, 1, or 2 respectively.
@@ -391,10 +393,10 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
     """Short description of the prior the posterior was updated under.
 
     A composition renders as its components joined with ``+``, for example
-    ``"niw(l1=0.2, l3=1, l4=100) + soc(1) + dio(1)"``. It is the ``Prior``
+    ``"niw(l1=0.2, l3=1, l4=100) + soc(1) + dio(1)"``. It is the :class:`.Prior`
     line of :meth:`summary` and the ``source`` of the record
     :meth:`marginal_likelihood` returns, so two fits differing only in
-    prior are told apart in a :func:`~cultivars.bayes.compare` table.
+    prior are told apart in a :func:`~cultivars.bayes.evidence.compare` table.
     """
     coefficients: npt.NDArray[np.float64] = field(repr=False)
     r"""``(p, k, k)`` lag stack at the posterior mean.
@@ -497,7 +499,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
     n_dummy: int
     """Artificial rows the prior contributed to the update.
 
-    Zero for a plain :class:`~cultivars.bayes.NormalInverseWishartPrior`;
+    Zero for a plain :class:`~cultivars.bayes.priors.NormalInverseWishartPrior`;
     ``k`` for a sum-of-coefficients component and one for a
     dummy-initial-observation component. They enter :attr:`posterior_df`
     and the posterior itself but are divided out of
@@ -645,7 +647,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
 
         The leading axis of :attr:`beta_draws` and :attr:`sigma_draws`, and
         of the paths :meth:`forecast_paths` returns. Equal to the
-        ``n_draws`` passed to :meth:`BVAR.fit`: the draws are independent
+        ``n_draws`` passed to :meth:`.BVAR.fit`: the draws are independent
         samples from an exact posterior, so none are discarded to burn-in
         or thinning, unlike the Gibbs-sampled members of the family where
         the kept count is smaller than the iteration count. It is the
@@ -931,7 +933,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         Warning:
             With ``orthogonalized=True`` the column order of ``endog`` is
             an identifying assumption, exactly as in
-            :class:`~cultivars.multivariate.RecursiveSVAR`: shock ``j``
+            :class:`~cultivars.multivariate.structural.zero_restrictions.RecursiveSVAR`: shock ``j``
             moves variables ``j, j + 1, ...`` on impact and variables before
             ``j`` only from lead one. Reorder the columns before fitting to
             assert a different causal ordering; there is no reordering
@@ -973,10 +975,10 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         See Also:
             * :meth:`irf_bands` -- the same responses with their 68%
               posterior bands.
-            * :class:`~cultivars.multivariate.RecursiveSVAR` -- the same
+            * :class:`.RecursiveSVAR` -- the same
               recursive identification on a point-estimated
-              :class:`~cultivars.multivariate.VAR`.
-            * :class:`~cultivars.multivariate.SignRestrictedSVAR` -- set
+              :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`.
+            * :class:`.SignRestrictedSVAR` -- set
               identification when no recursive ordering is credible.
 
         References:
@@ -1159,11 +1161,11 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         See Also:
             * :meth:`forecast` -- the ``(16th, mean, 84th)`` summary of
               these paths.
-            * :func:`~cultivars.forecast.fan_chart` -- quantile fans from
+            * :func:`~cultivars.forecast.fan.fan_chart` -- quantile fans from
               the paths.
-            * :class:`~cultivars.forecast.DensityScore` -- scores the
+            * :class:`~cultivars.forecast.scoring.DensityScore` -- scores the
               predictive sample against realized values.
-            * :func:`~cultivars.bayes.bayesian_model_average` -- mixes paths
+            * :func:`~cultivars.bayes.combination.bayesian_model_average` -- mixes paths
               across models by posterior model probability.
         """
         if steps < 1:
@@ -1258,9 +1260,9 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         See Also:
             * :meth:`forecast_paths` -- the paths this summarizes, for
               scoring, fan charts, and path-dependent quantities.
-            * :class:`~cultivars.forecast.Backtest` -- rolls the predictive
+            * :class:`~cultivars.forecast.backtest.Backtest` -- rolls the predictive
               through the sample and scores it out of sample.
-            * :class:`~cultivars.multivariate.VARResult` -- the
+            * :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult` -- the
               point-estimated counterpart, whose forecast intervals condition
               on the estimated coefficients.
 
@@ -1332,7 +1334,7 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
             True
 
         See Also:
-            * :attr:`~cultivars.bayes.NormalInverseWishartPrior.persistence`
+            * :attr:`~cultivars.bayes.priors.NormalInverseWishartPrior.persistence`
               -- the prior mean of each own first lag; zero centres the
               prior on stationarity.
         """
@@ -1348,8 +1350,8 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         r"""The closed-form log marginal likelihood as a comparable record.
 
         Wraps :attr:`log_marginal_likelihood` in a
-        :class:`~cultivars.bayes.MarginalLikelihoodSelection` so it can sit
-        in one :func:`~cultivars.bayes.compare` table beside simulated
+        :class:`~cultivars.bayes.evidence.MarginalLikelihoodSelection` so it can sit
+        in one :func:`~cultivars.bayes.evidence.compare` table beside simulated
         estimates -- Chib, modified harmonic mean, bridge sampling -- from
         the Gibbs and particle-chain members of the family. The record
         carries the value with ``mcse=0.0`` and ``method="analytic"``,
@@ -1357,13 +1359,13 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         has no Monte Carlo error. Its ``source`` is
         ``"BVAR({order}), {prior_label}"``, so two fits of the same order
         under different priors remain distinguishable in a table, and its
-        ``nobs`` is :attr:`nobs`, which :func:`~cultivars.bayes.compare`
+        ``nobs`` is :attr:`nobs`, which :func:`~cultivars.bayes.evidence.compare`
         checks across records: a fit of a different order scores a
         different number of observations and is not comparable on this
         number without adjustment.
 
         Differences of the log value across records fitted to the same
-        sample are log Bayes factors; :func:`~cultivars.bayes.compare`
+        sample are log Bayes factors; :func:`~cultivars.bayes.evidence.compare`
         converts them to posterior model probabilities under the prior
         model probabilities it is given.
 
@@ -1397,14 +1399,14 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
             'BVAR(1), niw(l1=0.2, l3=1, l4=100)'
 
         See Also:
-            * :func:`~cultivars.bayes.compare` -- the table, with Kass and
+            * :func:`~cultivars.bayes.evidence.compare` -- the table, with Kass and
               Raftery's reading of the Bayes factors.
-            * :class:`~cultivars.multivariate.HierarchicalBVAR` -- maximizes
+            * :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR` -- maximizes
               this number over the prior's hyperparameters rather than
               comparing a hand-picked few.
-            * :func:`~cultivars.bayes.marginal_likelihood`,
-              :func:`~cultivars.bayes.bridge_sampling`,
-              :func:`~cultivars.bayes.modified_harmonic_mean` -- simulated
+            * :func:`~cultivars.bayes.evidence.marginal_likelihood`,
+              :func:`~cultivars.bayes.evidence.bridge_sampling`,
+              :func:`~cultivars.bayes.evidence.modified_harmonic_mean` -- simulated
               estimates for results without a closed form.
 
         References:
@@ -1453,9 +1455,10 @@ class BVARResult(_SummaryMixin, _ConvergenceMixin, _ReplicationMixin):
         it costs one eigendecomposition per draw.
 
         Returns:
-            The :class:`SummaryTable` with title ``"BVAR({order}) Results"``,
-            columns ``("equation", "own L1 mean", "68% interval")``, one row
-            per name, and the notes above.
+            The :class:`~cultivars.summary.SummaryTable` with title
+            ``"BVAR({order}) Results"``, columns
+            ``("equation", "own L1 mean", "68% interval")``, one row per
+            name, and the notes above.
         """
         rows = []
         for name in self.names:
@@ -1540,13 +1543,13 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
     prior the sample-length constraint is one observation per lag plus one,
     not one per regressor, so a system with more regressors than rows --
     routine at twenty or a hundred variables -- fits here where
-    :class:`~cultivars.multivariate.VAR` refuses. The prior's tightness,
+    :class:`.VAR` refuses. The prior's tightness,
     not the sample size, sets the effective number of parameters, which is
     why choosing it well matters and why the number this model reports for
     that choice is the marginal likelihood :math:`p(Y)` rather than a
     likelihood or an information criterion: differences of its log across
     priors on the same sample are log Bayes factors, and
-    :class:`~cultivars.multivariate.HierarchicalBVAR` maximizes it over the
+    :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR` maximizes it over the
     hyperparameters directly.
 
     Prior components compose with ``+``. The Doan-Litterman-Sims
@@ -1572,7 +1575,7 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
             :meth:`lag_order_selection` scores every order on one common
             sample.
         prior: The prior to update under. ``None`` selects
-            :class:`~cultivars.bayes.NormalInverseWishartPrior` at its
+            :class:`~cultivars.bayes.priors.NormalInverseWishartPrior` at its
             defaults. A composition such as
             ``NormalInverseWishartPrior() + SumOfCoefficientsPrior() +
             DummyInitialObservationPrior()`` is accepted; the admissible
@@ -1597,7 +1600,7 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
             the same prior as above under Litterman's parameterization. Any
             other cross-equation weight breaks the Kronecker factorization
             and is refused at :meth:`fit`; pass it to
-            :class:`~cultivars.multivariate.VAR` instead.
+            :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR` instead.
         SumOfCoefficientsPrior: A dummy-observation component, ``k``
             artificial rows, expressing that each variable's own lags sum
             to one. Add it to a proper base prior; alone it is improper.
@@ -1622,7 +1625,7 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
         of the prior's variances evaluated on this sample's scales. A model
         can therefore be constructed with a prior it will later refuse.
         :meth:`prior_replications` and
-        :func:`~cultivars.bayes.prior_predictive_check` also evaluate the
+        :func:`~cultivars.bayes.checks.prior_predictive_check` also evaluate the
         prior and raise the same error for an unusable one.
 
     Example:
@@ -1690,19 +1693,19 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
     See Also:
         * :class:`BVARResult` -- the fitted posterior, with the update
           formulas, the draws, and the propagating methods.
-        * :class:`~cultivars.multivariate.HierarchicalBVAR` -- treats the
+        * :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR` -- treats the
           tightnesses as unknowns and maximizes or integrates the marginal
           likelihood over them.
-        * :class:`~cultivars.multivariate.GibbsBVAR` -- the independent
+        * :class:`~cultivars.multivariate.large_dim.gibbs.GibbsBVAR` -- the independent
           Normal-Wishart prior, which drops the Kronecker restriction at the
           cost of a sampler.
-        * :class:`~cultivars.multivariate.StudentBVAR` and
-          :class:`~cultivars.multivariate.BVARSV` -- heavy-tailed and
+        * :class:`~cultivars.multivariate.large_dim.student.StudentBVAR` and
+          :class:`~cultivars.multivariate.large_dim.volatility.BVARSV` -- heavy-tailed and
           stochastic-volatility innovations.
-        * :class:`~cultivars.multivariate.VAR` -- the point-estimate path,
-          which accepts a :class:`~cultivars.bayes.MinnesotaPrior` with
+        * :class:`.VAR` -- the point-estimate path,
+          which accepts a :class:`~cultivars.bayes.priors.MinnesotaPrior` with
           cross-equation shrinkage as a per-equation ridge.
-        * :func:`~cultivars.bayes.prior_predictive_check` -- what the prior
+        * :func:`~cultivars.bayes.checks.prior_predictive_check` -- what the prior
           deems plausible on the scale of the data, before any fit.
 
     References:
@@ -1843,9 +1846,9 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
                 is improper, leaving some coefficient variance infinite or
                 non-positive; or if the prior's variances do not factor as
                 :math:`\sigma_i^2 \cdot \omega_j`, which is the case for a
-                :class:`~cultivars.bayes.MinnesotaPrior` with
+                :class:`~cultivars.bayes.priors.MinnesotaPrior` with
                 ``cross_equation != 1`` and for
-                :class:`~cultivars.bayes.IndependentNormalWishartPrior`.
+                :class:`~cultivars.bayes.priors.IndependentNormalWishartPrior`.
             DimensionError: If the sample has fewer than ``order + 2`` rows,
                 which the prior's univariate residual scales need.
             NumericalError: If a posterior scale matrix is not positive
@@ -1893,9 +1896,9 @@ class BVAR(_BayesianVectorAutoRegressionModel[BVARResult]):
             * :class:`BVARResult` -- what the fit returns, with the update
               in closed form.
             * :meth:`prior_replications` and
-              :func:`~cultivars.bayes.prior_predictive_check` -- inspect
+              :func:`~cultivars.bayes.checks.prior_predictive_check` -- inspect
               the prior on the scale of the data before fitting.
-            * :class:`~cultivars.multivariate.HierarchicalBVAR` -- when
+            * :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR` -- when
               the tightness should be estimated rather than set.
         """
         return BVARResult._from_fit(self._fit_conjugate(n_draws=n_draws, seed=seed), self)

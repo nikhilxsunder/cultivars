@@ -77,8 +77,9 @@ _modified_harmonic_mean`` and ``_bridge_sampling``, both of which fit
 their Gaussian envelope with ``_gaussian_envelope`` and validate their
 input with ``_validate_posterior_draws``. :func:`compare` ranks any set
 of records by delegating to the record's own ``compare`` method in
-``_internals._selections``, which builds the table and reads the
-Kass-Raftery evidence scale through ``_core._converters._evidence_label``.
+:mod:`_internals._selections <cultivars_engine._internals._selections>`, which
+builds the table and reads the Kass-Raftery evidence scale through
+:func:`_core._converters._evidence_label <cultivars_engine._core._converters._evidence_label>`.
 The record itself,
 :class:`~cultivars.bayes.combination.MarginalLikelihoodSelection`, is the
 ``_internals`` dataclass every route constructs.
@@ -571,7 +572,7 @@ def compare(
             every model the same prior probability.
 
     Returns:
-        The :class:`~cultivars_engine._core._SummaryTable` with columns ``model``,
+        The :class:`~cultivars.summary.SummaryTable` with columns ``model``,
         ``log ML``, ``mcse``, ``log BF vs best``, ``evidence``,
         ``post. prob.``, and ``method``; ``print`` it or call its
         ``to_pandas()``.

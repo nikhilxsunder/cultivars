@@ -75,7 +75,7 @@ hyperparameter vector to a composed
 :class:`~cultivars.bayes.priors.NormalInverseWishartPrior` with the
 dummy priors at reciprocal tightness, and ``fit`` turns the modes and
 standard deviations into Gamma shapes and scales through
-``_gamma_from_mode`` from ``_core._samplers``. The base's
+``_gamma_from_mode`` from :mod:`_core._samplers <cultivars_engine._core._samplers>`. The base's
 ``_fit_hierarchical`` finds the mode by Nelder-Mead in log space, runs
 the Metropolis chain with a scalar step tuned toward a 0.3 acceptance
 rate in blocks of fifty during burn-in and frozen afterwards, draws
@@ -241,7 +241,7 @@ class HierarchicalBVARResult(BVARResult):
     """
 
     hyper_names: tuple[str, ...]
-    """Hyperparameter labels in draw-column order: ``lambda``, then ``mu``, ``delta``."""
+    """Hyperparameter labels in draw-column order, ``lambda``, then ``mu``, ``delta``."""
     hyper_mode: npt.NDArray[np.float64] = field(repr=False)
     """``(d,)`` posterior-mode hyperparameter vector. Kept out of the repr."""
     hyper_draws: npt.NDArray[np.float64] = field(repr=False)

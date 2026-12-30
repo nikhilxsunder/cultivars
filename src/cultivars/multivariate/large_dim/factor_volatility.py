@@ -75,7 +75,7 @@ Layout. :class:`FactorSV` validates the panel through
 ``_FactorVolatilityModel`` in ``_internals``; its ``_sample`` runs the
 sweep with ``_draw_factors``, ``_draw_loading_rows``,
 ``_draw_stationary_volatility_path`` and ``_draw_volatility_parameters``
-from ``_core._samplers`` under a
+from :mod:`_core._samplers <cultivars_engine._core._samplers>` under a
 :class:`~cultivars.bayes.priors.VolatilityPrior`, and packs a
 ``_FactorVolatilityFit``. :class:`FactorSVResult` takes the summary from
 ``_SummaryMixin`` and the chain diagnostics from ``_ConvergenceMixin``.
@@ -587,7 +587,7 @@ class FactorSVResult(_SummaryMixin, _ConvergenceMixin):
         return np.asarray(out / n_kept, dtype=np.float64)
 
     def conditional_correlation(self) -> npt.NDArray[np.float64]:
-        """Conditional correlations implied by :meth:`conditional_covariance`, ``(T, k, k)``.
+        """Conditional correlations implied by ``conditional_covariance()``, ``(T, k, k)``.
 
         The posterior-mean covariance scaled by its own diagonal, so this
         is the correlation of the posterior-mean covariance, not the

@@ -62,19 +62,19 @@ quantities it declined to judge rather than guessing.
 
 Layout. The six public functions are thin: each stacks its chains through
 ``_core``'s ``_stack`` and applies a per-quantity statistic from
-``_core._estimators`` -- ``_rhat``, ``_ess_bulk``, ``_ess_tail``,
-``_mcse_mean``, ``_geweke`` -- which in turn share
-``_potential_scale_reduction``, ``_effective_sample_size``, and the
-FFT ``_autocovariance``; the rank normalization and the split are
-``_core._transforms``. :func:`convergence` hands the stack to
-:meth:`ConvergenceTest._assess`, the classmethod on the frozen record in
-``_internals``, which computes every column and applies the thresholds;
-the ``convergence()`` method of every sampled result reaches the same
-classmethod through :class:`~cultivars_engine._internals._ConvergenceMixin`, so
-a report built here and one built by a result are the same object and
-render the same table. The thresholds ``_RHAT_TOL`` and
-``_MIN_ESS_PER_CHAIN``, and the eight-draw minimum chain length
-``_MIN_CHAIN_DRAWS``, are ``_core`` defaults.
+:mod:`_core._estimators <cultivars_engine._core._estimators>` -- ``_rhat``,
+``_ess_bulk``, ``_ess_tail``, ``_mcse_mean``, ``_geweke`` -- which in turn
+share ``_potential_scale_reduction``, ``_effective_sample_size``, and the FFT
+``_autocovariance``; the rank normalization and the split are
+:mod:`_core._transforms <cultivars_engine._core._transforms>`.
+:func:`convergence` hands the stack to ``ConvergenceTest._assess``, the
+classmethod on the frozen record in ``_internals``, which computes every column
+and applies the thresholds; the ``convergence()`` method of every sampled
+result reaches the same classmethod through
+:class:`~cultivars_engine._internals._mixins._ConvergenceMixin`, so a report
+built here and one built by a result are the same object and render the same
+table. The thresholds ``_RHAT_TOL`` and ``_MIN_ESS_PER_CHAIN``, and the
+eight-draw minimum chain length ``_MIN_CHAIN_DRAWS``, are ``_core`` defaults.
 
 References:
     Gelman, A., & Rubin, D. B. (1992). Inference from iterative simulation

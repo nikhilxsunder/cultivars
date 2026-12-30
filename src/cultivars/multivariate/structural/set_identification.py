@@ -387,7 +387,8 @@ class SetIdentifiedSVARResult(_SummaryMixin):
         notes.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.SetIdentifiedSVARResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -478,7 +479,7 @@ class SetIdentifiedSVAR(_IdentificationModel[SetIdentifiedSVARResult]):
         _restriction: The declaration, stated as a sentence.
 
     See Also:
-        * :class:`SetIdentifiedSVARResult` -- the record ``identify()``
+        * :class:`SetIdentifiedSVARResult` -- the record :meth:`~.SetIdentifiedSVAR.identify`
           returns.
         * :class:`~cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR`
           -- the same declaration, sampled: quantile bands under the uniform

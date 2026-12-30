@@ -455,7 +455,7 @@ class SpectrumEstimate(_SummaryMixin):
         that the peak search excludes the origin.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable`.
+            The :class:`~cultivars.summary.SummaryTable`.
 
         Example:
             >>> rng = np.random.default_rng(0)

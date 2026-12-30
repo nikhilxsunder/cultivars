@@ -87,7 +87,7 @@ is ``_variance_ratio_test`` in ``_core``, the quantile levels pass
 through ``_validate_quantiles``, and the summary renders through the
 shared ``_LABEL_NOTE`` and ``_SCALE_NOTE``. The posterior median lands on
 :class:`~cultivars.multivariate.structural.zero_restrictions.SVARResult`
-through ``to_point()``, and convergence is read through
+through :meth:`~.StochasticVolatilitySVARResult.to_point`, and convergence is read through
 ``_ConvergenceMixin``. :class:`LongMemorySV` is a
 ``_LongMemoryVolatilityModel`` whose ``_fit_whittle`` maximizes the
 criterion over ``_fractional_spectrum`` from ``_core`` and emits the
@@ -578,7 +578,7 @@ class StochasticVolatilitySVAR(_VolatilityIdentificationModel[StochasticVolatili
             n_burn: Burn-in discarded.
             thin: Keep every ``thin``-th post-burn draw.
             prior: The prior on each shock's volatility law, an instance of
-                :class:`VolatilityPrior` or ``None`` to use the default Kim-Shephard-Chib prior.
+                :class:`.VolatilityPrior` or ``None`` to use the default Kim-Shephard-Chib prior.
             seed: Seed or generator.
 
         Returns:
@@ -720,7 +720,7 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
     """Observations."""
 
     n_params: float
-    """Free parameters: ``mu``, ``d``, ``sigma2``, plus ``phi`` and ``mean`` when estimated."""
+    """Free parameters, ``mu``, ``d`` and ``sigma2`` plus ``phi`` and ``mean`` when estimated."""
 
     n_frequencies: int
     """Positive Fourier ordinates the criterion summed over, ``n // 2``."""
@@ -1004,7 +1004,8 @@ class LongMemorySVResult(_SummaryMixin, _SeriesMixin, _ComparisonMixin):
         one more when ``d`` is at either boundary, saying which.
 
         Returns:
-            The :class:`~cultivars.summary.SummaryTable` behind ``summary()``.
+            The :class:`~cultivars.summary.SummaryTable` behind
+            :meth:`~.LongMemorySVResult.summary`.
 
         Example:
             >>> import numpy as np
@@ -1126,7 +1127,7 @@ class LongMemorySV(_LongMemoryVolatilityModel[LongMemorySVResult]):
         _short_memory: Whether ``phi`` is estimated.
 
     See Also:
-        * :class:`LongMemorySVResult` -- the record ``fit()`` returns.
+        * :class:`LongMemorySVResult` -- the record :meth:`~.LongMemorySV.fit` returns.
         * :class:`StochasticVolatilitySVAR` -- short-memory stochastic
           volatility as a multivariate identification device, by Gibbs
           sampling rather than Whittle.

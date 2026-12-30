@@ -69,12 +69,13 @@ constructors. The former collects a
 :class:`MarginalLikelihoodSelection` per model, through
 :func:`~cultivars.bayes.evidence.marginal_likelihood` unless the caller
 supplies them, and normalizes on the log scale; the latter hands the
-``(T, M)`` density matrix to ``_core._estimators._stacking_weights``,
-which maximizes the concave objective through a softmax parameterization
-of the simplex. Both return a :class:`ModelCombinationSelection`, the
-frozen record in ``_internals`` that owns the mixing --
-``forecast_paths`` through ``_core._samplers._mix_predictive_paths``, and
-the ``(16th percentile, mean, 84th percentile)`` ``forecast`` the family
+``(T, M)`` density matrix to
+:func:`_core._estimators._stacking_weights <cultivars_engine._core._estimators._stacking_weights>`,
+which maximizes the concave objective through a softmax parameterization of the
+simplex. Both return a :class:`ModelCombinationSelection`, the frozen record in
+``_internals`` that owns the mixing -- ``forecast_paths`` through
+:func:`~cultivars_engine._core._samplers._mix_predictive_paths`,
+and the ``(16th percentile, mean, 84th percentile)`` ``forecast`` the family
 convention expects -- and the summary table. The gatekeepers
 ``_validate_predictive``, ``_validate_log_density_matrix``, and
 ``_validate_names`` are ``_core`` validators shared with the rest of the

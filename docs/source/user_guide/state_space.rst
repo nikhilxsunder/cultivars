@@ -67,13 +67,13 @@ Every engine reports its output in a frozen result record:
      - Produced by
      - Fields
    * - :class:`~cultivars.state_space.linear_gaussian.KalmanFilterResult`
-     - ``LinearGaussianSSM.filter``, ``NonlinearSSM.extended_filter``,
-       ``NonlinearSSM.unscented_filter``
+     - :meth:`.LinearGaussianSSM.filter`, :meth:`.NonlinearSSM.extended_filter`,
+       :meth:`.NonlinearSSM.unscented_filter`
      - ``loglikelihood``, ``loglikelihood_contributions``,
        ``predicted_state``, ``predicted_state_cov``, ``filtered_state``,
        ``filtered_state_cov``
    * - :class:`~cultivars.state_space.linear_gaussian.DurbinKoopmanSmootherResult`
-     - ``LinearGaussianSSM.smooth``
+     - :meth:`.LinearGaussianSSM.smooth`
      - ``smoothed_state``, ``smoothed_state_cov``
    * - :class:`~cultivars.state_space.nonlinear.RtsSmootherResult`
      - ``extended_smoother``, ``unscented_smoother``
@@ -87,11 +87,11 @@ Every engine reports its output in a frozen result record:
      - ``particle_smoother``
      - ``smoothed_state``, ``smoothed_state_std``, ``n_particles``
    * - :class:`~cultivars.state_space.regime_switching.HamiltonFilterResult`
-     - ``MarkovSwitchingSSM.filter``
+     - :meth:`.MarkovSwitchingSSM.filter`
      - ``loglikelihood``, ``loglikelihood_contributions``,
        ``filtered_prob``, ``predicted_prob``
    * - :class:`~cultivars.state_space.regime_switching.KimFilterResult`
-     - ``RegimeSwitchingLinearSSM.filter``
+     - :meth:`.RegimeSwitchingLinearSSM.filter`
      - the Hamilton fields plus ``filtered_state``,
        ``filtered_state_cov``, ``regime_state``
    * - :class:`~cultivars.state_space.regime_switching.KimSmootherResult`

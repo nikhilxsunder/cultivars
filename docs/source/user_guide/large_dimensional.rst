@@ -63,8 +63,8 @@ The family at a glance
      - Not an estimator: the generalized variance decomposition of a
        fitted closed reduced form as a connectedness table.
      - Diebold-Yilmaz total, directional and net spillovers.
-   * - ``BVAR``, ``HierarchicalBVAR``, ``GibbsBVAR``, ``StudentBVAR``,
-       ``BVARSV``
+   * - :class:`~cultivars.multivariate.large_dim.bayesian.BVAR`, :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR`, :class:`~cultivars.multivariate.large_dim.gibbs.GibbsBVAR`, :class:`~cultivars.multivariate.large_dim.student.StudentBVAR`,
+       :class:`~cultivars.multivariate.large_dim.volatility.BVARSV`
      - :mod:`~cultivars.multivariate.large_dim.bayesian` and siblings
      - Shrinkage toward a prior, with posterior draws.
      - See :doc:`bayesian_vars`.
@@ -80,8 +80,8 @@ Choosing among them
   ``GraphicalVAR`` for the within-period network.
 - **Moving covariances of many returns:** ``FactorSV``.
 - **Connectedness of any of the above:** ``Spillover`` on a closed
-  reduced form (``VARResult``, ``SparseVARResult``,
-  ``GraphicalVARResult``, the ``factors`` of a DFM or FAVAR).
+  reduced form (``VARResult``, :class:`~cultivars.multivariate.large_dim.sparse.SparseVARResult`,
+  :class:`~cultivars.multivariate.large_dim.graphical.GraphicalVARResult`, the ``factors`` of a DFM or FAVAR).
 - **A wide VAR with bands on everything and no sparsity claim:**
   ``BVAR`` (:doc:`bayesian_vars`).
 
@@ -144,7 +144,7 @@ Specification choices
 ``max_factors`` (default 8)
    Upper end of the search; silently capped at ``min(nobs - 1, N)``.
 ``series_names`` (default ``x1 ... xN``)
-   Labels used by ``r_squared()`` and the summary.
+   Labels used by :meth:`~cultivars.multivariate.large_dim.dynamic_factor.DFMResult.r_squared` and the summary.
 
 What the result gives you
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -236,7 +236,7 @@ observed_names=None, panel_names=None)``: ``n_factors`` is required
 ``n_factors + 1`` names. The result carries ``factors`` (a ``VARResult``
 on ``[F, Y]``), ``loadings`` ``(N, r + m)``, ``scores`` ``(T, r)``,
 ``r2`` (an array), ``explained_variance`` (before cleaning), ``cleaned``,
-and the method ``common_component()``. Identification happens afterwards:
+and the method :meth:`~cultivars.multivariate.large_dim.factor_augmented.FAVARResult.common_component`. Identification happens afterwards:
 :class:`~cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR`
 factorizes ``factors`` recursively with the observed block last by
 default, or maps any point-identified structural result on
@@ -298,8 +298,8 @@ laws. The result stores ``loading_draws``, ``factor_draws``,
 ``loadings`` and ``factors`` are posterior-mean properties;
 ``factor_volatility(j)`` and ``idiosyncratic_volatility(series)`` return
 ``(len(quantiles), T)`` quantiles of the standard deviation;
-``conditional_covariance()`` and ``conditional_correlation()`` are
-``(T, k, k)`` posterior means; ``communality()`` is the time-averaged
+:meth:`~cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.conditional_covariance` and ``conditional_correlation()`` are
+``(T, k, k)`` posterior means; :meth:`~cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.communality` is the time-averaged
 factor share per series. The sampler does not use ancillarity-sufficiency
 interweaving (Kastner, Fruehwirth-Schnatter and Lopes 2017), so loadings
 and volatility paths mix slowly; read ``convergence()`` before the point
@@ -478,7 +478,7 @@ table equals ``100 * result.generalized_fevd(horizon)[-1]`` on a
 has ``table`` (rows sum to 100; entry ``[i, j]`` is the share of ``i``'s
 variance due to shocks to ``j``), ``total`` (average off-diagonal mass,
 in percent), ``to_others`` (column sums), ``from_others`` (row sums),
-``net``, ``net_pairwise`` and ``transmitters()`` (names with positive
+``net``, ``net_pairwise`` and :meth:`~cultivars.multivariate.large_dim.spillover.SpilloverResult.transmitters` (names with positive
 ``net``, largest first). Because generalized shocks are correlated the
 table is a relative attribution, not an additive decomposition. For the
 rolling-window picture, refit on each window and call ``Spillover``
@@ -544,8 +544,8 @@ network, fit the point-estimate path with the same prior:
 How the pieces connect
 ----------------------
 
-- **Factor VARs are VARs.** ``DFMResult.factors`` and
-  ``FAVARResult.factors`` are ordinary ``VARResult`` objects: forecast,
+- **Factor VARs are VARs.** :attr:`.DFMResult.factors` and
+  :attr:`.FAVARResult.factors` are ordinary ``VARResult`` objects: forecast,
   ``irf``, ``fevd``, Granger tests, and every identification model on
   :doc:`structural_identification` apply. ``FactorAugmentedSVAR`` maps
   the identified factor-space shocks onto all panel series.
@@ -553,11 +553,11 @@ How the pieces connect
   ``GraphicalVARResult`` expose ``names``, ``k_endog``, ``sigma_u`` and
   ``ma_representation``, which is what ``Spillover`` and the structural
   layer read.
-- **Bayesian tools.** ``FactorSVResult.convergence()`` is the same
+- **Bayesian tools.** :meth:`.FactorSVResult.convergence` is the same
   diagnostic as on the Bayesian VARs (:doc:`bayesian_workflow`). The
   penalized and two-step factor models have no posterior and no marginal
   likelihood.
-- **Forecasting.** ``DFMResult.forecast`` gives point paths for the
+- **Forecasting.** :meth:`.DFMResult.forecast` gives point paths for the
   whole panel; the factor VAR's ``forecast`` gives the factor paths. For
   predictive densities on a wide system use ``BVAR.forecast_paths``
   (:doc:`bayesian_vars`, :doc:`forecasting`).
@@ -576,7 +576,7 @@ Nuances and gotchas
   ``common_component()``. Demean the observed variables before passing
   them if you read the observation equation.
 - **Inconsistent accessors across the factor results.**
-  ``DFMResult.common_component`` is a property and ``r_squared()`` a
+  :attr:`.DFMResult.common_component` is a property and ``r_squared()`` a
   method returning a dict; ``FAVARResult.common_component()`` is a method
   and ``r2`` an array attribute. The panel labels are ``series_names`` on
   ``DFM`` and ``FactorSV`` and ``panel_names`` on ``FAVAR``.

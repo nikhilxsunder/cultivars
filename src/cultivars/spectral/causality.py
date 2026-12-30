@@ -412,8 +412,9 @@ class SpectralCausalityResult(_SummaryMixin):
         model.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
-            ``str()``, and the notebook renderer display.
+            The :class:`~cultivars.summary.SummaryTable` that
+            :meth:`~.SpectralCausalityResult.summary`, ``str()``, and the
+            notebook renderer display.
 
         Example:
             >>> import numpy as np
@@ -861,8 +862,9 @@ class ConditionalSpectralCausalityResult(_SummaryMixin):
         fitted models.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
-            ``str()``, and the notebook renderer display.
+            The :class:`~cultivars.summary.SummaryTable` that
+            :meth:`~.ConditionalSpectralCausalityResult.summary`, ``str()``,
+            and the notebook renderer display.
 
         Example:
             >>> import numpy as np

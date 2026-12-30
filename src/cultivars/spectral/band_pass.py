@@ -223,7 +223,7 @@ class BandPassResult(_SummaryMixin):
     method: str
     """``"baxter-king"`` or ``"christiano-fitzgerald"``."""
     offset: int
-    """Input rows lost before the first cycle value: ``truncation`` for BK, zero for CF."""
+    """Input rows lost before the first cycle value, ``truncation`` for BK, zero for CF."""
     symmetric: npt.NDArray[np.bool_] = field(repr=False)
     """``(rows,)`` flags where the applied filter is symmetric, hence phase-neutral and final.
 
@@ -244,7 +244,7 @@ class BandPassResult(_SummaryMixin):
         detrending is upstream.
 
         Returns:
-            The :class:`~cultivars_engine._core.SummaryTable` that ``summary()``,
+            The :class:`~cultivars.summary.SummaryTable` that :meth:`~.BandPassResult.summary`,
             ``str()``, and the notebook renderer display.
 
         Example:
