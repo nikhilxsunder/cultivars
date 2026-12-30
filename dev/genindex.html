@@ -24,9 +24,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -42,11 +42,11 @@
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="_static/documentation_options.js?v=f93b7c08"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -74,7 +74,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -212,7 +212,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -227,7 +228,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -276,15 +277,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -623,10 +624,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -701,10 +702,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -3859,6 +3860,10 @@
       </ul></li>
       <li><a href="api/generated/cultivars.typing.Frequency.html#cultivars.typing.Frequency">Frequency (in module cultivars.typing)</a>
 </li>
+      <li><a href="api/generated/cultivars.experimental.spectral.NSSDN.frequency_init.html#cultivars.experimental.spectral.NSSDN.frequency_init">frequency_init (cultivars.experimental.spectral.NSSDN property)</a>
+</li>
+      <li><a href="api/generated/cultivars.experimental.spectral.NSSDNPenalties.from_cutoff.html#cultivars.experimental.spectral.NSSDNPenalties.from_cutoff">from_cutoff() (cultivars.experimental.spectral.NSSDNPenalties class method)</a>
+</li>
       <li><a href="api/generated/cultivars.experimental.spectral.NSSDNInformationCriteria.from_likelihood.html#cultivars.experimental.spectral.NSSDNInformationCriteria.from_likelihood">from_likelihood() (cultivars.experimental.spectral.NSSDNInformationCriteria class method)</a>
 
       <ul>
@@ -4402,6 +4407,8 @@
 </li>
       </ul></li>
       <li><a href="api/generated/cultivars.summary.InformationCriteria.html#cultivars.summary.InformationCriteria">InformationCriteria (class in cultivars.summary)</a>
+</li>
+      <li><a href="api/generated/cultivars.experimental.spectral.NSSDN.initial_frequencies.html#cultivars.experimental.spectral.NSSDN.initial_frequencies">initial_frequencies (cultivars.experimental.spectral.NSSDN property)</a>
 </li>
       <li><a href="api/generated/cultivars.state_space.regime_switching.MarkovSwitchingSSM.initial_prob.html#cultivars.state_space.regime_switching.MarkovSwitchingSSM.initial_prob">initial_prob (cultivars.state_space.regime_switching.MarkovSwitchingSSM property)</a>
 </li>
@@ -6754,9 +6761,11 @@
       </ul></li>
       <li><a href="api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.observed_fraction.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.observed_fraction">observed_fraction (cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult property)</a>
 </li>
-      <li><a href="api/generated/cultivars.spectral.band_pass.BandPassResult.offset.html#cultivars.spectral.band_pass.BandPassResult.offset">offset (cultivars.spectral.band_pass.BandPassResult attribute)</a>
+      <li><a href="api/generated/cultivars.experimental.spectral.NSSDNPenalties.offset.html#cultivars.experimental.spectral.NSSDNPenalties.offset">offset (cultivars.experimental.spectral.NSSDNPenalties attribute)</a>
 
       <ul>
+        <li><a href="api/generated/cultivars.spectral.band_pass.BandPassResult.offset.html#cultivars.spectral.band_pass.BandPassResult.offset">(cultivars.spectral.band_pass.BandPassResult attribute)</a>
+</li>
         <li><a href="api/generated/cultivars.spectral.filters.DecompositionFilterResult.offset.html#cultivars.spectral.filters.DecompositionFilterResult.offset">(cultivars.spectral.filters.DecompositionFilterResult attribute)</a>
 </li>
       </ul></li>
@@ -9723,9 +9732,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-10-13T21:01:40+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Nonlinear, time-varying and regime-switching VARs &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/nonlinear_multivariate.9e14d582-54d5-481b-b998-9e5175a8aa5c.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/nonlinear_multivariate.d1987a72-9563-4ff1-ba84-559f25d071e4.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/nonlinear_multivariate';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-10-13"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-10-13",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1433,19 +1434,19 @@ answer holds that system frozen over the horizon:</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">regime="lower"</span></code> or <code class="docutils literal notranslate"><span class="pre">"upper"</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">fevd</span></code>, <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>, <code class="docutils literal notranslate"><span class="pre">equation</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FunctionalCoefficientVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult.html#cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult" title="cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FunctionalCoefficientVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">u=&lt;state</span> <span class="pre">value&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">coefficients_at</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.quantile.QVARResult.html#cultivars.multivariate.nonlinear.quantile.QVARResult" title="cultivars.multivariate.nonlinear.quantile.QVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">QVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">quantile=&lt;level&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>, <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">forecast</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TVPVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">TVPSVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.time_varying.TVPVARResult.html#cultivars.multivariate.nonlinear.time_varying.TVPVARResult" title="cultivars.multivariate.nonlinear.time_varying.TVPVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TVPVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.time_varying.TVPSVARResult.html#cultivars.multivariate.nonlinear.time_varying.TVPSVARResult" title="cultivars.multivariate.nonlinear.time_varying.TVPSVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TVPSVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">t=&lt;row&gt;</span></code> (position)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">coefficients_at</span></code>, <code class="docutils literal notranslate"><span class="pre">impact</span></code>, <code class="docutils literal notranslate"><span class="pre">irf</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MarkovSwitchingSVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult.html#cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult" title="cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MarkovSwitchingSVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">regime=&lt;int&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">impact</span></code>, <code class="docutils literal notranslate"><span class="pre">structural</span></code></p></td>
 </tr>
@@ -1569,7 +1570,7 @@ mean averages the switch over future shocks.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delay</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> searches <code class="docutils literal notranslate"><span class="pre">1..order</span></code> (self-exciting only); an external
-driver requires an explicit delay, otherwise <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code></p></td>
+driver requires an explicit delay, otherwise <a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trim</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.15</span></code></p></td>
@@ -2186,24 +2187,24 @@ linearization.</p></li>
 <li><p><strong>Regime names differ by family.</strong> Observed-regime models take
 <code class="docutils literal notranslate"><span class="pre">regime="lower"</span></code> / <code class="docutils literal notranslate"><span class="pre">"upper"</span></code>; the MS-SVAR takes an integer
 <code class="docutils literal notranslate"><span class="pre">regime</span></code>. For an exponential STVAR, “upper” is both tails.</p></li>
-<li><p><strong>Missing methods.</strong> <code class="docutils literal notranslate"><span class="pre">MarkovSwitchingVARResult</span></code> has no <code class="docutils literal notranslate"><span class="pre">forecast</span></code>,
+<li><p><strong>Missing methods.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingVARResult.html#cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingVARResult" title="cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MarkovSwitchingVARResult</span></code></a> has no <code class="docutils literal notranslate"><span class="pre">forecast</span></code>,
 <code class="docutils literal notranslate"><span class="pre">simulate</span></code> or <code class="docutils literal notranslate"><span class="pre">irf</span></code> (identify first, then use
-<code class="docutils literal notranslate"><span class="pre">MarkovSwitchingSVARResult.irf</span></code>). TVP results have no <code class="docutils literal notranslate"><span class="pre">forecast</span></code>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult.irf.html#cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult.irf" title="cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult.irf"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MarkovSwitchingSVARResult.irf()</span></code></a>). TVP results have no <code class="docutils literal notranslate"><span class="pre">forecast</span></code>,
 <code class="docutils literal notranslate"><span class="pre">irf</span></code> (use <code class="docutils literal notranslate"><span class="pre">TVPSVAR</span></code>) or likelihood. FC-VAR and QVAR results have
 no <code class="docutils literal notranslate"><span class="pre">compare</span></code>.</p></li>
 <li><p><strong>Delay searching.</strong> Only a self-exciting TVAR searches the delay
 (<code class="docutils literal notranslate"><span class="pre">delay=None</span></code>). STVAR and FC-VAR default to <code class="docutils literal notranslate"><span class="pre">delay=1</span></code> and never
 search; an external-driver TVAR must state its delay.</p></li>
-<li><p><strong>Parameter counts.</strong> <code class="docutils literal notranslate"><span class="pre">TVARResult.n_params</span></code> counts both regimes’
+<li><p><strong>Parameter counts.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.threshold.TVARResult.n_params.html#cultivars.multivariate.nonlinear.threshold.TVARResult.n_params" title="cultivars.multivariate.nonlinear.threshold.TVARResult.n_params"><code class="xref py py-attr docutils literal notranslate"><span class="pre">TVARResult.n_params</span></code></a> counts both regimes’
 coefficients, both covariances and the threshold (19 above);
-<code class="docutils literal notranslate"><span class="pre">STVARResult.n_params</span></code> counts one covariance, the threshold and
+<a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.smooth_transition.STVARResult.n_params.html#cultivars.multivariate.nonlinear.smooth_transition.STVARResult.n_params" title="cultivars.multivariate.nonlinear.smooth_transition.STVARResult.n_params"><code class="xref py py-attr docutils literal notranslate"><span class="pre">STVARResult.n_params</span></code></a> counts one covariance, the threshold and
 <code class="docutils literal notranslate"><span class="pre">gamma</span></code> (17). Neither counts a searched delay.</p></li>
 <li><p><strong>``gamma`` is a lower bound when abrupt.</strong> If
 <code class="docutils literal notranslate"><span class="pre">is_effectively_abrupt</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, use TVAR. For the exponential
 form the flag is always <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 <li><p><strong>Effective samples.</strong> Observed-regime models drop <code class="docutils literal notranslate"><span class="pre">max(order,</span>
 <span class="pre">delay)</span></code> rows; TVP models also drop <code class="docutils literal notranslate"><span class="pre">training</span></code> rows, and every path
-is indexed on what remains; <code class="docutils literal notranslate"><span class="pre">compare</span></code> raises <code class="docutils literal notranslate"><span class="pre">DimensionError</span></code> on
+is indexed on what remains; <code class="docutils literal notranslate"><span class="pre">compare</span></code> raises <a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> on
 unequal <code class="docutils literal notranslate"><span class="pre">nobs</span></code>.</p></li>
 <li><p><strong>TVP prior scales are findings in disguise.</strong> The default
 <code class="docutils literal notranslate"><span class="pre">k_drift</span> <span class="pre">=</span> <span class="pre">k_vol</span> <span class="pre">=</span> <span class="pre">0.01</span></code> produce nearly flat paths on moderate drift;
@@ -2384,9 +2385,9 @@ tests.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2545,7 +2546,7 @@ tests.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-10-13 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

@@ -55,7 +55,7 @@ All classes live under ``cultivars.multivariate.structural``; the column
    * - :class:`~cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR`
      - ``sign_restrictions``
      - Signs of responses at chosen horizons, Uhlig (2005)
-     - ``SignRestrictedSVARResult`` (a set of rotations)
+     - :class:`~cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVARResult` (a set of rotations)
    * - :class:`~cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR`
      - ``sign_restrictions``
      - Signs plus dated events, Antolín-Díaz and Rubio-Ramírez (2018)
@@ -65,7 +65,7 @@ All classes live under ``cultivars.multivariate.structural``; the column
      - Signs (and optional zeros) on one shock; exact bounds,
        Giacomini and Kitagawa (2021), Gafarov, Meier and Montiel Olea
        (2018)
-     - ``SetIdentifiedSVARResult`` (lower/upper bounds)
+     - :class:`~cultivars.multivariate.structural.set_identification.SetIdentifiedSVARResult` (lower/upper bounds)
    * - :class:`~cultivars.multivariate.structural.external_instruments.ProxySVAR`
      - ``external_instruments``
      - External instrument for one shock, Mertens and Ravn (2013)
@@ -83,17 +83,17 @@ All classes live under ``cultivars.multivariate.structural``; the column
      - ``stochastic_volatility``
      - Non-proportional latent volatility paths, Lewis (2021), Bertsche
        and Braun (2022)
-     - ``StochasticVolatilitySVARResult`` (posterior draws)
+     - :class:`~cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult` (posterior draws)
    * - :class:`~cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR`
      - ``factor_augmented``
      - Any point scheme on a FAVAR's factor VAR, mapped onto the panel,
        Bernanke, Boivin and Eliasz (2005)
-     - ``FactorAugmentedSVARResult``
+     - :class:`~cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult`
    * - :class:`~cultivars.multivariate.structural.perturbation.PerturbationDSGE`
      - ``perturbation``
      - Not a scheme: a DSGE model solved by perturbation and estimated
        by likelihood
-     - ``PerturbationDSGEResult``
+     - :class:`~cultivars.multivariate.structural.perturbation.PerturbationDSGEResult`
 
 The two-stage design
 --------------------
@@ -184,11 +184,11 @@ by the ``ClosedSystemResult`` protocol in
 :class:`~cultivars.exceptions.SpecificationError` naming the missing ones.
 In practice:
 
-* accepted: ``VARResult``, ``VARXResult``, ``VECMResult``, ``VARMAResult``
+* accepted: :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult`, :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARXResult`, :class:`~cultivars.multivariate.reduced_form.error_correction.VECMResult`, :class:`~cultivars.multivariate.reduced_form.moving_average.VARMAResult`
   and the other closed results of :doc:`var` and :doc:`var_extensions`
-  (``PanelVARResult``, ``GVARResult``, ``MFVARResult``, ...), plus any
+  (:class:`~cultivars.multivariate.reduced_form.panel.PanelVARResult`, :class:`~cultivars.multivariate.reduced_form.closed_global.GVARResult`, :class:`~cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult`, ...), plus any
   user-defined object that exposes the same members;
-* rejected: the conjugate Bayesian ``BVARResult``, which has no
+* rejected: the conjugate Bayesian :class:`~cultivars.multivariate.large_dim.bayesian.BVARResult`, which has no
   ``ma_representation``; its ``irf_bands`` give recursive bands
   directly (see :doc:`bayesian_vars`).
 
@@ -335,7 +335,7 @@ by its impact entry:
    True
 
 Point-identified results carry no confidence bands: no bootstrap or
-delta-method interval is attached to ``SVARResult.irf``. Uncertainty is
+delta-method interval is attached to :meth:`.SVARResult.irf`. Uncertainty is
 reported only where it is the object of the scheme (the sign, set, and
 SV schemes below).
 
@@ -920,7 +920,7 @@ signed so its largest entry is positive.
 The shock whose standard deviation tripled comes first, its variance
 ratio is about :math:`3^2 = 9`, and the direction of its impact column
 matches the truth to within 0.02. If both shocks' variances shift by the same factor, the ratios tie and
-the ``Identification`` entry reads ``WEAK: separation within sampling
+the :class:`~cultivars.typing.Identification` entry reads ``WEAK: separation within sampling
 noise``; an exact tie raises :class:`~cultivars.exceptions.NumericalError`.
 The impact matrix reproduces the first regime's residual second moment,
 not ``sigma_u``, so the scale is "one standard deviation in the first
@@ -1041,8 +1041,8 @@ output.
 The result holds posterior draws (``impact_draws``, ``h_draws``,
 ``phi_draws``, ``sigma2_draws``); ``impact`` is the pointwise posterior
 median; ``irf`` and ``fevd`` return posterior quantiles with the same
-``[q, h, i, j]`` layout as the sign-restricted set; ``to_point()`` gives an
-``SVARResult`` at the median impact. ``identification_test()`` returns
+``[q, h, i, j]`` layout as the sign-restricted set; :meth:`~cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.to_point` gives an
+``SVARResult`` at the median impact. :meth:`~cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.identification_test` returns
 pairwise ``(statistics, p_values)`` for constant variance ratios; with
 proportional paths the posterior is still sharp, so this test, not the
 posterior spread, is what tells you whether identification holds.
@@ -1052,7 +1052,7 @@ positive diagonal, and scaled to its in-sample average variance.
 labelling. Convergence diagnostics are available through
 ``convergence()`` (see :doc:`bayesian_workflow`).
 
-The module also contains ``LongMemorySV``, a univariate long-memory
+The module also contains :class:`~cultivars.multivariate.structural.stochastic_volatility.LongMemorySV`, a univariate long-memory
 stochastic-volatility model estimated by Whittle likelihood. It
 identifies nothing structural; see :doc:`volatility`.
 
@@ -1268,7 +1268,7 @@ How the pieces connect
   identifies a TVP-VAR recursively per period; see
   :doc:`nonlinear_multivariate`.
 * **Bayesian tools.** ``StochasticVolatilitySVARResult`` and
-  ``PerturbationDSGEPosterior`` expose ``convergence()``
+  :class:`~cultivars.multivariate.structural.perturbation.PerturbationDSGEPosterior` expose ``convergence()``
   (:doc:`bayesian_workflow`). Sign-restricted sets do not; they are not
   Markov chains.
 
@@ -1313,8 +1313,8 @@ Nuances and gotchas
   negative passes is flipped wholesale; columns are never permuted to
   rescue a draw. A shock's identity is its declared position.
 * **No rotation accepted.** ``SpecificationError`` from
-  ``SignRestrictedSVAR.identify()`` or
-  ``NarrativeSignRestrictedSVAR.identify()`` means no draw passed within
+  :meth:`.SignRestrictedSVAR.identify` or
+  :meth:`.NarrativeSignRestrictedSVAR.identify` means no draw passed within
   ``max_attempts``: shorten ``horizons``, loosen or drop a sign, check
   narrative dates against the effective sample, or raise
   ``max_attempts``. The same situation in ``SetIdentifiedSVAR`` (an empty
@@ -1340,7 +1340,7 @@ Nuances and gotchas
   See the heteroskedasticity section for the direct computation.
 * **No inference on point schemes.** ``SVARResult`` has no confidence
   bands. For recursive bands on a Bayesian VAR, use
-  ``BVARResult.irf_bands`` (:doc:`bayesian_vars`).
+  :meth:`.BVARResult.irf_bands` (:doc:`bayesian_vars`).
 * **Narrative class import.** ``NarrativeSignRestrictedSVAR`` is not in
   the module's ``__all__``, so ``from ...sign_restrictions import *`` does
   not bring it in; import it by name.

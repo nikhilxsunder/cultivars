@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>The Bayesian workflow &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/bayesian_workflow.69075386-3347-48ad-964e-9bc55005d7cd.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/bayesian_workflow.7731f0b2-052d-4c59-a58f-9a9a1de75cb4.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/bayesian_workflow';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1306,7 +1307,7 @@ with their frequentist counterparts; the Bayesian VARs are described in
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Prior classes (<code class="docutils literal notranslate"><span class="pre">NormalInverseWishartPrior</span></code>, <code class="docutils literal notranslate"><span class="pre">HorseshoePrior</span></code>, …)</p></td>
+<tr class="row-even"><td><p>Prior classes (<code class="docutils literal notranslate"><span class="pre">NormalInverseWishartPrior</span></code>, <a class="reference internal" href="../api/generated/cultivars.bayes.priors.HorseshoePrior.html#cultivars.bayes.priors.HorseshoePrior" title="cultivars.bayes.priors.HorseshoePrior"><code class="xref py py-class docutils literal notranslate"><span class="pre">HorseshoePrior</span></code></a>, …)</p></td>
 <td><p><a class="reference internal" href="../api/generated/cultivars.bayes.priors.html#module-cultivars.bayes.priors" title="cultivars.bayes.priors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">priors</span></code></a></p></td>
 <td><p>State a prior as a record, composable with <code class="docutils literal notranslate"><span class="pre">+</span></code></p></td>
 <td><p>Fitting any Bayesian VAR</p></td>
@@ -1353,7 +1354,7 @@ log score</p></td>
 <section id="which-results-qualify">
 <h2><a class="toc-backref" href="#id2" role="doc-backlink">Which results qualify</a><a class="headerlink" href="#which-results-qualify" title="Link to this heading">#</a></h2>
 <p>Every tool reads its input by duck typing against a protocol in
-<code class="docutils literal notranslate"><span class="pre">cultivars_engine._core._protocols</span></code>. A result of your own that exposes
+<a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._protocols.html#module-cultivars_engine._core._protocols" title="(in cultivars-engine v0.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_protocols</span></code></a>. A result of your own that exposes
 the same members is accepted.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
@@ -1370,16 +1371,16 @@ the same members is accepted.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">result.convergence()</span></code></p></td>
 <td><p>a method on the result (<code class="docutils literal notranslate"><span class="pre">_ConvergenceMixin</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">BVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">GibbsBVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">StudentBVARResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">BVARSVResult</span></code>, <code class="docutils literal notranslate"><span class="pre">HierarchicalBVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">FactorSVResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">TVPVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">TVPVARSVResult</span></code>, <code class="docutils literal notranslate"><span class="pre">TVPSVARResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">StochasticVolatilitySVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">SVPosterior</span></code>,
-<code class="docutils literal notranslate"><span class="pre">UCSVPosterior</span></code>, <code class="docutils literal notranslate"><span class="pre">PerturbationDSGEPosterior</span></code></p></td>
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.gibbs.GibbsBVARResult.html#cultivars.multivariate.large_dim.gibbs.GibbsBVARResult" title="cultivars.multivariate.large_dim.gibbs.GibbsBVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsBVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.student.StudentBVARResult.html#cultivars.multivariate.large_dim.student.StudentBVARResult" title="cultivars.multivariate.large_dim.student.StudentBVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentBVARResult</span></code></a>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.volatility.BVARSVResult.html#cultivars.multivariate.large_dim.volatility.BVARSVResult" title="cultivars.multivariate.large_dim.volatility.BVARSVResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARSVResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">HierarchicalBVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">FactorSVResult</span></code>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.time_varying.TVPVARResult.html#cultivars.multivariate.nonlinear.time_varying.TVPVARResult" title="cultivars.multivariate.nonlinear.time_varying.TVPVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TVPVARResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">TVPVARSVResult</span></code>, <code class="docutils literal notranslate"><span class="pre">TVPSVARResult</span></code>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.html#cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult" title="cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">StochasticVolatilitySVARResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">SVPosterior</span></code>,
+<a class="reference internal" href="../api/generated/cultivars.univariate.stochastic_volatility.UCSVPosterior.html#cultivars.univariate.stochastic_volatility.UCSVPosterior" title="cultivars.univariate.stochastic_volatility.UCSVPosterior"><code class="xref py py-class docutils literal notranslate"><span class="pre">UCSVPosterior</span></code></a>, <code class="docutils literal notranslate"><span class="pre">PerturbationDSGEPosterior</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.bayes.checks.prior_predictive_check.html#cultivars.bayes.checks.prior_predictive_check" title="cultivars.bayes.checks.prior_predictive_check"><code class="xref py py-func docutils literal notranslate"><span class="pre">prior_predictive_check()</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ReplicatingModel</span></code>: <code class="docutils literal notranslate"><span class="pre">observed</span></code> and <code class="docutils literal notranslate"><span class="pre">prior_replications()</span></code> on
 the unfitted model</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">BVAR</span></code>, <code class="docutils literal notranslate"><span class="pre">StudentBVAR</span></code>, <code class="docutils literal notranslate"><span class="pre">HierarchicalBVAR</span></code>, <code class="docutils literal notranslate"><span class="pre">SV</span></code>, and
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVAR</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.student.StudentBVAR.html#cultivars.multivariate.large_dim.student.StudentBVAR" title="cultivars.multivariate.large_dim.student.StudentBVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentBVAR</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR.html#cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR" title="cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">HierarchicalBVAR</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.univariate.stochastic_volatility.SV.html#cultivars.univariate.stochastic_volatility.SV" title="cultivars.univariate.stochastic_volatility.SV"><code class="xref py py-class docutils literal notranslate"><span class="pre">SV</span></code></a>, and
 <code class="docutils literal notranslate"><span class="pre">GibbsBVAR</span></code> under a static prior without dummy observations</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.bayes.checks.posterior_predictive_check.html#cultivars.bayes.checks.posterior_predictive_check" title="cultivars.bayes.checks.posterior_predictive_check"><code class="xref py py-func docutils literal notranslate"><span class="pre">posterior_predictive_check()</span></code></a></p></td>
@@ -1397,7 +1398,7 @@ the hyperparameter mode), <code class="docutils literal notranslate"><span class
 <a class="reference internal" href="../api/generated/cultivars.bayes.combination.stacking.html#cultivars.bayes.combination.stacking" title="cultivars.bayes.combination.stacking"><code class="xref py py-func docutils literal notranslate"><span class="pre">stacking()</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PredictiveResult</span></code>: <code class="docutils literal notranslate"><span class="pre">forecast_paths(steps,</span> <span class="pre">*,</span> <span class="pre">seed)</span></code></p></td>
 <td><p>the five Bayesian VAR results,
-<code class="docutils literal notranslate"><span class="pre">ConditionalForecastResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ModelCombinationSelection</span></code></p></td>
+<a class="reference internal" href="../api/generated/cultivars.forecast.conditional.ConditionalForecastResult.html#cultivars.forecast.conditional.ConditionalForecastResult" title="cultivars.forecast.conditional.ConditionalForecastResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConditionalForecastResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">ModelCombinationSelection</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1594,7 +1595,7 @@ posterior draws and asks whether the fitted model reproduces the data’s
 features (Rubin 1984; Gelman, Meng and Stern 1996). The p-values are not a
 test: under a correct model they concentrate near 0.5 rather than being
 uniform (Meng 1994). <code class="docutils literal notranslate"><span class="pre">extreme(level=0.05)</span></code> names the cells in either
-tail, <code class="docutils literal notranslate"><span class="pre">adequate()</span></code> is true when there are none. <code class="docutils literal notranslate"><span class="pre">pvalues</span></code> is
+tail, <a class="reference internal" href="../api/generated/cultivars.bayes.checks.PredictiveCheckTest.adequate.html#cultivars.bayes.checks.PredictiveCheckTest.adequate" title="cultivars.bayes.checks.PredictiveCheckTest.adequate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adequate()</span></code></a> is true when there are none. <code class="docutils literal notranslate"><span class="pre">pvalues</span></code> is
 <code class="docutils literal notranslate"><span class="pre">(m,</span> <span class="pre">k)</span></code>, rows following <code class="docutils literal notranslate"><span class="pre">statistics</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.bayes.checks.html#module-cultivars.bayes.checks"><span class="nn">cultivars.bayes.checks</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.bayes.checks.posterior_predictive_check.html#cultivars.bayes.checks.posterior_predictive_check" title="cultivars.bayes.checks.posterior_predictive_check"><span class="n">posterior_predictive_check</span></a>
 
@@ -1830,7 +1831,7 @@ report’s notes say so. Pass a second run or raise <code class="docutils litera
 <code class="docutils literal notranslate"><span class="pre">StudentBVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">BVARSVResult</span></code>, <code class="docutils literal notranslate"><span class="pre">SVPosterior</span></code>,
 <code class="docutils literal notranslate"><span class="pre">UCSVPosterior</span></code>, the TVP models and <code class="docutils literal notranslate"><span class="pre">GibbsBVARResult</span></code> under an
 adaptive prior or with dummy observations raise
-<code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code>. Compare them by held-out score (<code class="docutils literal notranslate"><span class="pre">stacking</span></code> or a
+<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>. Compare them by held-out score (<code class="docutils literal notranslate"><span class="pre">stacking</span></code> or a
 backtest). The Gibbs refusal for adaptive priors names the reason:
 Chib’s estimator would need reduced runs.</p></li>
 <li><p><strong>The hierarchical BVAR’s evidence is at the mode.</strong>
@@ -1847,7 +1848,7 @@ construction.</p></li>
 <li><p><strong>No prior predictive check under adaptive priors or for BVARSV.</strong>
 <code class="docutils literal notranslate"><span class="pre">prior_predictive_check</span></code> on a <code class="docutils literal notranslate"><span class="pre">GibbsBVAR</span></code> with a horseshoe-type
 prior raises, because the marginal prior of the latent scales has no
-closed form; <code class="docutils literal notranslate"><span class="pre">BVARSV</span></code> has no <code class="docutils literal notranslate"><span class="pre">prior_replications</span></code>.</p></li>
+closed form; <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.volatility.BVARSV.html#cultivars.multivariate.large_dim.volatility.BVARSV" title="cultivars.multivariate.large_dim.volatility.BVARSV"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARSV</span></code></a> has no <code class="docutils literal notranslate"><span class="pre">prior_replications</span></code>.</p></li>
 <li><p><strong>Prior replications start at the observed presample.</strong> For data in
 levels, the <code class="docutils literal notranslate"><span class="pre">mean</span></code> statistic reads the drift the prior admits over the
 sample, not a prior on the level.</p></li>
@@ -1981,9 +1982,9 @@ forecasts combined here.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2142,7 +2143,7 @@ forecasts combined here.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-12-09 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

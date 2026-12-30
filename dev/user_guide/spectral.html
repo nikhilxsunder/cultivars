@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-10-13T21:01:40+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Spectral analysis and filtering &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/spectral.ce3297d4-691f-4d75-a500-e80d91016d6a.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/spectral.bae557ca-2e43-49e4-be97-40f13e5e44ff.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/spectral';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-10-13"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-10-13",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1410,10 +1411,10 @@ index.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ButterworthFilter</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">period=32.0</span></code> (cutoff period), <code class="docutils literal notranslate"><span class="pre">order=2</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SpectralCausalityResult.band</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.spectral.causality.SpectralCausalityResult.band.html#cultivars.spectral.causality.SpectralCausalityResult.band" title="cultivars.spectral.causality.SpectralCausalityResult.band"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SpectralCausalityResult.band()</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">low_period=...,</span> <span class="pre">high_period=...</span></code> (keyword-only)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WaveletCoherenceResult.lead</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.spectral.wavelets.WaveletCoherenceResult.lead.html#cultivars.spectral.wavelets.WaveletCoherenceResult.lead" title="cultivars.spectral.wavelets.WaveletCoherenceResult.lead"><code class="xref py py-meth docutils literal notranslate"><span class="pre">WaveletCoherenceResult.lead()</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scale_band=(low,</span> <span class="pre">high)</span></code> (periods, inclusive)</p></td>
 </tr>
 </tbody>
@@ -1910,9 +1911,9 @@ True
 <p>Level 4 (periods 16 to 32) holds the cycle’s variance; coherence is
 significant throughout the first half and nowhere in the second, which
 no full-sample spectrum can show; and <code class="docutils literal notranslate"><span class="pre">lead</span></code> recovers the three-period
-delay. <code class="docutils literal notranslate"><span class="pre">MODWTResult</span></code> also gives <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">scaling</span></code>,
+delay. <a class="reference internal" href="../api/generated/cultivars.spectral.wavelets.MODWTResult.html#cultivars.spectral.wavelets.MODWTResult" title="cultivars.spectral.wavelets.MODWTResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MODWTResult</span></code></a> also gives <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">scaling</span></code>,
 <code class="docutils literal notranslate"><span class="pre">degrees_of_freedom</span></code>, <code class="docutils literal notranslate"><span class="pre">variance_interval(alpha)</span></code>, <code class="docutils literal notranslate"><span class="pre">scales</span></code> and
-<code class="docutils literal notranslate"><span class="pre">summary()</span></code>; <code class="docutils literal notranslate"><span class="pre">WaveletCoherenceResult</span></code> gives <code class="docutils literal notranslate"><span class="pre">phase</span></code>, <code class="docutils literal notranslate"><span class="pre">scales</span></code>,
+<code class="docutils literal notranslate"><span class="pre">summary()</span></code>; <a class="reference internal" href="../api/generated/cultivars.spectral.wavelets.WaveletCoherenceResult.html#cultivars.spectral.wavelets.WaveletCoherenceResult" title="cultivars.spectral.wavelets.WaveletCoherenceResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveletCoherenceResult</span></code></a> gives <code class="docutils literal notranslate"><span class="pre">phase</span></code>, <code class="docutils literal notranslate"><span class="pre">scales</span></code>,
 <code class="docutils literal notranslate"><span class="pre">cone</span></code> (<code class="docutils literal notranslate"><span class="pre">True</span></code> inside the cone of influence), <code class="docutils literal notranslate"><span class="pre">significance</span></code> and
 <code class="docutils literal notranslate"><span class="pre">summary()</span></code>.</p>
 </section>
@@ -1991,7 +1992,7 @@ short of <span class="math notranslate nohighlight">\(\pi\)</span> when <span cl
 at <span class="math notranslate nohighlight">\(\pi\)</span>. Welch uses the segment’s grid, <code class="docutils literal notranslate"><span class="pre">segment</span> <span class="pre">//</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">1</span></code>
 points. Check <code class="docutils literal notranslate"><span class="pre">np.allclose</span></code> on the two <code class="docutils literal notranslate"><span class="pre">frequencies</span></code> arrays before
 comparing ordinates.</p></li>
-<li><p><strong>Phase signs differ between modules.</strong> <code class="docutils literal notranslate"><span class="pre">SpectralDensityResult.phase</span></code>
+<li><p><strong>Phase signs differ between modules.</strong> <a class="reference internal" href="../api/generated/cultivars.spectral.density.SpectralDensityResult.phase.html#cultivars.spectral.density.SpectralDensityResult.phase" title="cultivars.spectral.density.SpectralDensityResult.phase"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SpectralDensityResult.phase()</span></code></a>
 is negative when <code class="docutils literal notranslate"><span class="pre">cause</span></code> leads <code class="docutils literal notranslate"><span class="pre">effect</span></code>. <code class="docutils literal notranslate"><span class="pre">WaveletCoherenceResult</span></code>
 <code class="docutils literal notranslate"><span class="pre">phase</span></code> and <code class="docutils literal notranslate"><span class="pre">lead</span></code> are positive when the <em>first</em> series leads.</p></li>
 <li><p><strong>Axis order of causality arrays is</strong> <code class="docutils literal notranslate"><span class="pre">[effect,</span> <span class="pre">cause]</span></code>.
@@ -2009,7 +2010,7 @@ Beveridge-Nelson one. HP and Butterworth keep every row but flag
 <code class="docutils literal notranslate"><span class="pre">ceil(cutoff)</span></code> rows at each edge as <code class="docutils literal notranslate"><span class="pre">provisional</span></code> (80 of 240 at
 <code class="docutils literal notranslate"><span class="pre">penalty=1600</span></code>); a sample shorter than twice the cutoff is
 provisional throughout.</p></li>
-<li><p><strong>The band-pass “trend” is not a trend.</strong> <code class="docutils literal notranslate"><span class="pre">BandPassResult.trend</span></code> is
+<li><p><strong>The band-pass “trend” is not a trend.</strong> <a class="reference internal" href="../api/generated/cultivars.spectral.band_pass.BandPassResult.trend.html#cultivars.spectral.band_pass.BandPassResult.trend" title="cultivars.spectral.band_pass.BandPassResult.trend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">BandPassResult.trend</span></code></a> is
 the input minus the cycle, so it holds the frequencies above the band
 as well as below it. Its summary’s “cycle share of variance” uses that
 trend, so for a trending level it is close to zero; filter a detrended
@@ -2027,7 +2028,7 @@ counts as expansion.</p></li>
 <span class="math notranslate nohighlight">\((2^j - 1)(L - 1)\)</span> coefficients at level <span class="math notranslate nohighlight">\(j\)</span> wrap around,
 and the variance excludes them, so the deepest level has very few
 degrees of freedom (<code class="docutils literal notranslate"><span class="pre">degrees_of_freedom</span></code> shows it). Coherence inside
-<code class="docutils literal notranslate"><span class="pre">cone</span></code> is contaminated by padding; <code class="docutils literal notranslate"><span class="pre">significant()</span></code> and <code class="docutils literal notranslate"><span class="pre">lead</span></code>
+<code class="docutils literal notranslate"><span class="pre">cone</span></code> is contaminated by padding; <a class="reference internal" href="../api/generated/cultivars.spectral.wavelets.WaveletCoherenceResult.significant.html#cultivars.spectral.wavelets.WaveletCoherenceResult.significant" title="cultivars.spectral.wavelets.WaveletCoherenceResult.significant"><code class="xref py py-meth docutils literal notranslate"><span class="pre">significant()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">lead</span></code>
 ignore it, and <code class="docutils literal notranslate"><span class="pre">significant()</span></code> raises if <code class="docutils literal notranslate"><span class="pre">surrogates=0</span></code>.</p></li>
 <li><p><strong>Univariate inputs.</strong> <code class="docutils literal notranslate"><span class="pre">MODWT</span></code>, <code class="docutils literal notranslate"><span class="pre">TurningPoints</span></code> and
 <code class="docutils literal notranslate"><span class="pre">WaveletCoherence</span></code> take 1-D series; the periodogram estimators and
@@ -2159,9 +2160,9 @@ Burns and Mitchell (1946); Bry and Boschan (1971); Harding and Pagan
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2320,7 +2321,7 @@ Burns and Mitchell (1946); Bry and Boschan (1971); Harding and Pagan
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-10-13 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

@@ -583,7 +583,7 @@ Two tables read across regimes rather than down parameters:
    'share' is the average smoothed probability actually observed. 'duration' is 1 /
    (1 - P_jj), in periods.
 
-``transition_table()`` prints :math:`P` with rows indexed by the origin
+:meth:`~cultivars.univariate.regime_switching.MarkovSwitchingARResult.transition_table` prints :math:`P` with rows indexed by the origin
 regime.
 
 Specification and estimation choices
@@ -651,7 +651,7 @@ here, whether the variance switches:
    MSI(2)-AR(1) 40.19 1 True
 
 A test that changes :math:`K` (including two regimes against a linear AR)
-is refused with a ``SpecificationError``: under the smaller model the
+is refused with a :class:`~cultivars.exceptions.SpecificationError`: under the smaller model the
 extra regime's parameters are unidentified and its transition
 probabilities sit on the boundary (Hansen, 1992). Rank such models by
 ``compare`` instead, or bootstrap.
@@ -791,7 +791,7 @@ Specification choices
 - ``TARNN(endog, *, order, engine=None, threshold_variable=None,
   delay=1, threshold=None, trim=0.15)``: ``threshold=None`` uses the
   median of the lagged threshold variable; ``fit`` raises
-  ``NumericalError`` if a stated threshold leaves either side with less
+  :class:`~cultivars.exceptions.NumericalError` if a stated threshold leaves either side with less
   than ``trim`` of the sample. The threshold is never searched: a grid
   would retrain both networks at every candidate.
 
@@ -855,7 +855,7 @@ How the pieces connect
 - **Comparison.** Every parametric result here and the linear
   :class:`~cultivars.univariate.autoregression.AR` share ``compare`` and
   ``information_criteria`` through the comparison mixin. ``compare``
-  raises ``DimensionError`` unless all fits have the same ``nobs``.
+  raises :class:`~cultivars.exceptions.DimensionError` unless all fits have the same ``nobs``.
 - **State space.** ``nonlinear_state_space`` hands the fitted mean to
   :mod:`cultivars.state_space.nonlinear`; ``MarkovSwitchingARResult``'s
   ``state_space`` is the same Hamilton-filter engine that
@@ -874,7 +874,7 @@ Nuances and gotchas
 -------------------
 
 - **No forecast method.** ``SETARResult``, ``STARResult`` and
-  ``MarkovSwitchingARResult`` have no ``forecast``; ``ARNNResult`` and
+  ``MarkovSwitchingARResult`` have no ``forecast``; :class:`~cultivars.univariate.mean_function.ARNNResult` and
   ``TARNNResult`` have ``predict`` (one step, given lags you build) but no
   ``simulate``. The multi-step conditional mean of a nonlinear model is a
   simulation problem.
@@ -885,8 +885,8 @@ Nuances and gotchas
   one fewer observation than ``AR(y, order=1)``, and ``compare`` between
   them raises ``DimensionError``. Trim the series yourself to align
   samples.
-- **Parameter counts are not uniform.** ``SETARResult.n_params`` and
-  ``STARResult.n_params`` count the coefficient blocks, the threshold and
+- **Parameter counts are not uniform.** :attr:`.SETARResult.n_params` and
+  :attr:`.STARResult.n_params` count the coefficient blocks, the threshold and
   (STAR) ``gamma``, but *not* the variance, while
   :class:`~cultivars.univariate.autoregression.AR` counts its variance.
   In the BIC table above SETAR(1) has ``k = 5`` and AR(1) has ``k = 3``:
@@ -924,7 +924,7 @@ Nuances and gotchas
   for anything that must be real time.
 - **Configuring the reference network.** The default engine class,
   ``NumpyMLPEngine``, lives in the private module
-  ``cultivars_engine._internals._engines``; there is no public import path
+  :mod:`~cultivars_engine._internals._engines`; there is no public import path
   for it. To change ``hidden_units``, ``alpha``, ``n_restarts`` or the
   training ``seed`` you either import that private name or write your own
   engine. ``engine_config`` on the result records the full configuration.

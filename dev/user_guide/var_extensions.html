@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T10:09:48+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Beyond the basic VAR &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/var_extensions.76a5bf54-d07c-4586-bf1a-d0e33234c775.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/var_extensions.2e7eb47f-1ff6-49f5-b190-0df7e0bf260c.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/var_extensions';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-29"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1470,7 +1471,7 @@ distribution, not only the display.</p></td>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exog</span></code>, <code class="docutils literal notranslate"><span class="pre">exog_names</span></code>, <code class="docutils literal notranslate"><span class="pre">contemporaneous</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">x1</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
 <td><p>accepted by the <code class="docutils literal notranslate"><span class="pre">VECM</span></code> constructor, but the resulting
-<code class="docutils literal notranslate"><span class="pre">VECMResult</span></code> is broken (see Nuances); use <code class="docutils literal notranslate"><span class="pre">VECMX</span></code> for a
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.error_correction.VECMResult.html#cultivars.multivariate.reduced_form.error_correction.VECMResult" title="cultivars.multivariate.reduced_form.error_correction.VECMResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VECMResult</span></code></a> is broken (see Nuances); use <code class="docutils literal notranslate"><span class="pre">VECMX</span></code> for a
 conditional system</p></td>
 </tr>
 </tbody>
@@ -1498,7 +1499,7 @@ weakly exogenous integrated <span class="math notranslate nohighlight">\(x\)</sp
 <code class="docutils literal notranslate"><span class="pre">forecast(steps,</span> <span class="pre">*,</span> <span class="pre">exog_future)</span></code>, and refuses the closed-system
 members (<code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">fevd</span></code>, <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>,
 <code class="docutils literal notranslate"><span class="pre">historical_decomposition</span></code>, <code class="docutils literal notranslate"><span class="pre">companion</span></code>, <code class="docutils literal notranslate"><span class="pre">stability_check</span></code>) with
-<code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code>. Its <code class="docutils literal notranslate"><span class="pre">to_varx()</span></code> returns the
+<a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>. Its <code class="docutils literal notranslate"><span class="pre">to_varx()</span></code> returns the
 <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels.html#cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels" title="cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConditionalLevels</span></code></a>
 record a GVAR links. <code class="docutils literal notranslate"><span class="pre">rank_test</span></code> on a <code class="docutils literal notranslate"><span class="pre">VECMX</span></code> simulates the
 conditional null of Pesaran, Shin and Smith (2000).</p>
@@ -1565,7 +1566,7 @@ True True
 <p>The result is a full VAR-style record: <code class="docutils literal notranslate"><span class="pre">coefficients</span></code> (<span class="math notranslate nohighlight">\(A_i\)</span>,
 <code class="docutils literal notranslate"><span class="pre">(p,</span> <span class="pre">k,</span> <span class="pre">k)</span></code>), <code class="docutils literal notranslate"><span class="pre">ma_coefficients</span></code> (<span class="math notranslate nohighlight">\(M_j\)</span>, <code class="docutils literal notranslate"><span class="pre">(q,</span> <span class="pre">k,</span> <span class="pre">k)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">ma_coefficients[j-1][r,</span> <span class="pre">c]</span></code> the effect of <span class="math notranslate nohighlight">\(u_{c, t-j}\)</span> on
-equation <code class="docutils literal notranslate"><span class="pre">r</span></code>), <code class="docutils literal notranslate"><span class="pre">invertibility_check()</span></code> and <code class="docutils literal notranslate"><span class="pre">is_invertible</span></code>, plus
+equation <code class="docutils literal notranslate"><span class="pre">r</span></code>), <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.moving_average.VARMAResult.invertibility_check.html#cultivars.multivariate.reduced_form.moving_average.VARMAResult.invertibility_check" title="cultivars.multivariate.reduced_form.moving_average.VARMAResult.invertibility_check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">invertibility_check()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">is_invertible</span></code>, plus
 the whole inference and propagation surface. <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code> is
 overridden to <span class="math notranslate nohighlight">\(\Psi_h = M_h + \sum_i A_i\Psi_{h-i}\)</span>, so <code class="docutils literal notranslate"><span class="pre">irf</span></code>,
 <code class="docutils literal notranslate"><span class="pre">fevd</span></code> and the decompositions are correct for the VARMA, and
@@ -1697,7 +1698,7 @@ True
 (5, 3, 3) (2, 3)
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">GVARResult</span></code> carries the propagation surface (<code class="docutils literal notranslate"><span class="pre">irf</span></code>,
+<p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.closed_global.GVARResult.html#cultivars.multivariate.reduced_form.closed_global.GVARResult" title="cultivars.multivariate.reduced_form.closed_global.GVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVARResult</span></code></a> carries the propagation surface (<code class="docutils literal notranslate"><span class="pre">irf</span></code>,
 <code class="docutils literal notranslate"><span class="pre">generalized_irf</span></code>, <code class="docutils literal notranslate"><span class="pre">fevd</span></code>, <code class="docutils literal notranslate"><span class="pre">generalized_fevd</span></code>, <code class="docutils literal notranslate"><span class="pre">forecast</span></code>,
 <code class="docutils literal notranslate"><span class="pre">simulate</span></code>, <code class="docutils literal notranslate"><span class="pre">historical_decomposition</span></code>, <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>,
 <code class="docutils literal notranslate"><span class="pre">stability_check</span></code>) plus <code class="docutils literal notranslate"><span class="pre">linkage_condition</span></code> (condition number of
@@ -1724,7 +1725,7 @@ with an aggregated variable converges to a wrong limit. You supply
 <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code> (and optionally <code class="docutils literal notranslate"><span class="pre">intercept</span></code> and
 <code class="docutils literal notranslate"><span class="pre">weights</span></code>), or take them from a VAR fitted on a high-frequency sample
 with <code class="docutils literal notranslate"><span class="pre">MFVAR.from_result(result,</span> <span class="pre">kinds=...,</span> <span class="pre">period=...)</span></code>; then
-<code class="docutils literal notranslate"><span class="pre">smooth(endog)</span></code> returns an <code class="docutils literal notranslate"><span class="pre">MFVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">filter(endog)</span></code> the raw
+<code class="docutils literal notranslate"><span class="pre">smooth(endog)</span></code> returns an <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MFVARResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">filter(endog)</span></code> the raw
 Kalman filter output and <code class="docutils literal notranslate"><span class="pre">nowcast(endog)</span></code> the last smoothed period.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.html#module-cultivars.multivariate.reduced_form.vector_autoregression"><span class="nn">cultivars.multivariate.reduced_form.vector_autoregression</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VAR.html#cultivars.multivariate.reduced_form.vector_autoregression.VAR" title="cultivars.multivariate.reduced_form.vector_autoregression.VAR"><span class="n">VAR</span></a>
 <span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.html#module-cultivars.multivariate.reduced_form.mixed_frequency"><span class="nn">cultivars.multivariate.reduced_form.mixed_frequency</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVAR" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVAR"><span class="n">MFVAR</span></a>
@@ -1757,7 +1758,7 @@ Kalman filter output and <code class="docutils literal notranslate"><span class=
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">MFVARResult</span></code> holds the smoothed path <code class="docutils literal notranslate"><span class="pre">endog</span></code>, <code class="docutils literal notranslate"><span class="pre">latent_cov</span></code>,
 <code class="docutils literal notranslate"><span class="pre">latent_stderr</span></code>, <code class="docutils literal notranslate"><span class="pre">observed</span></code>, <code class="docutils literal notranslate"><span class="pre">observed_fraction</span></code>,
-<code class="docutils literal notranslate"><span class="pre">implied_low_frequency()</span></code>, <code class="docutils literal notranslate"><span class="pre">nowcast(index=-1)</span></code>, <code class="docutils literal notranslate"><span class="pre">loglikelihood</span></code>
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.implied_low_frequency.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.implied_low_frequency" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.implied_low_frequency"><code class="xref py py-meth docutils literal notranslate"><span class="pre">implied_low_frequency()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">nowcast(index=-1)</span></code>, <code class="docutils literal notranslate"><span class="pre">loglikelihood</span></code>
 and the full propagation surface of the supplied system. <code class="docutils literal notranslate"><span class="pre">from_result</span></code>
 does not carry the deterministic block over (<code class="docutils literal notranslate"><span class="pre">trend</span></code> is <code class="docutils literal notranslate"><span class="pre">"n"</span></code>
 above); pass <code class="docutils literal notranslate"><span class="pre">intercept=</span></code> to the constructor when levels matter.</p>
@@ -1790,7 +1791,7 @@ sub-period first</strong> (the true weights above were 0.5, 0.3, 0.2 from the
 quarter’s last month back) and summing to one, so
 <code class="docutils literal notranslate"><span class="pre">midas_coefficients</span></code> (<code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">m)</span></code>) is the total effect of the
 regressor. <code class="docutils literal notranslate"><span class="pre">theta</span></code> holds the polynomial parameters; <code class="docutils literal notranslate"><span class="pre">bse</span></code> conditions
-on them, and <code class="docutils literal notranslate"><span class="pre">joint_stderr()</span></code> gives full-information standard errors
+on them, and <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult.joint_stderr.html#cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult.joint_stderr" title="cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult.joint_stderr"><code class="xref py py-meth docutils literal notranslate"><span class="pre">joint_stderr()</span></code></a> gives full-information standard errors
 including <code class="docutils literal notranslate"><span class="pre">theta</span></code>. The rest of the VAR surface (<code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">fevd</span></code>,
 Granger tests, diagnostics, <code class="docutils literal notranslate"><span class="pre">lag_order_selection</span></code>) is inherited.
 <code class="docutils literal notranslate"><span class="pre">forecast</span></code> requires <code class="docutils literal notranslate"><span class="pre">exog_high_future</span></code> with <code class="docutils literal notranslate"><span class="pre">steps</span> <span class="pre">*</span> <span class="pre">period</span></code>
@@ -1835,15 +1836,15 @@ grid, <code class="docutils literal notranslate"><span class="pre">"bspline"</sp
 2 [0.94  0.049] ('pc1', 'pc2')
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">FunctionalVARResult</span></code> carries <code class="docutils literal notranslate"><span class="pre">basis_matrix</span></code> (<code class="docutils literal notranslate"><span class="pre">(n_points,</span> <span class="pre">r)</span></code>),
+<p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.functional.FunctionalVARResult.html#cultivars.multivariate.reduced_form.functional.FunctionalVARResult" title="cultivars.multivariate.reduced_form.functional.FunctionalVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FunctionalVARResult</span></code></a> carries <code class="docutils literal notranslate"><span class="pre">basis_matrix</span></code> (<code class="docutils literal notranslate"><span class="pre">(n_points,</span> <span class="pre">r)</span></code>),
 <code class="docutils literal notranslate"><span class="pre">mean_curve</span></code> (zero for Nelson-Siegel, which is not centred),
 <code class="docutils literal notranslate"><span class="pre">scores</span></code>, <code class="docutils literal notranslate"><span class="pre">explained_variance</span></code> (FPCA only), <code class="docutils literal notranslate"><span class="pre">decay</span></code>
 (Nelson-Siegel only), <code class="docutils literal notranslate"><span class="pre">reconstruction_rmse</span></code> (the floor no curve-level
-number can beat), <code class="docutils literal notranslate"><span class="pre">projected_curves()</span></code>, <code class="docutils literal notranslate"><span class="pre">fitted_curves()</span></code> (one row
+number can beat), <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.functional.FunctionalVARResult.projected_curves.html#cultivars.multivariate.reduced_form.functional.FunctionalVARResult.projected_curves" title="cultivars.multivariate.reduced_form.functional.FunctionalVARResult.projected_curves"><code class="xref py py-meth docutils literal notranslate"><span class="pre">projected_curves()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">fitted_curves()</span></code> (one row
 shorter per lag), <code class="docutils literal notranslate"><span class="pre">forecast_curves(steps)</span></code> (<code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">n_points)</span></code>) and
 <code class="docutils literal notranslate"><span class="pre">irf_curves(horizon,</span> <span class="pre">orthogonalized=True)</span></code> (<code class="docutils literal notranslate"><span class="pre">(H+1,</span> <span class="pre">n_points,</span> <span class="pre">r)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">[h,</span> <span class="pre">:,</span> <span class="pre">j]</span></code> the curve’s response to factor shock <code class="docutils literal notranslate"><span class="pre">j</span></code>). The factor
-VAR itself is the ordinary <code class="docutils literal notranslate"><span class="pre">VARResult</span></code> in <code class="docutils literal notranslate"><span class="pre">.factors</span></code>, with every
+VAR itself is the ordinary <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARResult.html#cultivars.multivariate.reduced_form.vector_autoregression.VARResult" title="cultivars.multivariate.reduced_form.vector_autoregression.VARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARResult</span></code></a> in <code class="docutils literal notranslate"><span class="pre">.factors</span></code>, with every
 test and decomposition of <a class="reference internal" href="var.html"><span class="doc">Vector autoregressions</span></a>.</p>
 </section>
 <section id="yield-curves-dynamicnelsonsiegel-and-timevaryingnelsonsiegel">
@@ -1883,7 +1884,7 @@ needs at least 4 maturities and 30 dates. <code class="docutils literal notransl
 (2,)
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">DynamicNelsonSiegelResult</span></code> holds <code class="docutils literal notranslate"><span class="pre">mu</span></code>, <code class="docutils literal notranslate"><span class="pre">ar</span></code> (diagonal
+<p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult.html#cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult" title="cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicNelsonSiegelResult</span></code></a> holds <code class="docutils literal notranslate"><span class="pre">mu</span></code>, <code class="docutils literal notranslate"><span class="pre">ar</span></code> (diagonal
 persistence), <code class="docutils literal notranslate"><span class="pre">state_innovation_cov</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement_var</span></code>, smoothed
 <code class="docutils literal notranslate"><span class="pre">factors</span></code> and <code class="docutils literal notranslate"><span class="pre">factor_cov</span></code>, the <code class="docutils literal notranslate"><span class="pre">level</span></code>/<code class="docutils literal notranslate"><span class="pre">slope</span></code>/<code class="docutils literal notranslate"><span class="pre">curvature</span></code>
 paths, <code class="docutils literal notranslate"><span class="pre">loadings</span></code>, <code class="docutils literal notranslate"><span class="pre">fitted_curves()</span></code>, <code class="docutils literal notranslate"><span class="pre">curve(date_index,</span>
@@ -1920,7 +1921,7 @@ not run in the documentation build:</p>
 <p>Structural identification schemes in
 <a class="reference internal" href="../api/generated/cultivars.multivariate.structural.html#module-cultivars.multivariate.structural" title="cultivars.multivariate.structural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cultivars.multivariate.structural</span></code></a> read a fitted reduced form
 through the <code class="docutils literal notranslate"><span class="pre">ClosedSystemResult</span></code> protocol
-(<code class="docutils literal notranslate"><span class="pre">cultivars_engine._core._protocols</span></code>): <code class="docutils literal notranslate"><span class="pre">names</span></code>, <code class="docutils literal notranslate"><span class="pre">nobs</span></code>,
+(<a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._protocols.html#module-cultivars_engine._core._protocols" title="(in cultivars-engine v0.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_protocols</span></code></a>): <code class="docutils literal notranslate"><span class="pre">names</span></code>, <code class="docutils literal notranslate"><span class="pre">nobs</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code>, <code class="docutils literal notranslate"><span class="pre">resid</span></code>, <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">k_endog</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ma_representation(horizon)</span></code>. The scheme takes the result in its
 constructor, e.g. <code class="docutils literal notranslate"><span class="pre">RecursiveSVAR(result).identify()</span></code>.</p>
@@ -1944,18 +1945,18 @@ constructor, e.g. <code class="docutils literal notranslate"><span class="pre">R
 <td><p>points</p></td>
 <td><p>propagation on the implied levels VAR (unit roots allowed)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VECMXResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.error_correction.VECMXResult.html#cultivars.multivariate.reduced_form.error_correction.VECMXResult" title="cultivars.multivariate.reduced_form.error_correction.VECMXResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VECMXResult</span></code></a></p></td>
 <td><p><strong>no</strong></p></td>
 <td><p>points, needs <code class="docutils literal notranslate"><span class="pre">exog_future</span></code></p></td>
 <td><p>refuses <code class="docutils literal notranslate"><span class="pre">irf</span></code>/<code class="docutils literal notranslate"><span class="pre">fevd</span></code>/<code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>; passes the
 protocol check anyway (see Nuances)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VARMAResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.moving_average.VARMAResult.html#cultivars.multivariate.reduced_form.moving_average.VARMAResult" title="cultivars.multivariate.reduced_form.moving_average.VARMAResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARMAResult</span></code></a></p></td>
 <td><p>yes</p></td>
 <td><p>points</p></td>
 <td><p>schemes read the VARMA <span class="math notranslate nohighlight">\(\Psi_h\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PanelVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.panel.PanelVARResult.html#cultivars.multivariate.reduced_form.panel.PanelVARResult" title="cultivars.multivariate.reduced_form.panel.PanelVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">PanelVARResult</span></code></a></p></td>
 <td><p>yes</p></td>
 <td><p>points, needs <code class="docutils literal notranslate"><span class="pre">unit</span></code></p></td>
 <td><p>pooled dynamics</p></td>
@@ -1970,7 +1971,7 @@ protocol check anyway (see Nuances)</p></td>
 <td><p>points</p></td>
 <td><p>parameters supplied, not estimated</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MIDASVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult.html#cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult" title="cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MIDASVARResult</span></code></a></p></td>
 <td><p>yes</p></td>
 <td><p>points, needs <code class="docutils literal notranslate"><span class="pre">exog_high_future</span></code></p></td>
 <td><p>responses of the low-frequency block</p></td>
@@ -1985,7 +1986,7 @@ protocol check anyway (see Nuances)</p></td>
 <td><p>mean and std</p></td>
 <td><p>state-space model; see <a class="reference internal" href="state_space.html"><span class="doc">State-space models and filtering</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TimeVaryingNelsonSiegelResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.term_structure.TimeVaryingNelsonSiegelResult.html#cultivars.multivariate.reduced_form.term_structure.TimeVaryingNelsonSiegelResult" title="cultivars.multivariate.reduced_form.term_structure.TimeVaryingNelsonSiegelResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeVaryingNelsonSiegelResult</span></code></a></p></td>
 <td><p>no</p></td>
 <td><p>none</p></td>
 <td></td>
@@ -2010,9 +2011,9 @@ VARResult (3, 3)
 </div>
 <p>Other connections: the unit-root and cointegration tests to run before
 choosing levels, differences or a VECM are in <a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics and specification testing</span></a>;
-<code class="docutils literal notranslate"><span class="pre">VARXResult.to_varx()</span></code> and <code class="docutils literal notranslate"><span class="pre">VECMXResult.to_varx()</span></code> produce the
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.to_varx.html#cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.to_varx" title="cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.to_varx"><code class="xref py py-meth docutils literal notranslate"><span class="pre">VARXResult.to_varx()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">VECMXResult.to_varx()</span></code> produce the
 <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels.html#cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels" title="cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConditionalLevels</span></code></a>
-records <code class="docutils literal notranslate"><span class="pre">GVAR</span></code> links; <code class="docutils literal notranslate"><span class="pre">MFVAR.from_result</span></code> reads any fitted result
+records <code class="docutils literal notranslate"><span class="pre">GVAR</span></code> links; <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.from_result.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.from_result" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.from_result"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MFVAR.from_result()</span></code></a> reads any fitted result
 with <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code> and <code class="docutils literal notranslate"><span class="pre">names</span></code>; the Nelson-Siegel
 models expose their fitted state space for the tools in
 <a class="reference internal" href="state_space.html"><span class="doc">State-space models and filtering</span></a>.</p>
@@ -2039,7 +2040,7 @@ structural result’s <code class="docutils literal notranslate"><span class="pr
 <li><p><strong>Do not pass exog to VECM.</strong> <code class="docutils literal notranslate"><span class="pre">VECM(...,</span> <span class="pre">exog=x)</span></code> fits, but the
 returned <code class="docutils literal notranslate"><span class="pre">VECMResult</span></code> has an empty <code class="docutils literal notranslate"><span class="pre">coefficients</span></code> stack and
 <code class="docutils literal notranslate"><span class="pre">params</span></code>, <code class="docutils literal notranslate"><span class="pre">summary()</span></code>, <code class="docutils literal notranslate"><span class="pre">irf</span></code> and <code class="docutils literal notranslate"><span class="pre">forecast</span></code> all fail with
-<code class="docutils literal notranslate"><span class="pre">DimensionError</span></code>, <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> or <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>. The conditional
+<a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a>, <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> or <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>. The conditional
 model is <code class="docutils literal notranslate"><span class="pre">VECMX</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bad</span> <span class="o">=</span> <span class="n">VECM</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">exog</span><span class="o">=</span><span class="n">x</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print"><span class="nb">print</span></a><span class="p">(</span><span class="n">bad</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -2069,7 +2070,7 @@ squared z-statistic of <span class="math notranslate nohighlight">\(\alpha_{e}\)
 as causality.</p></li>
 <li><p><strong>Do not compare VECMs of different rank by likelihood ratio.</strong> The
 rank statistic is not chi-squared; use <code class="docutils literal notranslate"><span class="pre">rank_test()</span></code>.</p></li>
-<li><p><strong>VARMA simulation ignores the MA block.</strong> <code class="docutils literal notranslate"><span class="pre">VARMAResult.simulate</span></code>
+<li><p><strong>VARMA simulation ignores the MA block.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.moving_average.VARMAResult.simulate.html#cultivars.multivariate.reduced_form.moving_average.VARMAResult.simulate" title="cultivars.multivariate.reduced_form.moving_average.VARMAResult.simulate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">VARMAResult.simulate()</span></code></a>
 is the inherited VAR simulator and draws from the AR part only, so
 simulated paths do not have the fitted autocovariances: below, the
 fitted VARMA implies a lag-one cross-correlation of 0.24, the AR part
@@ -2124,7 +2125,7 @@ last sub-period of the low-frequency period. <code class="docutils literal notra
 are ordered regressor-major (<code class="docutils literal notranslate"><span class="pre">'spend:</span> <span class="pre">const',</span> <span class="pre">'gdp:</span> <span class="pre">const',</span> <span class="pre">...</span></code>),
 unlike <code class="docutils literal notranslate"><span class="pre">params</span></code>.</p></li>
 <li><p><strong>Conditional forecasts need paths.</strong> <code class="docutils literal notranslate"><span class="pre">VECMX</span></code>, <code class="docutils literal notranslate"><span class="pre">MIDASVAR</span></code> (and
-<code class="docutils literal notranslate"><span class="pre">VARX</span></code>) refuse to forecast without the future exogenous or
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARX.html#cultivars.multivariate.reduced_form.vector_autoregression.VARX" title="cultivars.multivariate.reduced_form.vector_autoregression.VARX"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARX</span></code></a>) refuse to forecast without the future exogenous or
 high-frequency path; <code class="docutils literal notranslate"><span class="pre">MIDASVAR</span></code> needs <code class="docutils literal notranslate"><span class="pre">steps</span> <span class="pre">*</span> <span class="pre">period</span></code> rows.</p></li>
 <li><p><strong>FunctionalVAR fitted curves are shorter.</strong> They lose <code class="docutils literal notranslate"><span class="pre">order</span></code>
 rows; the Nelson-Siegel basis has <code class="docutils literal notranslate"><span class="pre">mean_curve</span></code> equal to zero, the FPCA basis the sample
@@ -2251,9 +2252,9 @@ van der Wel (2010).</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2412,7 +2413,7 @@ van der Wel (2010).</p>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-11-29 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

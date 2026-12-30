@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T10:09:48+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Nonlinear and regime-switching univariate models &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/univariate_nonlinear.adc38b25-f873-42fd-b05d-bb1613a1eca1.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/univariate_nonlinear.b8bd0a0e-ca80-4d2f-bed5-3c0f2e497f20.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/univariate_nonlinear';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-29"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1832,7 +1833,7 @@ regime       const   sigma2   ergodic   duration    share
 (1 - P_jj), in periods.
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">transition_table()</span></code> prints <span class="math notranslate nohighlight">\(P\)</span> with rows indexed by the origin
+<p><a class="reference internal" href="../api/generated/cultivars.univariate.regime_switching.MarkovSwitchingARResult.transition_table.html#cultivars.univariate.regime_switching.MarkovSwitchingARResult.transition_table" title="cultivars.univariate.regime_switching.MarkovSwitchingARResult.transition_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transition_table()</span></code></a> prints <span class="math notranslate nohighlight">\(P\)</span> with rows indexed by the origin
 regime.</p>
 </section>
 <section id="specification-and-estimation-choices">
@@ -1913,7 +1914,7 @@ here, whether the variance switches:</p>
 </pre></div>
 </div>
 <p>A test that changes <span class="math notranslate nohighlight">\(K\)</span> (including two regimes against a linear AR)
-is refused with a <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code>: under the smaller model the
+is refused with a <a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>: under the smaller model the
 extra regime’s parameters are unidentified and its transition
 probabilities sit on the boundary (Hansen, 1992). Rank such models by
 <code class="docutils literal notranslate"><span class="pre">compare</span></code> instead, or bootstrap.</p>
@@ -2036,7 +2037,7 @@ reference perceptron.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">TARNN(endog,</span> <span class="pre">*,</span> <span class="pre">order,</span> <span class="pre">engine=None,</span> <span class="pre">threshold_variable=None,</span>
 <span class="pre">delay=1,</span> <span class="pre">threshold=None,</span> <span class="pre">trim=0.15)</span></code>: <code class="docutils literal notranslate"><span class="pre">threshold=None</span></code> uses the
 median of the lagged threshold variable; <code class="docutils literal notranslate"><span class="pre">fit</span></code> raises
-<code class="docutils literal notranslate"><span class="pre">NumericalError</span></code> if a stated threshold leaves either side with less
+<a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a> if a stated threshold leaves either side with less
 than <code class="docutils literal notranslate"><span class="pre">trim</span></code> of the sample. The threshold is never searched: a grid
 would retrain both networks at every candidate.</p></li>
 </ul>
@@ -2094,7 +2095,7 @@ independence; see <a class="reference internal" href="diagnostics.html"><span cl
 <li><p><strong>Comparison.</strong> Every parametric result here and the linear
 <a class="reference internal" href="../api/generated/cultivars.univariate.autoregression.AR.html#cultivars.univariate.autoregression.AR" title="cultivars.univariate.autoregression.AR"><code class="xref py py-class docutils literal notranslate"><span class="pre">AR</span></code></a> share <code class="docutils literal notranslate"><span class="pre">compare</span></code> and
 <code class="docutils literal notranslate"><span class="pre">information_criteria</span></code> through the comparison mixin. <code class="docutils literal notranslate"><span class="pre">compare</span></code>
-raises <code class="docutils literal notranslate"><span class="pre">DimensionError</span></code> unless all fits have the same <code class="docutils literal notranslate"><span class="pre">nobs</span></code>.</p></li>
+raises <a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> unless all fits have the same <code class="docutils literal notranslate"><span class="pre">nobs</span></code>.</p></li>
 <li><p><strong>State space.</strong> <code class="docutils literal notranslate"><span class="pre">nonlinear_state_space</span></code> hands the fitted mean to
 <a class="reference internal" href="../api/generated/cultivars.state_space.nonlinear.html#module-cultivars.state_space.nonlinear" title="cultivars.state_space.nonlinear"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cultivars.state_space.nonlinear</span></code></a>; <code class="docutils literal notranslate"><span class="pre">MarkovSwitchingARResult</span></code>’s
 <code class="docutils literal notranslate"><span class="pre">state_space</span></code> is the same Hamilton-filter engine that
@@ -2114,7 +2115,7 @@ you construct.</p></li>
 <h2><a class="toc-backref" href="#id15" role="doc-backlink">Nuances and gotchas</a><a class="headerlink" href="#nuances-and-gotchas" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>No forecast method.</strong> <code class="docutils literal notranslate"><span class="pre">SETARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">STARResult</span></code> and
-<code class="docutils literal notranslate"><span class="pre">MarkovSwitchingARResult</span></code> have no <code class="docutils literal notranslate"><span class="pre">forecast</span></code>; <code class="docutils literal notranslate"><span class="pre">ARNNResult</span></code> and
+<code class="docutils literal notranslate"><span class="pre">MarkovSwitchingARResult</span></code> have no <code class="docutils literal notranslate"><span class="pre">forecast</span></code>; <a class="reference internal" href="../api/generated/cultivars.univariate.mean_function.ARNNResult.html#cultivars.univariate.mean_function.ARNNResult" title="cultivars.univariate.mean_function.ARNNResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARNNResult</span></code></a> and
 <code class="docutils literal notranslate"><span class="pre">TARNNResult</span></code> have <code class="docutils literal notranslate"><span class="pre">predict</span></code> (one step, given lags you build) but no
 <code class="docutils literal notranslate"><span class="pre">simulate</span></code>. The multi-step conditional mean of a nonlinear model is a
 simulation problem.</p></li>
@@ -2125,8 +2126,8 @@ observations, MS-AR drops <code class="docutils literal notranslate"><span class
 one fewer observation than <code class="docutils literal notranslate"><span class="pre">AR(y,</span> <span class="pre">order=1)</span></code>, and <code class="docutils literal notranslate"><span class="pre">compare</span></code> between
 them raises <code class="docutils literal notranslate"><span class="pre">DimensionError</span></code>. Trim the series yourself to align
 samples.</p></li>
-<li><p><strong>Parameter counts are not uniform.</strong> <code class="docutils literal notranslate"><span class="pre">SETARResult.n_params</span></code> and
-<code class="docutils literal notranslate"><span class="pre">STARResult.n_params</span></code> count the coefficient blocks, the threshold and
+<li><p><strong>Parameter counts are not uniform.</strong> <a class="reference internal" href="../api/generated/cultivars.univariate.threshold.SETARResult.n_params.html#cultivars.univariate.threshold.SETARResult.n_params" title="cultivars.univariate.threshold.SETARResult.n_params"><code class="xref py py-attr docutils literal notranslate"><span class="pre">SETARResult.n_params</span></code></a> and
+<a class="reference internal" href="../api/generated/cultivars.univariate.smooth_transition.STARResult.n_params.html#cultivars.univariate.smooth_transition.STARResult.n_params" title="cultivars.univariate.smooth_transition.STARResult.n_params"><code class="xref py py-attr docutils literal notranslate"><span class="pre">STARResult.n_params</span></code></a> count the coefficient blocks, the threshold and
 (STAR) <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, but <em>not</em> the variance, while
 <a class="reference internal" href="../api/generated/cultivars.univariate.autoregression.AR.html#cultivars.univariate.autoregression.AR" title="cultivars.univariate.autoregression.AR"><code class="xref py py-class docutils literal notranslate"><span class="pre">AR</span></code></a> counts its variance.
 In the BIC table above SETAR(1) has <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">5</span></code> and AR(1) has <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">3</span></code>:
@@ -2164,7 +2165,7 @@ they are not real-time quantities. Use <code class="docutils literal notranslate
 for anything that must be real time.</p></li>
 <li><p><strong>Configuring the reference network.</strong> The default engine class,
 <code class="docutils literal notranslate"><span class="pre">NumpyMLPEngine</span></code>, lives in the private module
-<code class="docutils literal notranslate"><span class="pre">cultivars_engine._internals._engines</span></code>; there is no public import path
+<a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._internals._engines.html#module-cultivars_engine._internals._engines" title="(in cultivars-engine v0.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_engines</span></code></a>; there is no public import path
 for it. To change <code class="docutils literal notranslate"><span class="pre">hidden_units</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">n_restarts</span></code> or the
 training <code class="docutils literal notranslate"><span class="pre">seed</span></code> you either import that private name or write your own
 engine. <code class="docutils literal notranslate"><span class="pre">engine_config</span></code> on the result records the full configuration.</p></li>
@@ -2308,9 +2309,9 @@ comparisons.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2469,7 +2470,7 @@ comparisons.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-11-29 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

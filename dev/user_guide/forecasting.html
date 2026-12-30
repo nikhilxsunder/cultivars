@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T10:09:48+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Forecasting and forecast evaluation &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/forecasting.7a1b8606-88e7-4e88-9fac-4db99da25818.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/forecasting.4d233252-a4a1-4562-a184-d1aa71f83824.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/forecasting';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-29"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1424,30 +1425,30 @@ were read from the source; defaults differ between families.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">VARMAResult</span></code>, <code class="docutils literal notranslate"><span class="pre">VECMResult</span></code>, <code class="docutils literal notranslate"><span class="pre">GVARResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">MFVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARResult.html#cultivars.multivariate.reduced_form.vector_autoregression.VARResult" title="cultivars.multivariate.reduced_form.vector_autoregression.VARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.moving_average.VARMAResult.html#cultivars.multivariate.reduced_form.moving_average.VARMAResult" title="cultivars.multivariate.reduced_form.moving_average.VARMAResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARMAResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.error_correction.VECMResult.html#cultivars.multivariate.reduced_form.error_correction.VECMResult" title="cultivars.multivariate.reduced_form.error_correction.VECMResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VECMResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.closed_global.GVARResult.html#cultivars.multivariate.reduced_form.closed_global.GVARResult" title="cultivars.multivariate.reduced_form.closed_global.GVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVARResult</span></code></a>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MFVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps=1)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k)</span></code> point path</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VARXResult</span></code>, <code class="docutils literal notranslate"><span class="pre">VECMXResult</span></code>, <code class="docutils literal notranslate"><span class="pre">MIDASVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.html#cultivars.multivariate.reduced_form.vector_autoregression.VARXResult" title="cultivars.multivariate.reduced_form.vector_autoregression.VARXResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARXResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.error_correction.VECMXResult.html#cultivars.multivariate.reduced_form.error_correction.VECMXResult" title="cultivars.multivariate.reduced_form.error_correction.VECMXResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VECMXResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult.html#cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult" title="cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MIDASVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps=1,</span> <span class="pre">*,</span> <span class="pre">exog_future=...)</span></code>
 (<code class="docutils literal notranslate"><span class="pre">exog_high_future</span></code> for MIDAS)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k)</span></code>; the future exogenous path is required</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PanelVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.panel.PanelVARResult.html#cultivars.multivariate.reduced_form.panel.PanelVARResult" title="cultivars.multivariate.reduced_form.panel.PanelVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">PanelVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps=1,</span> <span class="pre">*,</span> <span class="pre">unit=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k)</span></code> for one unit</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">STVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.threshold.TVARResult.html#cultivars.multivariate.nonlinear.threshold.TVARResult" title="cultivars.multivariate.nonlinear.threshold.TVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.smooth_transition.STVARResult.html#cultivars.multivariate.nonlinear.smooth_transition.STVARResult" title="cultivars.multivariate.nonlinear.smooth_transition.STVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">STVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps=1,</span> <span class="pre">*,</span> <span class="pre">transition_future=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k)</span></code> point path</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DFMResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.dynamic_factor.DFMResult.html#cultivars.multivariate.large_dim.dynamic_factor.DFMResult" title="cultivars.multivariate.large_dim.dynamic_factor.DFMResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">DFMResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps=8)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">n_series)</span></code> in original units</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">GibbsBVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">StudentBVARResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">BVARSVResult</span></code>, <code class="docutils literal notranslate"><span class="pre">HierarchicalBVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.gibbs.GibbsBVARResult.html#cultivars.multivariate.large_dim.gibbs.GibbsBVARResult" title="cultivars.multivariate.large_dim.gibbs.GibbsBVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsBVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.student.StudentBVARResult.html#cultivars.multivariate.large_dim.student.StudentBVARResult" title="cultivars.multivariate.large_dim.student.StudentBVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentBVARResult</span></code></a>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.volatility.BVARSVResult.html#cultivars.multivariate.large_dim.volatility.BVARSVResult" title="cultivars.multivariate.large_dim.volatility.BVARSVResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARSVResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">HierarchicalBVARResult</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast_paths(steps=8,</span> <span class="pre">*,</span> <span class="pre">seed=None)</span></code>;
 <code class="docutils literal notranslate"><span class="pre">forecast(steps=8,</span> <span class="pre">*,</span> <span class="pre">seed=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(n_kept,</span> <span class="pre">steps,</span> <span class="pre">k)</span></code> draws; <code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k,</span> <span class="pre">3)</span></code> summary</p></td>
@@ -1461,31 +1462,31 @@ were read from the source; defaults differ between families.</p>
 <code class="docutils literal notranslate"><span class="pre">forecast(...)</span></code></p></td>
 <td><p>mixture draws; <code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k,</span> <span class="pre">3)</span></code> summary</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.quantile.QVARResult.html#cultivars.multivariate.nonlinear.quantile.QVARResult" title="cultivars.multivariate.nonlinear.quantile.QVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">QVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(quantile)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(k,)</span></code> one-step quantile forecast</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FunctionalCoefficientVARResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult.html#cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult" title="cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FunctionalCoefficientVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(k,)</span></code> one-step forecast</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FunctionalVARResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.functional.FunctionalVARResult.html#cultivars.multivariate.reduced_form.functional.FunctionalVARResult" title="cultivars.multivariate.reduced_form.functional.FunctionalVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FunctionalVARResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast_curves(steps=1)</span></code></p></td>
 <td><p>forecast curves</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DynamicNelsonSiegelResult</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult.html#cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult" title="cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicNelsonSiegelResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps)</span></code></p></td>
 <td><p>tuple <code class="docutils literal notranslate"><span class="pre">(mean,</span> <span class="pre">std)</span></code>, each <code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">p)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UnobservedComponentsResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.univariate.unobserved_components.UnobservedComponentsResult.html#cultivars.univariate.unobserved_components.UnobservedComponentsResult" title="cultivars.univariate.unobserved_components.UnobservedComponentsResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnobservedComponentsResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps)</span></code></p></td>
 <td><p>tuple <code class="docutils literal notranslate"><span class="pre">(mean,</span> <span class="pre">std)</span></code>, each <code class="docutils literal notranslate"><span class="pre">(steps,)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UCSVPosterior</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.univariate.stochastic_volatility.UCSVPosterior.html#cultivars.univariate.stochastic_volatility.UCSVPosterior" title="cultivars.univariate.stochastic_volatility.UCSVPosterior"><code class="xref py py-class docutils literal notranslate"><span class="pre">UCSVPosterior</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast(steps,</span> <span class="pre">*,</span> <span class="pre">n_paths=2000,</span> <span class="pre">seed=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(n_paths,</span> <span class="pre">steps)</span></code> predictive draws</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SVResult</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.univariate.stochastic_volatility.SVResult.html#cultivars.univariate.stochastic_volatility.SVResult" title="cultivars.univariate.stochastic_volatility.SVResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SVResult</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">forecast_variance(steps)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(steps,)</span></code> expected variance</p></td>
 </tr>
@@ -1493,12 +1494,12 @@ were read from the source; defaults differ between families.</p>
 </table>
 </div>
 <p><strong>No forecast method.</strong> The univariate linear and nonlinear results do not
-forecast: <code class="docutils literal notranslate"><span class="pre">ARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ARMAResult</span></code> (returned by <code class="docutils literal notranslate"><span class="pre">ARMA</span></code>, <code class="docutils literal notranslate"><span class="pre">ARIMA</span></code>,
-<code class="docutils literal notranslate"><span class="pre">SARIMA</span></code>), the GARCH family (<code class="docutils literal notranslate"><span class="pre">GARCHResult</span></code>, <code class="docutils literal notranslate"><span class="pre">FIGARCHResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">ARMAGARCHResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ARMAFIGARCHResult</span></code>), <code class="docutils literal notranslate"><span class="pre">SETARResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">STARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">MarkovSwitchingARResult</span></code> and <code class="docutils literal notranslate"><span class="pre">SVPosterior</span></code> have
-neither <code class="docutils literal notranslate"><span class="pre">forecast</span></code> nor <code class="docutils literal notranslate"><span class="pre">forecast_paths</span></code>. <code class="docutils literal notranslate"><span class="pre">ARNNResult</span></code> and
-<code class="docutils literal notranslate"><span class="pre">TARNNResult</span></code> have <code class="docutils literal notranslate"><span class="pre">predict(features)</span></code>, a one-step map from a design
+forecast: <a class="reference internal" href="../api/generated/cultivars.univariate.autoregression.ARResult.html#cultivars.univariate.autoregression.ARResult" title="cultivars.univariate.autoregression.ARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.univariate.box_jenkins.ARMAResult.html#cultivars.univariate.box_jenkins.ARMAResult" title="cultivars.univariate.box_jenkins.ARMAResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARMAResult</span></code></a> (returned by <a class="reference internal" href="../api/generated/cultivars.univariate.box_jenkins.ARMA.html#cultivars.univariate.box_jenkins.ARMA" title="cultivars.univariate.box_jenkins.ARMA"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARMA</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.univariate.box_jenkins.ARIMA.html#cultivars.univariate.box_jenkins.ARIMA" title="cultivars.univariate.box_jenkins.ARIMA"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARIMA</span></code></a>,
+<a class="reference internal" href="../api/generated/cultivars.univariate.box_jenkins.SARIMA.html#cultivars.univariate.box_jenkins.SARIMA" title="cultivars.univariate.box_jenkins.SARIMA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SARIMA</span></code></a>), the GARCH family (<code class="docutils literal notranslate"><span class="pre">GARCHResult</span></code>, <code class="docutils literal notranslate"><span class="pre">FIGARCHResult</span></code>,
+<a class="reference internal" href="../api/generated/cultivars.univariate.conditional_variance.ARMAGARCHResult.html#cultivars.univariate.conditional_variance.ARMAGARCHResult" title="cultivars.univariate.conditional_variance.ARMAGARCHResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARMAGARCHResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">ARMAFIGARCHResult</span></code>), <code class="docutils literal notranslate"><span class="pre">SETARResult</span></code>,
+<a class="reference internal" href="../api/generated/cultivars.univariate.smooth_transition.STARResult.html#cultivars.univariate.smooth_transition.STARResult" title="cultivars.univariate.smooth_transition.STARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">STARResult</span></code></a>, <code class="docutils literal notranslate"><span class="pre">MarkovSwitchingARResult</span></code> and <code class="docutils literal notranslate"><span class="pre">SVPosterior</span></code> have
+neither <code class="docutils literal notranslate"><span class="pre">forecast</span></code> nor <code class="docutils literal notranslate"><span class="pre">forecast_paths</span></code>. <a class="reference internal" href="../api/generated/cultivars.univariate.mean_function.ARNNResult.html#cultivars.univariate.mean_function.ARNNResult" title="cultivars.univariate.mean_function.ARNNResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ARNNResult</span></code></a> and
+<a class="reference internal" href="../api/generated/cultivars.univariate.mean_function.TARNNResult.html#cultivars.univariate.mean_function.TARNNResult" title="cultivars.univariate.mean_function.TARNNResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">TARNNResult</span></code></a> have <code class="docutils literal notranslate"><span class="pre">predict(features)</span></code>, a one-step map from a design
 matrix you build. The section <a class="reference internal" href="#backtesting-a-model-without-forecast">Backtesting a model without forecast()</a>
 shows how to evaluate these models anyway.</p>
 </section>
@@ -2002,7 +2003,7 @@ density forecaster. <code class="docutils literal notranslate"><span class="pre"
 Bayesian VARs, <code class="docutils literal notranslate"><span class="pre">ConditionalForecastResult</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ModelCombinationSelection</span></code> satisfy it, and so does any object of your
 own with that method.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">BacktestResult.losses</span></code> feeds
+<li><p><a class="reference internal" href="../api/generated/cultivars.forecast.backtest.BacktestResult.losses.html#cultivars.forecast.backtest.BacktestResult.losses" title="cultivars.forecast.backtest.BacktestResult.losses"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BacktestResult.losses()</span></code></a> feeds
 <a class="reference internal" href="../api/generated/cultivars.forecast.comparison.ForecastComparison.html#cultivars.forecast.comparison.ForecastComparison" title="cultivars.forecast.comparison.ForecastComparison"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForecastComparison</span></code></a>,
 <a class="reference internal" href="../api/generated/cultivars.forecast.comparison.giacomini_white.html#cultivars.forecast.comparison.giacomini_white" title="cultivars.forecast.comparison.giacomini_white"><code class="xref py py-func docutils literal notranslate"><span class="pre">giacomini_white()</span></code></a> and, stacked as
 columns, <a class="reference internal" href="../api/generated/cultivars.forecast.confidence_set.model_confidence_set.html#cultivars.forecast.confidence_set.model_confidence_set" title="cultivars.forecast.confidence_set.model_confidence_set"><code class="xref py py-func docutils literal notranslate"><span class="pre">model_confidence_set()</span></code></a>.
@@ -2025,10 +2026,10 @@ columns, <a class="reference internal" href="../api/generated/cultivars.forecast
 pass <code class="docutils literal notranslate"><span class="pre">steps</span></code>.</p></li>
 <li><p><strong>The univariate families do not forecast.</strong> AR, ARMA/ARIMA/SARIMA,
 GARCH-type, SETAR, STAR and Markov-switching results have no
-<code class="docutils literal notranslate"><span class="pre">forecast</span></code>. A <code class="docutils literal notranslate"><span class="pre">Backtest</span></code> on them raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code>
+<code class="docutils literal notranslate"><span class="pre">forecast</span></code>. A <code class="docutils literal notranslate"><span class="pre">Backtest</span></code> on them raises <a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>
 (“offers neither forecast_paths() nor forecast(); pass predict=”).
 Write a hook as shown above. There is no conditional-variance forecast on
-GARCH results; <code class="docutils literal notranslate"><span class="pre">SVResult.forecast_variance</span></code> is the only variance
+GARCH results; <a class="reference internal" href="../api/generated/cultivars.univariate.stochastic_volatility.SVResult.forecast_variance.html#cultivars.univariate.stochastic_volatility.SVResult.forecast_variance" title="cultivars.univariate.stochastic_volatility.SVResult.forecast_variance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SVResult.forecast_variance()</span></code></a> is the only variance
 forecast among univariate results.</p></li>
 <li><p><strong>Tuple-returning forecasts are misread by Backtest.</strong>
 <code class="docutils literal notranslate"><span class="pre">UnobservedComponentsResult.forecast</span></code> and
@@ -2064,19 +2065,19 @@ scores the mean as every quantile.</p></li>
 <li><p><strong>Minimum window lengths.</strong> <code class="docutils literal notranslate"><span class="pre">ForecastComparison</span></code> and the forecast tests
 need at least 8 origins; <code class="docutils literal notranslate"><span class="pre">Calibration</span></code> needs 10;
 <code class="docutils literal notranslate"><span class="pre">model_confidence_set</span></code> needs <code class="docutils literal notranslate"><span class="pre">n_bootstrap</span> <span class="pre">&gt;=</span> <span class="pre">100</span></code>.</p></li>
-<li><p><strong>Density backtests need a seed.</strong> <code class="docutils literal notranslate"><span class="pre">run()</span></code> without <code class="docutils literal notranslate"><span class="pre">seed</span></code> gives
+<li><p><strong>Density backtests need a seed.</strong> <a class="reference internal" href="../api/generated/cultivars.forecast.backtest.Backtest.run.html#cultivars.forecast.backtest.Backtest.run" title="cultivars.forecast.backtest.Backtest.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a> without <code class="docutils literal notranslate"><span class="pre">seed</span></code> gives
 different paths on every run, even when the fitting function seeds the
 posterior sampler, because the predictive shocks are drawn separately.</p></li>
 <li><p><strong>Every origin must produce the same kind of forecast.</strong> A density
 backtest whose hook returns a different number of draws at different
-origins raises <code class="docutils literal notranslate"><span class="pre">DimensionError</span></code> rather than padding.</p></li>
+origins raises <a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a> rather than padding.</p></li>
 <li><p><strong>Shape detection by size.</strong> The harness recognizes a <code class="docutils literal notranslate"><span class="pre">(steps,</span> <span class="pre">k,</span> <span class="pre">3)</span></code>
 summary by shape. With <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">horizons</span> <span class="pre">=</span> <span class="pre">3</span></code> and exactly 3
 predictive draws, a density forecast is misread as a summary and
 recorded as a point forecast. Use more than 3 draws.</p></li>
 <li><p><strong>Multi-step calibration and Mincer-Zarnowitz over-reject.</strong> Overlapping
 multi-step errors are serially correlated; the summaries of
-<code class="docutils literal notranslate"><span class="pre">Calibration</span></code> and <code class="docutils literal notranslate"><span class="pre">MincerZarnowitzTest</span></code> say so. Read the formal
+<code class="docutils literal notranslate"><span class="pre">Calibration</span></code> and <a class="reference internal" href="../api/generated/cultivars.forecast.comparison.MincerZarnowitzTest.html#cultivars.forecast.comparison.MincerZarnowitzTest" title="cultivars.forecast.comparison.MincerZarnowitzTest"><code class="xref py py-class docutils literal notranslate"><span class="pre">MincerZarnowitzTest</span></code></a> say so. Read the formal
 verdicts at horizon one.</p></li>
 </ul>
 </section>
@@ -2200,9 +2201,9 @@ that need a <code class="docutils literal notranslate"><span class="pre">predict
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2361,7 +2362,7 @@ that need a <code class="docutils literal notranslate"><span class="pre">predict
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-11-29 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

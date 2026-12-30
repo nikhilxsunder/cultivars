@@ -67,17 +67,17 @@ the object.
    * - **Result**
      - Returned by ``fit()``; a frozen dataclass named ``...Result``
        (``...Posterior`` for some samplers)
-     - ``ARMAResult``, ``VARResult``, ``BVARResult``, ``SVPosterior``
+     - :class:`~cultivars.univariate.box_jenkins.ARMAResult`, :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult`, :class:`~cultivars.multivariate.large_dim.bayesian.BVARResult`, :class:`~cultivars.univariate.stochastic_volatility.SVPosterior`
    * - **Consumer**
      - Constructed with a *result* and options; has one action verb
      - :class:`~cultivars.multivariate.structural.zero_restrictions.RecursiveSVAR`,
        :class:`~cultivars.spectral.density.SpectralDensity`,
        :class:`~cultivars.forecast.backtest.Backtest`
    * - **Test or record**
-     - Returned by a function such as ``adf()`` or a result method such
+     - Returned by a function such as :func:`~cultivars.diagnostics.unit_roots.adf` or a result method such
        as ``granger_causality()``; has ``statistic``, ``pvalue``,
        ``reject()``, ``summary()``
-     - ``UnitRootTest``, ``WaldTest``, ``LinearityTest``
+     - :class:`~cultivars.diagnostics.unit_roots.UnitRootTest`, :class:`~cultivars.diagnostics.hypothesis.WaldTest`, :class:`~cultivars.diagnostics.nonlinearity.LinearityTest`
    * - **Option object**
      - Passed *into* a specification to configure it; has no verb of its
        own
@@ -112,13 +112,13 @@ it is computed (number of draws, random seed) go to the verb.
        tables, spectral estimators, calibration, forecast comparison,
        density scores, Beveridge-Nelson
      - a result record for that view
-   * - ``run()``
+   * - :meth:`~cultivars.forecast.backtest.Backtest.run`
      - :class:`~cultivars.forecast.backtest.Backtest`
-     - a ``BacktestResult`` of aligned forecasts and outcomes
+     - a :class:`~cultivars.forecast.backtest.BacktestResult` of aligned forecasts and outcomes
    * - ``filter()`` / ``smooth()``
      - state-space engines, trend and band-pass filters
      - filtered or smoothed states, or the filtered series
-   * - ``solve()``, ``transform()``
+   * - ``solve()``, :meth:`~cultivars.spectral.wavelets.MODWT.transform`
      - :class:`~cultivars.multivariate.reduced_form.closed_global.GVAR`,
        the DSGE perturbation model; :class:`~cultivars.spectral.wavelets.MODWT`
      - the solved system; the wavelet transform
@@ -126,7 +126,7 @@ it is computed (number of draws, random seed) go to the verb.
 Two families of plain functions sit outside this pattern. Hypothesis
 tests (``adf``, ``kpss``, ``terasvirta``, ``bds`` and the rest) take
 data and return a test record. Scoring and chain diagnostics
-(``pinball_loss``, ``rhat``, ``ess_bulk``) take arrays and return
+(:func:`~cultivars.forecast.scoring.pinball_loss`, ``rhat``, ``ess_bulk``) take arrays and return
 numbers.
 
 One result, many consumers
@@ -202,7 +202,7 @@ The contracts
 
 These are the attribute sets the consumers check. They are structural
 (duck-typed) protocols. Any object with the attributes qualifies,
-including a class you write yourself. Only ``Identification`` is
+including a class you write yourself. Only :class:`~cultivars.typing.Identification` is
 importable from the public :mod:`cultivars.typing`; the others live in
 the private engine today.
 

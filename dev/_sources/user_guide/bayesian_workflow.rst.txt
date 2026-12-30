@@ -28,7 +28,7 @@ The family at a glance
      - Module
      - What it does
      - Use when
-   * - Prior classes (``NormalInverseWishartPrior``, ``HorseshoePrior``, ...)
+   * - Prior classes (``NormalInverseWishartPrior``, :class:`~cultivars.bayes.priors.HorseshoePrior`, ...)
      - :mod:`~cultivars.bayes.priors`
      - State a prior as a record, composable with ``+``
      - Fitting any Bayesian VAR
@@ -68,7 +68,7 @@ Which results qualify
 ---------------------
 
 Every tool reads its input by duck typing against a protocol in
-``cultivars_engine._core._protocols``. A result of your own that exposes
+:mod:`~cultivars_engine._core._protocols`. A result of your own that exposes
 the same members is accepted.
 
 .. list-table::
@@ -80,15 +80,15 @@ the same members is accepted.
      - Satisfied by
    * - ``result.convergence()``
      - a method on the result (``_ConvergenceMixin``)
-     - ``BVARResult``, ``GibbsBVARResult``, ``StudentBVARResult``,
-       ``BVARSVResult``, ``HierarchicalBVARResult``, ``FactorSVResult``,
-       ``TVPVARResult``, ``TVPVARSVResult``, ``TVPSVARResult``,
-       ``StochasticVolatilitySVARResult``, ``SVPosterior``,
-       ``UCSVPosterior``, ``PerturbationDSGEPosterior``
+     - :class:`~cultivars.multivariate.large_dim.bayesian.BVARResult`, :class:`~cultivars.multivariate.large_dim.gibbs.GibbsBVARResult`, :class:`~cultivars.multivariate.large_dim.student.StudentBVARResult`,
+       :class:`~cultivars.multivariate.large_dim.volatility.BVARSVResult`, ``HierarchicalBVARResult``, ``FactorSVResult``,
+       :class:`~cultivars.multivariate.nonlinear.time_varying.TVPVARResult`, ``TVPVARSVResult``, ``TVPSVARResult``,
+       :class:`~cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult`, ``SVPosterior``,
+       :class:`~cultivars.univariate.stochastic_volatility.UCSVPosterior`, ``PerturbationDSGEPosterior``
    * - :func:`~cultivars.bayes.checks.prior_predictive_check`
      - ``ReplicatingModel``: ``observed`` and ``prior_replications()`` on
        the unfitted model
-     - ``BVAR``, ``StudentBVAR``, ``HierarchicalBVAR``, ``SV``, and
+     - :class:`~cultivars.multivariate.large_dim.bayesian.BVAR`, :class:`~cultivars.multivariate.large_dim.student.StudentBVAR`, :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR`, :class:`~cultivars.univariate.stochastic_volatility.SV`, and
        ``GibbsBVAR`` under a static prior without dummy observations
    * - :func:`~cultivars.bayes.checks.posterior_predictive_check`
      - ``ReplicatingResult``: ``observed`` and ``posterior_replications()``
@@ -103,7 +103,7 @@ the same members is accepted.
        :func:`~cultivars.bayes.combination.stacking`
      - ``PredictiveResult``: ``forecast_paths(steps, *, seed)``
      - the five Bayesian VAR results,
-       ``ConditionalForecastResult``, ``ModelCombinationSelection``
+       :class:`~cultivars.forecast.conditional.ConditionalForecastResult`, ``ModelCombinationSelection``
 
 The running example is a bivariate VAR(1):
 
@@ -322,7 +322,7 @@ posterior draws and asks whether the fitted model reproduces the data's
 features (Rubin 1984; Gelman, Meng and Stern 1996). The p-values are not a
 test: under a correct model they concentrate near 0.5 rather than being
 uniform (Meng 1994). ``extreme(level=0.05)`` names the cells in either
-tail, ``adequate()`` is true when there are none. ``pvalues`` is
+tail, :meth:`~cultivars.bayes.checks.PredictiveCheckTest.adequate` is true when there are none. ``pvalues`` is
 ``(m, k)``, rows following ``statistics``.
 
 .. testcode::
@@ -590,7 +590,7 @@ Nuances and gotchas
   ``StudentBVARResult``, ``BVARSVResult``, ``SVPosterior``,
   ``UCSVPosterior``, the TVP models and ``GibbsBVARResult`` under an
   adaptive prior or with dummy observations raise
-  ``SpecificationError``. Compare them by held-out score (``stacking`` or a
+  :class:`~cultivars.exceptions.SpecificationError`. Compare them by held-out score (``stacking`` or a
   backtest). The Gibbs refusal for adaptive priors names the reason:
   Chib's estimator would need reduced runs.
 - **The hierarchical BVAR's evidence is at the mode.**
@@ -607,7 +607,7 @@ Nuances and gotchas
 - **No prior predictive check under adaptive priors or for BVARSV.**
   ``prior_predictive_check`` on a ``GibbsBVAR`` with a horseshoe-type
   prior raises, because the marginal prior of the latent scales has no
-  closed form; ``BVARSV`` has no ``prior_replications``.
+  closed form; :class:`~cultivars.multivariate.large_dim.volatility.BVARSV` has no ``prior_replications``.
 - **Prior replications start at the observed presample.** For data in
   levels, the ``mean`` statistic reads the drift the prior admits over the
   sample, not a prior on the level.

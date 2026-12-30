@@ -49,19 +49,19 @@ engines only whole missing rows, the Hamilton filter none. See
 Results and what they offer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Univariate results do not forecast.** ``AR``, ``ARMA``/``ARIMA``/
-``SARIMA``, the GARCH family, ``ARFIMA``, ``SETAR``, ``STAR`` and the
+**Univariate results do not forecast.** :class:`~cultivars.univariate.autoregression.AR`, :class:`~cultivars.univariate.box_jenkins.ARMA`/:class:`~cultivars.univariate.box_jenkins.ARIMA`/
+:class:`~cultivars.univariate.box_jenkins.SARIMA`, the GARCH family, ``ARFIMA``, ``SETAR``, ``STAR`` and the
 Markov-switching AR return results with ``simulate`` but no
 ``forecast``. Unobserved components forecast, returning
-``(mean, std)``. ``SV`` has ``forecast_variance``. To evaluate a
+``(mean, std)``. :class:`~cultivars.univariate.stochastic_volatility.SV` has ``forecast_variance``. To evaluate a
 univariate model out of sample, backtest it through the ``predict=``
 hook; see :doc:`forecasting`. :doc:`volatility` shows how to compute
 GARCH variance forecasts from the fitted recursion.
 
-**Bayesian VARs are not closed systems.** ``BVAR``, ``GibbsBVAR``,
-``StudentBVAR`` and ``BVARSV`` results have no ``ma_representation``.
-The identification schemes, ``SpectralDensity``, ``SpectralCausality``
-and ``Spillover`` therefore refuse them. For a shrunk estimate that can
+**Bayesian VARs are not closed systems.** :class:`~cultivars.multivariate.large_dim.bayesian.BVAR`, ``GibbsBVAR``,
+:class:`~cultivars.multivariate.large_dim.student.StudentBVAR` and ``BVARSV`` results have no ``ma_representation``.
+The identification schemes, ``SpectralDensity``, :class:`~cultivars.spectral.causality.SpectralCausality`
+and :class:`~cultivars.multivariate.large_dim.spillover.Spillover` therefore refuse them. For a shrunk estimate that can
 still be identified, pass a prior to
 :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VAR`
 (``VAR(y, order=4, prior=MinnesotaPrior())``). See :doc:`bayesian_vars`
@@ -72,10 +72,10 @@ and :doc:`architecture`.
 ``var.identify(scheme)`` exists on reduced-form results but does not
 work with the shipped schemes; see :ref:`known-issues`.
 
-**Several result families are deliberately narrow.** ``SparseVAR`` and
-``GraphicalVAR`` results have no ``forecast`` or ``irf``. The
-time-varying VARs have no ``forecast`` and, except ``TVPSVAR``, no
-``irf``. ``MarkovSwitchingVAR`` has no ``forecast``, ``simulate`` or
+**Several result families are deliberately narrow.** :class:`~cultivars.multivariate.large_dim.sparse.SparseVAR` and
+:class:`~cultivars.multivariate.large_dim.graphical.GraphicalVAR` results have no ``forecast`` or ``irf``. The
+time-varying VARs have no ``forecast`` and, except :class:`~cultivars.multivariate.nonlinear.time_varying.TVPSVAR`, no
+``irf``. :class:`~cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingVAR` has no ``forecast``, ``simulate`` or
 ``irf``. :doc:`architecture` has the full capability matrix.
 
 **Summaries can be uneven.** Box-Jenkins summaries state that standard
@@ -95,18 +95,18 @@ from a nonlinear or Bayesian model, and it refuses orders a wide system
 cannot fit by least squares. See :doc:`var` and :doc:`bayesian_vars`.
 
 **``n_draws`` means different things.** It is the number of draws kept
-for ``BVAR`` and ``HierarchicalBVAR``. For ``GibbsBVAR``,
-``StudentBVAR``, ``BVARSV`` and ``FactorSV`` it is total iterations,
+for ``BVAR`` and :class:`~cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR`. For ``GibbsBVAR``,
+``StudentBVAR``, ``BVARSV`` and :class:`~cultivars.multivariate.large_dim.factor_volatility.FactorSV` it is total iterations,
 which must exceed ``n_burn`` (500 for ``GibbsBVAR``, 1000 for the
 others). Default thinning is 1 for ``GibbsBVAR`` and ``FactorSV`` and 2
 for ``StudentBVAR`` and ``BVARSV``. Read ``n_kept`` on the result. See :doc:`conventions`.
 
 **Default seeds differ.** Sign-restriction samplers default to
-``seed=0``. Posterior samplers and ``StochasticVolatilitySVAR`` default
+``seed=0``. Posterior samplers and :class:`~cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVAR` default
 to ``None`` and are not reproducible unless you pass a seed.
 
-**Forecast horizons default differently.** ``VARResult.forecast()``
-defaults to one step; ``BVARResult.forecast()`` and ``forecast_paths()``
+**Forecast horizons default differently.** :meth:`.VARResult.forecast`
+defaults to one step; :meth:`.BVARResult.forecast` and ``forecast_paths()``
 to eight. Pass ``steps`` explicitly.
 
 **``BVAR`` is conjugate.** It refuses priors that break conjugacy, such
@@ -143,14 +143,14 @@ holds fewer draws and no warning is raised. Check ``n_accepted`` and
 accepted the sampler raises
 :class:`~cultivars.exceptions.SpecificationError`. The remedies are to
 shorten the horizons, loosen a sign or raise ``max_attempts``.
-``SetIdentifiedSVAR`` signals an empty set with
+:class:`~cultivars.multivariate.structural.set_identification.SetIdentifiedSVAR` signals an empty set with
 :class:`~cultivars.exceptions.NumericalError` instead.
 
 **Narrative events are indexed on the effective sample.** Subtract the
 VAR order from the raw position of the event date. See
 :doc:`structural_identification`.
 
-**A VECM reports itself stable.** ``VECMResult.is_stable`` is ``True``
+**A VECM reports itself stable.** :attr:`.VECMResult.is_stable` is ``True``
 although the system has unit roots by construction, so long-run and
 mixed schemes accept it at construction and refuse only at
 ``identify()``.
@@ -165,7 +165,7 @@ forecast for every ``tau``. Use a density forecaster
 
 **Pass one series to comparison tests.**
 :class:`~cultivars.forecast.comparison.ForecastComparison` flattens its
-inputs. Passing ``losses()`` for all series at once, with shape
+inputs. Passing :meth:`~cultivars.forecast.backtest.BacktestResult.losses` for all series at once, with shape
 ``(T, k)``, tests ``T * k`` interleaved values. Select one series with
 ``losses(..., name=...)``.
 
@@ -178,7 +178,7 @@ means the cause leads. In the wavelet results, a positive phase and
 ``lead`` mean the first series leads.
 
 **Band arguments are named differently.** The band-pass filters take
-``low``/``high``, ``SpectralCausalityResult.band`` takes
+``low``/``high``, :meth:`.SpectralCausalityResult.band` takes
 ``low_period``/``high_period``, and the wavelet results take
 ``scale_band=(low, high)``. All are in periods.
 See :doc:`spectral`.
@@ -209,11 +209,11 @@ These are defects, not design. Each has a workaround.
      - endpoint weights are wrong; the cycle leaks trend throughout the
        sample
      - use :class:`~cultivars.spectral.band_pass.BaxterKingFilter`
-   * - ``SpectralDensity`` and ``SpectralCausality`` on a ``VARMAResult``
+   * - ``SpectralDensity`` and ``SpectralCausality`` on a :class:`~cultivars.multivariate.reduced_form.moving_average.VARMAResult`
      - the moving-average block is ignored
      - fit a long VAR instead, or compute the spectrum from the VARMA
        polynomials yourself
-   * - ``HeteroskedasticSVAR`` results
+   * - :class:`~cultivars.multivariate.structural.heteroskedasticity.HeteroskedasticSVAR` results
      - ``fevd``, ``structural_shocks`` and ``historical_decomposition``
        are mis-scaled (FEVD rows do not sum to one)
      - use ``irf`` only, normalized to a unit impact
@@ -257,10 +257,10 @@ These are defects, not design. Each has a workaround.
        stop at a local optimum
      - check ``invertibility`` and ``stability`` for near-cancelling
        roots; refit a smaller order
-   * - ``Backtest`` on unobserved components or dynamic Nelson-Siegel
+   * - :class:`~cultivars.forecast.backtest.Backtest` on unobserved components or dynamic Nelson-Siegel
      - their ``(mean, std)`` forecast is recorded as a two-draw density
      - pass ``predict=lambda res, h, seed: res.forecast(h)[0]``
-   * - ``NarrativeSignRestrictedSVAR``
+   * - :class:`~cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR`
      - missing from ``__all__``, so absent from the API reference
      - import it from
        :mod:`~cultivars.multivariate.structural.sign_restrictions`

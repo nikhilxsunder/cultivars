@@ -183,7 +183,7 @@ reproduce.
    * - ``exog``, ``exog_names``, ``contemporaneous``
      - ``None``, ``x1 ...``, ``True``
      - accepted by the ``VECM`` constructor, but the resulting
-       ``VECMResult`` is broken (see Nuances); use ``VECMX`` for a
+       :class:`~cultivars.multivariate.reduced_form.error_correction.VECMResult` is broken (see Nuances); use ``VECMX`` for a
        conditional system
 
 What the result offers. Two coordinate systems are kept apart. Inference
@@ -209,7 +209,7 @@ weakly exogenous integrated :math:`x`, with :math:`\beta` spanning
 ``forecast(steps, *, exog_future)``, and refuses the closed-system
 members (``irf``, ``fevd``, ``ma_representation``,
 ``historical_decomposition``, ``companion``, ``stability_check``) with
-``SpecificationError``. Its ``to_varx()`` returns the
+:class:`~cultivars.exceptions.SpecificationError`. Its ``to_varx()`` returns the
 :class:`~cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels`
 record a GVAR links. ``rank_test`` on a ``VECMX`` simulates the
 conditional null of Pesaran, Shin and Smith (2000).
@@ -284,7 +284,7 @@ ran). No optimizer is involved. ``order`` is the pair ``(p, q)`` with
 The result is a full VAR-style record: ``coefficients`` (:math:`A_i`,
 ``(p, k, k)``), ``ma_coefficients`` (:math:`M_j`, ``(q, k, k)``,
 ``ma_coefficients[j-1][r, c]`` the effect of :math:`u_{c, t-j}` on
-equation ``r``), ``invertibility_check()`` and ``is_invertible``, plus
+equation ``r``), :meth:`~cultivars.multivariate.reduced_form.moving_average.VARMAResult.invertibility_check` and ``is_invertible``, plus
 the whole inference and propagation surface. ``ma_representation`` is
 overridden to :math:`\Psi_h = M_h + \sum_i A_i\Psi_{h-i}`, so ``irf``,
 ``fevd`` and the decompositions are correct for the VARMA, and
@@ -417,7 +417,7 @@ from its weight row, in the unit's own variable order.
    True
    (5, 3, 3) (2, 3)
 
-``GVARResult`` carries the propagation surface (``irf``,
+:class:`~cultivars.multivariate.reduced_form.closed_global.GVARResult` carries the propagation surface (``irf``,
 ``generalized_irf``, ``fevd``, ``generalized_fevd``, ``forecast``,
 ``simulate``, ``historical_decomposition``, ``ma_representation``,
 ``stability_check``) plus ``linkage_condition`` (condition number of
@@ -446,7 +446,7 @@ with an aggregated variable converges to a wrong limit. You supply
 ``coefficients``, ``sigma_u`` (and optionally ``intercept`` and
 ``weights``), or take them from a VAR fitted on a high-frequency sample
 with ``MFVAR.from_result(result, kinds=..., period=...)``; then
-``smooth(endog)`` returns an ``MFVARResult``, ``filter(endog)`` the raw
+``smooth(endog)`` returns an :class:`~cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult`, ``filter(endog)`` the raw
 Kalman filter output and ``nowcast(endog)`` the last smoothed period.
 
 .. testcode::
@@ -482,7 +482,7 @@ Kalman filter output and ``nowcast(endog)`` the last smoothed period.
 
 ``MFVARResult`` holds the smoothed path ``endog``, ``latent_cov``,
 ``latent_stderr``, ``observed``, ``observed_fraction``,
-``implied_low_frequency()``, ``nowcast(index=-1)``, ``loglikelihood``
+:meth:`~cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.implied_low_frequency`, ``nowcast(index=-1)``, ``loglikelihood``
 and the full propagation surface of the supplied system. ``from_result``
 does not carry the deterministic block over (``trend`` is ``"n"``
 above); pass ``intercept=`` to the constructor when levels matter.
@@ -519,7 +519,7 @@ sub-period first** (the true weights above were 0.5, 0.3, 0.2 from the
 quarter's last month back) and summing to one, so
 ``midas_coefficients`` (``(k, m)``) is the total effect of the
 regressor. ``theta`` holds the polynomial parameters; ``bse`` conditions
-on them, and ``joint_stderr()`` gives full-information standard errors
+on them, and :meth:`~cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult.joint_stderr` gives full-information standard errors
 including ``theta``. The rest of the VAR surface (``irf``, ``fevd``,
 Granger tests, diagnostics, ``lag_order_selection``) is inherited.
 ``forecast`` requires ``exog_high_future`` with ``steps * period``
@@ -570,15 +570,15 @@ grid, ``"bspline"`` uses ``df`` B-spline functions.
    (119, 8) (3, 8) (5, 8, 3)
    2 [0.94  0.049] ('pc1', 'pc2')
 
-``FunctionalVARResult`` carries ``basis_matrix`` (``(n_points, r)``),
+:class:`~cultivars.multivariate.reduced_form.functional.FunctionalVARResult` carries ``basis_matrix`` (``(n_points, r)``),
 ``mean_curve`` (zero for Nelson-Siegel, which is not centred),
 ``scores``, ``explained_variance`` (FPCA only), ``decay``
 (Nelson-Siegel only), ``reconstruction_rmse`` (the floor no curve-level
-number can beat), ``projected_curves()``, ``fitted_curves()`` (one row
+number can beat), :meth:`~cultivars.multivariate.reduced_form.functional.FunctionalVARResult.projected_curves`, ``fitted_curves()`` (one row
 shorter per lag), ``forecast_curves(steps)`` (``(steps, n_points)``) and
 ``irf_curves(horizon, orthogonalized=True)`` (``(H+1, n_points, r)``,
 ``[h, :, j]`` the curve's response to factor shock ``j``). The factor
-VAR itself is the ordinary ``VARResult`` in ``.factors``, with every
+VAR itself is the ordinary :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARResult` in ``.factors``, with every
 test and decomposition of :doc:`var`.
 
 Yield curves: ``DynamicNelsonSiegel`` and ``TimeVaryingNelsonSiegel``
@@ -624,7 +624,7 @@ needs at least 4 maturities and 30 dates. ``decay=None`` estimates
    (6, 4) (6, 4) True
    (2,)
 
-``DynamicNelsonSiegelResult`` holds ``mu``, ``ar`` (diagonal
+:class:`~cultivars.multivariate.reduced_form.term_structure.DynamicNelsonSiegelResult` holds ``mu``, ``ar`` (diagonal
 persistence), ``state_innovation_cov``, ``measurement_var``, smoothed
 ``factors`` and ``factor_cov``, the ``level``/``slope``/``curvature``
 paths, ``loadings``, ``fitted_curves()``, ``curve(date_index,
@@ -664,7 +664,7 @@ How the pieces connect
 Structural identification schemes in
 :mod:`cultivars.multivariate.structural` read a fitted reduced form
 through the ``ClosedSystemResult`` protocol
-(``cultivars_engine._core._protocols``): ``names``, ``nobs``,
+(:mod:`~cultivars_engine._core._protocols`): ``names``, ``nobs``,
 ``sigma_u``, ``resid``, ``coefficients``, ``k_endog`` and
 ``ma_representation(horizon)``. The scheme takes the result in its
 constructor, e.g. ``RecursiveSVAR(result).identify()``.
@@ -681,16 +681,16 @@ constructor, e.g. ``RecursiveSVAR(result).identify()``.
      - yes
      - points
      - propagation on the implied levels VAR (unit roots allowed)
-   * - ``VECMXResult``
+   * - :class:`~cultivars.multivariate.reduced_form.error_correction.VECMXResult`
      - **no**
      - points, needs ``exog_future``
      - refuses ``irf``/``fevd``/``ma_representation``; passes the
        protocol check anyway (see Nuances)
-   * - ``VARMAResult``
+   * - :class:`~cultivars.multivariate.reduced_form.moving_average.VARMAResult`
      - yes
      - points
      - schemes read the VARMA :math:`\Psi_h`
-   * - ``PanelVARResult``
+   * - :class:`~cultivars.multivariate.reduced_form.panel.PanelVARResult`
      - yes
      - points, needs ``unit``
      - pooled dynamics
@@ -702,7 +702,7 @@ constructor, e.g. ``RecursiveSVAR(result).identify()``.
      - yes
      - points
      - parameters supplied, not estimated
-   * - ``MIDASVARResult``
+   * - :class:`~cultivars.multivariate.reduced_form.mixed_frequency.MIDASVARResult`
      - yes
      - points, needs ``exog_high_future``
      - responses of the low-frequency block
@@ -714,7 +714,7 @@ constructor, e.g. ``RecursiveSVAR(result).identify()``.
      - no
      - mean and std
      - state-space model; see :doc:`state_space`
-   * - ``TimeVaryingNelsonSiegelResult``
+   * - :class:`~cultivars.multivariate.reduced_form.term_structure.TimeVaryingNelsonSiegelResult`
      - no
      - none
      -
@@ -738,9 +738,9 @@ constructor, e.g. ``RecursiveSVAR(result).identify()``.
 
 Other connections: the unit-root and cointegration tests to run before
 choosing levels, differences or a VECM are in :doc:`diagnostics`;
-``VARXResult.to_varx()`` and ``VECMXResult.to_varx()`` produce the
+:meth:`.VARXResult.to_varx` and ``VECMXResult.to_varx()`` produce the
 :class:`~cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels`
-records ``GVAR`` links; ``MFVAR.from_result`` reads any fitted result
+records ``GVAR`` links; :meth:`.MFVAR.from_result` reads any fitted result
 with ``coefficients``, ``sigma_u`` and ``names``; the Nelson-Siegel
 models expose their fitted state space for the tools in
 :doc:`state_space`.
@@ -769,7 +769,7 @@ Nuances and gotchas
 * **Do not pass exog to VECM.** ``VECM(..., exog=x)`` fits, but the
   returned ``VECMResult`` has an empty ``coefficients`` stack and
   ``params``, ``summary()``, ``irf`` and ``forecast`` all fail with
-  ``DimensionError``, ``ValueError`` or ``IndexError``. The conditional
+  :class:`~cultivars.exceptions.DimensionError`, ``ValueError`` or ``IndexError``. The conditional
   model is ``VECMX``.
 
   .. testcode::
@@ -801,7 +801,7 @@ Nuances and gotchas
   as causality.
 * **Do not compare VECMs of different rank by likelihood ratio.** The
   rank statistic is not chi-squared; use ``rank_test()``.
-* **VARMA simulation ignores the MA block.** ``VARMAResult.simulate``
+* **VARMA simulation ignores the MA block.** :meth:`.VARMAResult.simulate`
   is the inherited VAR simulator and draws from the AR part only, so
   simulated paths do not have the fitted autocovariances: below, the
   fitted VARMA implies a lag-one cross-correlation of 0.24, the AR part
@@ -860,7 +860,7 @@ Nuances and gotchas
   are ordered regressor-major (``'spend: const', 'gdp: const', ...``),
   unlike ``params``.
 * **Conditional forecasts need paths.** ``VECMX``, ``MIDASVAR`` (and
-  ``VARX``) refuse to forecast without the future exogenous or
+  :class:`~cultivars.multivariate.reduced_form.vector_autoregression.VARX`) refuse to forecast without the future exogenous or
   high-frequency path; ``MIDASVAR`` needs ``steps * period`` rows.
 * **FunctionalVAR fitted curves are shorter.** They lose ``order``
   rows; the Nelson-Siegel basis has ``mean_curve`` equal to zero, the FPCA basis the sample

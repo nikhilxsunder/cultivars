@@ -53,7 +53,7 @@ The family at a glance
        covariance
    * - :class:`~cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels`
      - same
-     - record returned by ``VARXResult.to_varx()``: a unit's equations in
+     - record returned by :meth:`.VARXResult.to_varx`: a unit's equations in
        levels
      - feeding a VARX unit to
        :class:`~cultivars.multivariate.reduced_form.closed_global.GVAR`
@@ -190,7 +190,7 @@ The record carries the four whole curves (``aic``, ``bic``, ``hqic``,
 ``fpe``, indexed by order from zero), ``orders``, ``best(criterion)``,
 ``selected``, ``consensus`` (``None`` when the criteria disagree) and
 ``to_table()``. ``max_lags=None`` uses the largest order the sample
-supports; a larger request raises ``SpecificationError``.
+supports; a larger request raises :class:`~cultivars.exceptions.SpecificationError`.
 
 Estimation and coefficient layout
 ---------------------------------
@@ -265,7 +265,7 @@ which satisfies the
 protocol: ``coefficients`` and ``stderr``, ``tstat``, ``pvalue`` as
 ``(d + kp, k)`` arrays (regressor rows, equation columns),
 ``conf_int(alpha=...)`` returning ``(lower, upper)`` arrays,
-``to_matrix()`` for the full covariance of :math:`\operatorname{vec}(B)`
+:meth:`~cultivars.multivariate.reduced_form.vector_autoregression.CoefficientInference.to_matrix` for the full covariance of :math:`\operatorname{vec}(B)`
 stacked equation by equation (index ``equation * width + regressor``),
 ``wald(cells, null=...)`` for a joint zero restriction on
 ``(equation, regressor)`` index pairs, and ``wald_restriction(R,
@@ -702,7 +702,7 @@ How the pieces connect
 
 * **Structural identification.** A fitted ``VARResult`` (and
   ``VARXResult``) satisfies the ``ClosedSystemResult`` protocol in
-  ``cultivars_engine._core._protocols`` -- ``names``, ``nobs``,
+  :mod:`~cultivars_engine._core._protocols` -- ``names``, ``nobs``,
   ``sigma_u``, ``resid``, ``coefficients``, ``k_endog``,
   ``ma_representation`` -- which is everything an identification scheme
   reads. Schemes take the result in their constructor and identify with
@@ -737,7 +737,7 @@ How the pieces connect
 * **Global systems.** ``VARXResult.to_varx()`` is what
   :class:`~cultivars.multivariate.reduced_form.closed_global.GVAR`
   consumes.
-* **Mixed frequency.** ``MFVAR.from_result`` takes ``coefficients``,
+* **Mixed frequency.** :meth:`.MFVAR.from_result` takes ``coefficients``,
   ``sigma_u`` and ``names`` from a fitted VAR to filter a
   mixed-frequency panel (:doc:`var_extensions`).
 * **Diagnostics and forecasting.** Unit-root and cointegration tests to
@@ -792,7 +792,7 @@ Nuances and gotchas
   model scores differently in the two places; compare within one.
 * **The effective sample shrinks with the order.** ``nobs = n - p``
   (VARX: :math:`n - \max(p, s)`), and ``resid[t]`` belongs to ``endog[t + p]``.
-  ``compare`` and ``likelihood_ratio_test`` raise ``DimensionError``
+  ``compare`` and ``likelihood_ratio_test`` raise :class:`~cultivars.exceptions.DimensionError`
   across different ``nobs``.
 * **Variable order is an identifying assumption.** The order of
   ``names`` drives ``irf`` (default ``orthogonalized=True``), ``fevd``,
@@ -823,7 +823,7 @@ Nuances and gotchas
   no ``forecast_interval``. ``simulate`` gives paths from the point
   estimates (no parameter uncertainty).
 * **VARX simulation ignores the exogenous block.**
-  ``VARXResult.simulate`` is the inherited VAR simulator, so it draws the endogenous system with
+  :meth:`.VARXResult.simulate` is the inherited VAR simulator, so it draws the endogenous system with
   :math:`x \equiv 0`.
 * **Granger tests need lags and endogenous names.** ``order=0`` raises
   ``SpecificationError("a VAR(0) has no lags to test.")``; an exogenous

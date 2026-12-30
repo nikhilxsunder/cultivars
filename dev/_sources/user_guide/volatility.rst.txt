@@ -552,8 +552,8 @@ Simulating from a fit
 ``GARCHResult.simulate(n=200, *, seed=None, burn=...)`` runs the family's
 own recursion from the unconditional variance with Gaussian shocks and
 applies the mean on top; ``ARMAGARCHResult`` drives the full ARMA mean.
-``SVResult.simulate`` and ``SVPosterior.simulate`` start the log variance
-from its stationary law. ``FIGARCHResult.simulate`` (and the ARMA
+:meth:`.SVResult.simulate` and ``SVPosterior.simulate`` start the log variance
+from its stationary law. :meth:`.FIGARCHResult.simulate` (and the ARMA
 variant) always raises
 :class:`~cultivars.exceptions.SpecificationError`, because no finite
 burn-in makes a long-memory variance forget its start.
@@ -592,7 +592,7 @@ How the pieces connect
 - **Decomposition.** ``UCSV`` relaxes the constant variances of
   :class:`~cultivars.univariate.unobserved_components.UnobservedComponents`
   with ``trend="level"``.
-- **State space.** ``SVResult.state_space`` is a
+- **State space.** :attr:`.SVResult.state_space` is a
   :class:`~cultivars.state_space.nonlinear.NonlinearSSM` whose
   ``particle_filter`` estimates the exact likelihood or reads new data
   with the fitted law (:doc:`state_space`).
@@ -671,7 +671,7 @@ Nuances and gotchas
   numerical-gradient optimizer and takes several seconds on a few hundred
   observations; the particle methods are much slower.
 - **Sampler bookkeeping.** ``n_draws`` includes ``n_burn``;
-  ``sample(n_draws=100, n_burn=200)`` raises. ``UCSV.fit`` is a sampler
+  ``sample(n_draws=100, n_burn=200)`` raises. :meth:`.UCSV.fit` is a sampler
   (its signature is ``fit(n_draws=3000, n_burn=1000, thin=1, prior=None,
   seed=None)``), and its result has no ``llf`` or information criteria.
 - ``LongMemorySV`` **lives in a multivariate module.** Import it from

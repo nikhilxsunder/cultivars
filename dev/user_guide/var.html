@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-11-29T10:09:48+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Vector autoregressions &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/var.f78397e5-8cef-487d-8ef1-3246be8cb839.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/var.932df69f-0bee-4b1d-9631-e2be5004664b.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/var';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-11-29"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1342,7 +1343,7 @@ covariance</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels.html#cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels" title="cultivars.multivariate.reduced_form.vector_autoregression.ConditionalLevels"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConditionalLevels</span></code></a></p></td>
 <td><p>same</p></td>
-<td><p>record returned by <code class="docutils literal notranslate"><span class="pre">VARXResult.to_varx()</span></code>: a unit’s equations in
+<td><p>record returned by <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.to_varx.html#cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.to_varx" title="cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.to_varx"><code class="xref py py-meth docutils literal notranslate"><span class="pre">VARXResult.to_varx()</span></code></a>: a unit’s equations in
 levels</p></td>
 <td><p>feeding a VARX unit to
 <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.closed_global.GVAR.html#cultivars.multivariate.reduced_form.closed_global.GVAR" title="cultivars.multivariate.reduced_form.closed_global.GVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVAR</span></code></a></p></td>
@@ -1481,7 +1482,7 @@ across orders.</p>
 <code class="docutils literal notranslate"><span class="pre">fpe</span></code>, indexed by order from zero), <code class="docutils literal notranslate"><span class="pre">orders</span></code>, <code class="docutils literal notranslate"><span class="pre">best(criterion)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">selected</span></code>, <code class="docutils literal notranslate"><span class="pre">consensus</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> when the criteria disagree) and
 <code class="docutils literal notranslate"><span class="pre">to_table()</span></code>. <code class="docutils literal notranslate"><span class="pre">max_lags=None</span></code> uses the largest order the sample
-supports; a larger request raises <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code>.</p>
+supports; a larger request raises <a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a>.</p>
 </section>
 <section id="estimation-and-coefficient-layout">
 <h2><a class="toc-backref" href="#id6" role="doc-backlink">Estimation and coefficient layout</a><a class="headerlink" href="#estimation-and-coefficient-layout" title="Link to this heading">#</a></h2>
@@ -1547,7 +1548,7 @@ which satisfies the
 protocol: <code class="docutils literal notranslate"><span class="pre">coefficients</span></code> and <code class="docutils literal notranslate"><span class="pre">stderr</span></code>, <code class="docutils literal notranslate"><span class="pre">tstat</span></code>, <code class="docutils literal notranslate"><span class="pre">pvalue</span></code> as
 <code class="docutils literal notranslate"><span class="pre">(d</span> <span class="pre">+</span> <span class="pre">kp,</span> <span class="pre">k)</span></code> arrays (regressor rows, equation columns),
 <code class="docutils literal notranslate"><span class="pre">conf_int(alpha=...)</span></code> returning <code class="docutils literal notranslate"><span class="pre">(lower,</span> <span class="pre">upper)</span></code> arrays,
-<code class="docutils literal notranslate"><span class="pre">to_matrix()</span></code> for the full covariance of <span class="math notranslate nohighlight">\(\operatorname{vec}(B)\)</span>
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.CoefficientInference.to_matrix.html#cultivars.multivariate.reduced_form.vector_autoregression.CoefficientInference.to_matrix" title="cultivars.multivariate.reduced_form.vector_autoregression.CoefficientInference.to_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_matrix()</span></code></a> for the full covariance of <span class="math notranslate nohighlight">\(\operatorname{vec}(B)\)</span>
 stacked equation by equation (index <code class="docutils literal notranslate"><span class="pre">equation</span> <span class="pre">*</span> <span class="pre">width</span> <span class="pre">+</span> <span class="pre">regressor</span></code>),
 <code class="docutils literal notranslate"><span class="pre">wald(cells,</span> <span class="pre">null=...)</span></code> for a joint zero restriction on
 <code class="docutils literal notranslate"><span class="pre">(equation,</span> <span class="pre">regressor)</span></code> index pairs, and <code class="docutils literal notranslate"><span class="pre">wald_restriction(R,</span>
@@ -1957,7 +1958,7 @@ record (<code class="docutils literal notranslate"><span class="pre">phi</span><
 <ul>
 <li><p><strong>Structural identification.</strong> A fitted <code class="docutils literal notranslate"><span class="pre">VARResult</span></code> (and
 <code class="docutils literal notranslate"><span class="pre">VARXResult</span></code>) satisfies the <code class="docutils literal notranslate"><span class="pre">ClosedSystemResult</span></code> protocol in
-<code class="docutils literal notranslate"><span class="pre">cultivars_engine._core._protocols</span></code> – <code class="docutils literal notranslate"><span class="pre">names</span></code>, <code class="docutils literal notranslate"><span class="pre">nobs</span></code>,
+<a class="reference external" href="https://nikhilxsunder.github.io/cultivars-engine/stable/api/generated/cultivars_engine._core._protocols.html#module-cultivars_engine._core._protocols" title="(in cultivars-engine v0.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_protocols</span></code></a> – <code class="docutils literal notranslate"><span class="pre">names</span></code>, <code class="docutils literal notranslate"><span class="pre">nobs</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code>, <code class="docutils literal notranslate"><span class="pre">resid</span></code>, <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">k_endog</span></code>,
 <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code> – which is everything an identification scheme
 reads. Schemes take the result in their constructor and identify with
@@ -1989,7 +1990,7 @@ surface (same <code class="docutils literal notranslate"><span class="pre">param
 <li><p><strong>Global systems.</strong> <code class="docutils literal notranslate"><span class="pre">VARXResult.to_varx()</span></code> is what
 <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.closed_global.GVAR.html#cultivars.multivariate.reduced_form.closed_global.GVAR" title="cultivars.multivariate.reduced_form.closed_global.GVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVAR</span></code></a>
 consumes.</p></li>
-<li><p><strong>Mixed frequency.</strong> <code class="docutils literal notranslate"><span class="pre">MFVAR.from_result</span></code> takes <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>,
+<li><p><strong>Mixed frequency.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.from_result.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.from_result" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVAR.from_result"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MFVAR.from_result()</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">coefficients</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code> and <code class="docutils literal notranslate"><span class="pre">names</span></code> from a fitted VAR to filter a
 mixed-frequency panel (<a class="reference internal" href="var_extensions.html"><span class="doc">Beyond the basic VAR</span></a>).</p></li>
 <li><p><strong>Diagnostics and forecasting.</strong> Unit-root and cointegration tests to
@@ -2041,7 +2042,7 @@ Lütkepohl’s per-observation criteria (<span class="math notranslate nohighlig
 model scores differently in the two places; compare within one.</p></li>
 <li><p><strong>The effective sample shrinks with the order.</strong> <code class="docutils literal notranslate"><span class="pre">nobs</span> <span class="pre">=</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">p</span></code>
 (VARX: <span class="math notranslate nohighlight">\(n - \max(p, s)\)</span>), and <code class="docutils literal notranslate"><span class="pre">resid[t]</span></code> belongs to <code class="docutils literal notranslate"><span class="pre">endog[t</span> <span class="pre">+</span> <span class="pre">p]</span></code>.
-<code class="docutils literal notranslate"><span class="pre">compare</span></code> and <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test</span></code> raise <code class="docutils literal notranslate"><span class="pre">DimensionError</span></code>
+<code class="docutils literal notranslate"><span class="pre">compare</span></code> and <code class="docutils literal notranslate"><span class="pre">likelihood_ratio_test</span></code> raise <a class="reference internal" href="../api/generated/cultivars.exceptions.DimensionError.html#cultivars.exceptions.DimensionError" title="cultivars.exceptions.DimensionError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionError</span></code></a>
 across different <code class="docutils literal notranslate"><span class="pre">nobs</span></code>.</p></li>
 <li><p><strong>Variable order is an identifying assumption.</strong> The order of
 <code class="docutils literal notranslate"><span class="pre">names</span></code> drives <code class="docutils literal notranslate"><span class="pre">irf</span></code> (default <code class="docutils literal notranslate"><span class="pre">orthogonalized=True</span></code>), <code class="docutils literal notranslate"><span class="pre">fevd</span></code>,
@@ -2070,7 +2071,7 @@ for that pair.</p>
 no <code class="docutils literal notranslate"><span class="pre">forecast_interval</span></code>. <code class="docutils literal notranslate"><span class="pre">simulate</span></code> gives paths from the point
 estimates (no parameter uncertainty).</p></li>
 <li><p><strong>VARX simulation ignores the exogenous block.</strong>
-<code class="docutils literal notranslate"><span class="pre">VARXResult.simulate</span></code> is the inherited VAR simulator, so it draws the endogenous system with
+<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.simulate.html#cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.simulate" title="cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.simulate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">VARXResult.simulate()</span></code></a> is the inherited VAR simulator, so it draws the endogenous system with
 <span class="math notranslate nohighlight">\(x \equiv 0\)</span>.</p></li>
 <li><p><strong>Granger tests need lags and endogenous names.</strong> <code class="docutils literal notranslate"><span class="pre">order=0</span></code> raises
 <code class="docutils literal notranslate"><span class="pre">SpecificationError("a</span> <span class="pre">VAR(0)</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">lags</span> <span class="pre">to</span> <span class="pre">test.")</span></code>; an exogenous
@@ -2199,9 +2200,9 @@ simulation and high-dimensional systems.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2360,7 +2361,7 @@ simulation and high-dimensional systems.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-11-29 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

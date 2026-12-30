@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Structural identification &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/structural_identification.3724967c-1a21-4194-aa27-626cc28308dd.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/structural_identification.75c57260-e688-4553-aabf-821490770a7c.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/structural_identification';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1339,7 +1340,7 @@ by maximum likelihood, Amisano and Giannini (1997)</p></td>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR.html#cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR" title="cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignRestrictedSVAR</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sign_restrictions</span></code></p></td>
 <td><p>Signs of responses at chosen horizons, Uhlig (2005)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SignRestrictedSVARResult</span></code> (a set of rotations)</p></td>
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVARResult.html#cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVARResult" title="cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignRestrictedSVARResult</span></code></a> (a set of rotations)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR.html#cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR" title="cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">NarrativeSignRestrictedSVAR</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sign_restrictions</span></code></p></td>
@@ -1351,7 +1352,7 @@ by maximum likelihood, Amisano and Giannini (1997)</p></td>
 <td><p>Signs (and optional zeros) on one shock; exact bounds,
 Giacomini and Kitagawa (2021), Gafarov, Meier and Montiel Olea
 (2018)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SetIdentifiedSVARResult</span></code> (lower/upper bounds)</p></td>
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.set_identification.SetIdentifiedSVARResult.html#cultivars.multivariate.structural.set_identification.SetIdentifiedSVARResult" title="cultivars.multivariate.structural.set_identification.SetIdentifiedSVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SetIdentifiedSVARResult</span></code></a> (lower/upper bounds)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.external_instruments.ProxySVAR.html#cultivars.multivariate.structural.external_instruments.ProxySVAR" title="cultivars.multivariate.structural.external_instruments.ProxySVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProxySVAR</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">external_instruments</span></code></p></td>
@@ -1373,19 +1374,19 @@ Saikkonen (2017)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">stochastic_volatility</span></code></p></td>
 <td><p>Non-proportional latent volatility paths, Lewis (2021), Bertsche
 and Braun (2022)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">StochasticVolatilitySVARResult</span></code> (posterior draws)</p></td>
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.html#cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult" title="cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">StochasticVolatilitySVARResult</span></code></a> (posterior draws)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR.html#cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR" title="cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorAugmentedSVAR</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">factor_augmented</span></code></p></td>
 <td><p>Any point scheme on a FAVAR’s factor VAR, mapped onto the panel,
 Bernanke, Boivin and Eliasz (2005)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">FactorAugmentedSVARResult</span></code></p></td>
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult.html#cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult" title="cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorAugmentedSVARResult</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.perturbation.PerturbationDSGE.html#cultivars.multivariate.structural.perturbation.PerturbationDSGE" title="cultivars.multivariate.structural.perturbation.PerturbationDSGE"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerturbationDSGE</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">perturbation</span></code></p></td>
 <td><p>Not a scheme: a DSGE model solved by perturbation and estimated
 by likelihood</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PerturbationDSGEResult</span></code></p></td>
+<td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.structural.perturbation.PerturbationDSGEResult.html#cultivars.multivariate.structural.perturbation.PerturbationDSGEResult" title="cultivars.multivariate.structural.perturbation.PerturbationDSGEResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerturbationDSGEResult</span></code></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -1467,11 +1468,11 @@ by the <code class="docutils literal notranslate"><span class="pre">ClosedSystem
 <a class="reference internal" href="../api/generated/cultivars.exceptions.SpecificationError.html#cultivars.exceptions.SpecificationError" title="cultivars.exceptions.SpecificationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecificationError</span></code></a> naming the missing ones.
 In practice:</p>
 <ul class="simple">
-<li><p>accepted: <code class="docutils literal notranslate"><span class="pre">VARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">VARXResult</span></code>, <code class="docutils literal notranslate"><span class="pre">VECMResult</span></code>, <code class="docutils literal notranslate"><span class="pre">VARMAResult</span></code>
+<li><p>accepted: <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARResult.html#cultivars.multivariate.reduced_form.vector_autoregression.VARResult" title="cultivars.multivariate.reduced_form.vector_autoregression.VARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.vector_autoregression.VARXResult.html#cultivars.multivariate.reduced_form.vector_autoregression.VARXResult" title="cultivars.multivariate.reduced_form.vector_autoregression.VARXResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARXResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.error_correction.VECMResult.html#cultivars.multivariate.reduced_form.error_correction.VECMResult" title="cultivars.multivariate.reduced_form.error_correction.VECMResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VECMResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.moving_average.VARMAResult.html#cultivars.multivariate.reduced_form.moving_average.VARMAResult" title="cultivars.multivariate.reduced_form.moving_average.VARMAResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VARMAResult</span></code></a>
 and the other closed results of <a class="reference internal" href="var.html"><span class="doc">Vector autoregressions</span></a> and <a class="reference internal" href="var_extensions.html"><span class="doc">Beyond the basic VAR</span></a>
-(<code class="docutils literal notranslate"><span class="pre">PanelVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">GVARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">MFVARResult</span></code>, …), plus any
+(<a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.panel.PanelVARResult.html#cultivars.multivariate.reduced_form.panel.PanelVARResult" title="cultivars.multivariate.reduced_form.panel.PanelVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">PanelVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.closed_global.GVARResult.html#cultivars.multivariate.reduced_form.closed_global.GVARResult" title="cultivars.multivariate.reduced_form.closed_global.GVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVARResult</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult.html#cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult" title="cultivars.multivariate.reduced_form.mixed_frequency.MFVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">MFVARResult</span></code></a>, …), plus any
 user-defined object that exposes the same members;</p></li>
-<li><p>rejected: the conjugate Bayesian <code class="docutils literal notranslate"><span class="pre">BVARResult</span></code>, which has no
+<li><p>rejected: the conjugate Bayesian <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.html#cultivars.multivariate.large_dim.bayesian.BVARResult" title="cultivars.multivariate.large_dim.bayesian.BVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARResult</span></code></a>, which has no
 <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>; its <code class="docutils literal notranslate"><span class="pre">irf_bands</span></code> give recursive bands
 directly (see <a class="reference internal" href="bayesian_vars.html"><span class="doc">Bayesian VARs</span></a>).</p></li>
 </ul>
@@ -1630,7 +1631,7 @@ True
 </pre></div>
 </div>
 <p>Point-identified results carry no confidence bands: no bootstrap or
-delta-method interval is attached to <code class="docutils literal notranslate"><span class="pre">SVARResult.irf</span></code>. Uncertainty is
+delta-method interval is attached to <a class="reference internal" href="../api/generated/cultivars.multivariate.structural.zero_restrictions.SVARResult.irf.html#cultivars.multivariate.structural.zero_restrictions.SVARResult.irf" title="cultivars.multivariate.structural.zero_restrictions.SVARResult.irf"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SVARResult.irf()</span></code></a>. Uncertainty is
 reported only where it is the object of the scheme (the sign, set, and
 SV schemes below).</p>
 </section>
@@ -2137,7 +2138,7 @@ Identification: distinct ratios
 <p>The shock whose standard deviation tripled comes first, its variance
 ratio is about <span class="math notranslate nohighlight">\(3^2 = 9\)</span>, and the direction of its impact column
 matches the truth to within 0.02. If both shocks’ variances shift by the same factor, the ratios tie and
-the <code class="docutils literal notranslate"><span class="pre">Identification</span></code> entry reads <code class="docutils literal notranslate"><span class="pre">WEAK:</span> <span class="pre">separation</span> <span class="pre">within</span> <span class="pre">sampling</span>
+the <a class="reference internal" href="../api/generated/cultivars.typing.Identification.html#cultivars.typing.Identification" title="cultivars.typing.Identification"><code class="xref py py-class docutils literal notranslate"><span class="pre">Identification</span></code></a> entry reads <code class="docutils literal notranslate"><span class="pre">WEAK:</span> <span class="pre">separation</span> <span class="pre">within</span> <span class="pre">sampling</span>
 <span class="pre">noise</span></code>; an exact tie raises <a class="reference internal" href="../api/generated/cultivars.exceptions.NumericalError.html#cultivars.exceptions.NumericalError" title="cultivars.exceptions.NumericalError"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericalError</span></code></a>.
 The impact matrix reproduces the first regime’s residual second moment,
 not <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code>, so the scale is “one standard deviation in the first
@@ -2244,8 +2245,8 @@ variance ratios move over time for every pair
 <p>The result holds posterior draws (<code class="docutils literal notranslate"><span class="pre">impact_draws</span></code>, <code class="docutils literal notranslate"><span class="pre">h_draws</span></code>,
 <code class="docutils literal notranslate"><span class="pre">phi_draws</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma2_draws</span></code>); <code class="docutils literal notranslate"><span class="pre">impact</span></code> is the pointwise posterior
 median; <code class="docutils literal notranslate"><span class="pre">irf</span></code> and <code class="docutils literal notranslate"><span class="pre">fevd</span></code> return posterior quantiles with the same
-<code class="docutils literal notranslate"><span class="pre">[q,</span> <span class="pre">h,</span> <span class="pre">i,</span> <span class="pre">j]</span></code> layout as the sign-restricted set; <code class="docutils literal notranslate"><span class="pre">to_point()</span></code> gives an
-<code class="docutils literal notranslate"><span class="pre">SVARResult</span></code> at the median impact. <code class="docutils literal notranslate"><span class="pre">identification_test()</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">[q,</span> <span class="pre">h,</span> <span class="pre">i,</span> <span class="pre">j]</span></code> layout as the sign-restricted set; <a class="reference internal" href="../api/generated/cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.to_point.html#cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.to_point" title="cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.to_point"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_point()</span></code></a> gives an
+<code class="docutils literal notranslate"><span class="pre">SVARResult</span></code> at the median impact. <a class="reference internal" href="../api/generated/cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.identification_test.html#cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.identification_test" title="cultivars.multivariate.structural.stochastic_volatility.StochasticVolatilitySVARResult.identification_test"><code class="xref py py-meth docutils literal notranslate"><span class="pre">identification_test()</span></code></a> returns
 pairwise <code class="docutils literal notranslate"><span class="pre">(statistics,</span> <span class="pre">p_values)</span></code> for constant variance ratios; with
 proportional paths the posterior is still sharp, so this test, not the
 posterior spread, is what tells you whether identification holds.
@@ -2254,7 +2255,7 @@ positive diagonal, and scaled to its in-sample average variance.
 <code class="docutils literal notranslate"><span class="pre">relabel_rate</span></code> reports how often draws had to be permuted to that
 labelling. Convergence diagnostics are available through
 <code class="docutils literal notranslate"><span class="pre">convergence()</span></code> (see <a class="reference internal" href="bayesian_workflow.html"><span class="doc">The Bayesian workflow</span></a>).</p>
-<p>The module also contains <code class="docutils literal notranslate"><span class="pre">LongMemorySV</span></code>, a univariate long-memory
+<p>The module also contains <a class="reference internal" href="../api/generated/cultivars.multivariate.structural.stochastic_volatility.LongMemorySV.html#cultivars.multivariate.structural.stochastic_volatility.LongMemorySV" title="cultivars.multivariate.structural.stochastic_volatility.LongMemorySV"><code class="xref py py-class docutils literal notranslate"><span class="pre">LongMemorySV</span></code></a>, a univariate long-memory
 stochastic-volatility model estimated by Whittle likelihood. It
 identifies nothing structural; see <a class="reference internal" href="volatility.html"><span class="doc">Volatility models</span></a>.</p>
 </section>
@@ -2454,7 +2455,7 @@ packages per regime (<a class="reference internal" href="nonlinear_multivariate.
 identifies a TVP-VAR recursively per period; see
 <a class="reference internal" href="nonlinear_multivariate.html"><span class="doc">Nonlinear, time-varying and regime-switching VARs</span></a>.</p></li>
 <li><p><strong>Bayesian tools.</strong> <code class="docutils literal notranslate"><span class="pre">StochasticVolatilitySVARResult</span></code> and
-<code class="docutils literal notranslate"><span class="pre">PerturbationDSGEPosterior</span></code> expose <code class="docutils literal notranslate"><span class="pre">convergence()</span></code>
+<a class="reference internal" href="../api/generated/cultivars.multivariate.structural.perturbation.PerturbationDSGEPosterior.html#cultivars.multivariate.structural.perturbation.PerturbationDSGEPosterior" title="cultivars.multivariate.structural.perturbation.PerturbationDSGEPosterior"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerturbationDSGEPosterior</span></code></a> expose <code class="docutils literal notranslate"><span class="pre">convergence()</span></code>
 (<a class="reference internal" href="bayesian_workflow.html"><span class="doc">The Bayesian workflow</span></a>). Sign-restricted sets do not; they are not
 Markov chains.</p></li>
 </ul>
@@ -2498,8 +2499,8 @@ sign, so their quantile bands mix both orientations:</p>
 negative passes is flipped wholesale; columns are never permuted to
 rescue a draw. A shock’s identity is its declared position.</p></li>
 <li><p><strong>No rotation accepted.</strong> <code class="docutils literal notranslate"><span class="pre">SpecificationError</span></code> from
-<code class="docutils literal notranslate"><span class="pre">SignRestrictedSVAR.identify()</span></code> or
-<code class="docutils literal notranslate"><span class="pre">NarrativeSignRestrictedSVAR.identify()</span></code> means no draw passed within
+<a class="reference internal" href="../api/generated/cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR.identify.html#cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR.identify" title="cultivars.multivariate.structural.sign_restrictions.SignRestrictedSVAR.identify"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SignRestrictedSVAR.identify()</span></code></a> or
+<a class="reference internal" href="../api/generated/cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR.identify.html#cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR.identify" title="cultivars.multivariate.structural.sign_restrictions.NarrativeSignRestrictedSVAR.identify"><code class="xref py py-meth docutils literal notranslate"><span class="pre">NarrativeSignRestrictedSVAR.identify()</span></code></a> means no draw passed within
 <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code>: shorten <code class="docutils literal notranslate"><span class="pre">horizons</span></code>, loosen or drop a sign, check
 narrative dates against the effective sample, or raise
 <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code>. The same situation in <code class="docutils literal notranslate"><span class="pre">SetIdentifiedSVAR</span></code> (an empty
@@ -2525,7 +2526,7 @@ before naming them.</p></li>
 See the heteroskedasticity section for the direct computation.</p></li>
 <li><p><strong>No inference on point schemes.</strong> <code class="docutils literal notranslate"><span class="pre">SVARResult</span></code> has no confidence
 bands. For recursive bands on a Bayesian VAR, use
-<code class="docutils literal notranslate"><span class="pre">BVARResult.irf_bands</span></code> (<a class="reference internal" href="bayesian_vars.html"><span class="doc">Bayesian VARs</span></a>).</p></li>
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVARResult.irf_bands.html#cultivars.multivariate.large_dim.bayesian.BVARResult.irf_bands" title="cultivars.multivariate.large_dim.bayesian.BVARResult.irf_bands"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BVARResult.irf_bands()</span></code></a> (<a class="reference internal" href="bayesian_vars.html"><span class="doc">Bayesian VARs</span></a>).</p></li>
 <li><p><strong>Narrative class import.</strong> <code class="docutils literal notranslate"><span class="pre">NarrativeSignRestrictedSVAR</span></code> is not in
 the module’s <code class="docutils literal notranslate"><span class="pre">__all__</span></code>, so <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">...sign_restrictions</span> <span class="pre">import</span> <span class="pre">*</span></code> does
 not bring it in; import it by name.</p></li>
@@ -2675,9 +2676,9 @@ VARs.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2836,7 +2837,7 @@ VARs.</p></li>
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-12-09 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"

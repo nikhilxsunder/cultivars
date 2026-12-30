@@ -129,16 +129,16 @@ answer holds that system frozen over the horizon:
    * - ``TVARResult``, ``STVARResult``
      - ``regime="lower"`` or ``"upper"``
      - ``irf``, ``fevd``, ``ma_representation``, ``equation``
-   * - ``FunctionalCoefficientVARResult``
+   * - :class:`~cultivars.multivariate.nonlinear.functional_coefficient.FunctionalCoefficientVARResult`
      - ``u=<state value>``
      - ``irf``, ``coefficients_at``
-   * - ``QVARResult``
+   * - :class:`~cultivars.multivariate.nonlinear.quantile.QVARResult`
      - ``quantile=<level>``
      - ``irf``, ``ma_representation``, ``coefficients``, ``forecast``
-   * - ``TVPVARResult``, ``TVPSVARResult``
+   * - :class:`~cultivars.multivariate.nonlinear.time_varying.TVPVARResult`, :class:`~cultivars.multivariate.nonlinear.time_varying.TVPSVARResult`
      - ``t=<row>`` (position)
      - ``coefficients_at``, ``impact``, ``irf``
-   * - ``MarkovSwitchingSVARResult``
+   * - :class:`~cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingSVARResult`
      - ``regime=<int>``
      - ``irf``, ``impact``, ``structural``
 
@@ -264,7 +264,7 @@ Specification choices
    * - ``delay``
      - ``None``
      - ``None`` searches ``1..order`` (self-exciting only); an external
-       driver requires an explicit delay, otherwise ``SpecificationError``
+       driver requires an explicit delay, otherwise :class:`~cultivars.exceptions.SpecificationError`
    * - ``trim``
      - ``0.15``
      - Fraction trimmed from each tail of the threshold grid
@@ -951,24 +951,24 @@ Nuances and gotchas
 - **Regime names differ by family.** Observed-regime models take
   ``regime="lower"`` / ``"upper"``; the MS-SVAR takes an integer
   ``regime``. For an exponential STVAR, "upper" is both tails.
-- **Missing methods.** ``MarkovSwitchingVARResult`` has no ``forecast``,
+- **Missing methods.** :class:`~cultivars.multivariate.regime_switching.markov_switching.MarkovSwitchingVARResult` has no ``forecast``,
   ``simulate`` or ``irf`` (identify first, then use
-  ``MarkovSwitchingSVARResult.irf``). TVP results have no ``forecast``,
+  :meth:`.MarkovSwitchingSVARResult.irf`). TVP results have no ``forecast``,
   ``irf`` (use ``TVPSVAR``) or likelihood. FC-VAR and QVAR results have
   no ``compare``.
 - **Delay searching.** Only a self-exciting TVAR searches the delay
   (``delay=None``). STVAR and FC-VAR default to ``delay=1`` and never
   search; an external-driver TVAR must state its delay.
-- **Parameter counts.** ``TVARResult.n_params`` counts both regimes'
+- **Parameter counts.** :attr:`.TVARResult.n_params` counts both regimes'
   coefficients, both covariances and the threshold (19 above);
-  ``STVARResult.n_params`` counts one covariance, the threshold and
+  :attr:`.STVARResult.n_params` counts one covariance, the threshold and
   ``gamma`` (17). Neither counts a searched delay.
 - **``gamma`` is a lower bound when abrupt.** If
   ``is_effectively_abrupt`` is ``True``, use TVAR. For the exponential
   form the flag is always ``False``.
 - **Effective samples.** Observed-regime models drop ``max(order,
   delay)`` rows; TVP models also drop ``training`` rows, and every path
-  is indexed on what remains; ``compare`` raises ``DimensionError`` on
+  is indexed on what remains; ``compare`` raises :class:`~cultivars.exceptions.DimensionError` on
   unequal ``nobs``.
 - **TVP prior scales are findings in disguise.** The default
   ``k_drift = k_vol = 0.01`` produce nearly flat paths on moderate drift;

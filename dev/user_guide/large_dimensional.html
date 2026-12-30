@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="cultivars Documentation" />
 <meta property="og:image:alt" content="cultivars Logo" />
 
-    <meta property="article:modified_time" content="2026-12-09T19:33:50+00:00" />
+    <meta property="article:modified_time" content="2026-12-30T07:49:24+00:00" />
     <title>Large and high-dimensional systems &#8212; cultivars</title>
   
   
@@ -37,9 +37,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -55,11 +55,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=4d3ef7aa" />
     <link rel="stylesheet" type="text/css" href="../_static/consent.css?v=8cbde1cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="../_static/documentation_options.js?v=f93b7c08"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -87,12 +87,12 @@
             </script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/large_dimensional.ec7a754c-fb12-480e-a976-e944dccac320.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/large_dimensional.61e49a43-fa55-4ab9-bc86-9862f7470c4f.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/large_dimensional';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nikhilxsunder.github.io/cultivars/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -110,7 +110,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0" />
-    <meta name="docbuild:last-update" content="2026-12-09"/>
+    <meta name="docbuild:last-update" content="2026-12-30"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,7 +206,7 @@
         ],
         "license": "https://opensource.org/license/mit",
         "version": "1.0.0a11",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-30",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -235,7 +235,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -250,7 +251,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -299,15 +300,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -646,10 +647,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -724,10 +725,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -1346,8 +1347,8 @@ returns.</p></td>
 fitted closed reduced form as a connectedness table.</p></td>
 <td><p>Diebold-Yilmaz total, directional and net spillovers.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BVAR</span></code>, <code class="docutils literal notranslate"><span class="pre">HierarchicalBVAR</span></code>, <code class="docutils literal notranslate"><span class="pre">GibbsBVAR</span></code>, <code class="docutils literal notranslate"><span class="pre">StudentBVAR</span></code>,
-<code class="docutils literal notranslate"><span class="pre">BVARSV</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.BVAR.html#cultivars.multivariate.large_dim.bayesian.BVAR" title="cultivars.multivariate.large_dim.bayesian.BVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVAR</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR.html#cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR" title="cultivars.multivariate.large_dim.hierarchical.HierarchicalBVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">HierarchicalBVAR</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.gibbs.GibbsBVAR.html#cultivars.multivariate.large_dim.gibbs.GibbsBVAR" title="cultivars.multivariate.large_dim.gibbs.GibbsBVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsBVAR</span></code></a>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.student.StudentBVAR.html#cultivars.multivariate.large_dim.student.StudentBVAR" title="cultivars.multivariate.large_dim.student.StudentBVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentBVAR</span></code></a>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.volatility.BVARSV.html#cultivars.multivariate.large_dim.volatility.BVARSV" title="cultivars.multivariate.large_dim.volatility.BVARSV"><code class="xref py py-class docutils literal notranslate"><span class="pre">BVARSV</span></code></a></p></td>
 <td><p><a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.bayesian.html#module-cultivars.multivariate.large_dim.bayesian" title="cultivars.multivariate.large_dim.bayesian"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bayesian</span></code></a> and siblings</p></td>
 <td><p>Shrinkage toward a prior, with posterior draws.</p></td>
 <td><p>See <a class="reference internal" href="bayesian_vars.html"><span class="doc">Bayesian VARs</span></a>.</p></td>
@@ -1366,8 +1367,8 @@ and one least-squares VAR, fast at any width.</p></li>
 <code class="docutils literal notranslate"><span class="pre">GraphicalVAR</span></code> for the within-period network.</p></li>
 <li><p><strong>Moving covariances of many returns:</strong> <code class="docutils literal notranslate"><span class="pre">FactorSV</span></code>.</p></li>
 <li><p><strong>Connectedness of any of the above:</strong> <code class="docutils literal notranslate"><span class="pre">Spillover</span></code> on a closed
-reduced form (<code class="docutils literal notranslate"><span class="pre">VARResult</span></code>, <code class="docutils literal notranslate"><span class="pre">SparseVARResult</span></code>,
-<code class="docutils literal notranslate"><span class="pre">GraphicalVARResult</span></code>, the <code class="docutils literal notranslate"><span class="pre">factors</span></code> of a DFM or FAVAR).</p></li>
+reduced form (<code class="docutils literal notranslate"><span class="pre">VARResult</span></code>, <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.sparse.SparseVARResult.html#cultivars.multivariate.large_dim.sparse.SparseVARResult" title="cultivars.multivariate.large_dim.sparse.SparseVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseVARResult</span></code></a>,
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.graphical.GraphicalVARResult.html#cultivars.multivariate.large_dim.graphical.GraphicalVARResult" title="cultivars.multivariate.large_dim.graphical.GraphicalVARResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicalVARResult</span></code></a>, the <code class="docutils literal notranslate"><span class="pre">factors</span></code> of a DFM or FAVAR).</p></li>
 <li><p><strong>A wide VAR with bands on everything and no sparsity claim:</strong>
 <code class="docutils literal notranslate"><span class="pre">BVAR</span></code> (<a class="reference internal" href="bayesian_vars.html"><span class="doc">Bayesian VARs</span></a>).</p></li>
 </ul>
@@ -1421,7 +1422,7 @@ criterion</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">max_factors</span></code> (default 8)</dt><dd><p>Upper end of the search; silently capped at <code class="docutils literal notranslate"><span class="pre">min(nobs</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">N)</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">series_names</span></code> (default <code class="docutils literal notranslate"><span class="pre">x1</span> <span class="pre">...</span> <span class="pre">xN</span></code>)</dt><dd><p>Labels used by <code class="docutils literal notranslate"><span class="pre">r_squared()</span></code> and the summary.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">series_names</span></code> (default <code class="docutils literal notranslate"><span class="pre">x1</span> <span class="pre">...</span> <span class="pre">xN</span></code>)</dt><dd><p>Labels used by <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.dynamic_factor.DFMResult.r_squared.html#cultivars.multivariate.large_dim.dynamic_factor.DFMResult.r_squared" title="cultivars.multivariate.large_dim.dynamic_factor.DFMResult.r_squared"><code class="xref py py-meth docutils literal notranslate"><span class="pre">r_squared()</span></code></a> and the summary.</p>
 </dd>
 </dl>
 </section>
@@ -1505,7 +1506,7 @@ with the observed block ordered last needs.</p>
 <code class="docutils literal notranslate"><span class="pre">n_factors</span> <span class="pre">+</span> <span class="pre">1</span></code> names. The result carries <code class="docutils literal notranslate"><span class="pre">factors</span></code> (a <code class="docutils literal notranslate"><span class="pre">VARResult</span></code>
 on <code class="docutils literal notranslate"><span class="pre">[F,</span> <span class="pre">Y]</span></code>), <code class="docutils literal notranslate"><span class="pre">loadings</span></code> <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">r</span> <span class="pre">+</span> <span class="pre">m)</span></code>, <code class="docutils literal notranslate"><span class="pre">scores</span></code> <code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">r)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">r2</span></code> (an array), <code class="docutils literal notranslate"><span class="pre">explained_variance</span></code> (before cleaning), <code class="docutils literal notranslate"><span class="pre">cleaned</span></code>,
-and the method <code class="docutils literal notranslate"><span class="pre">common_component()</span></code>. Identification happens afterwards:
+and the method <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.factor_augmented.FAVARResult.common_component.html#cultivars.multivariate.large_dim.factor_augmented.FAVARResult.common_component" title="cultivars.multivariate.large_dim.factor_augmented.FAVARResult.common_component"><code class="xref py py-meth docutils literal notranslate"><span class="pre">common_component()</span></code></a>. Identification happens afterwards:
 <a class="reference internal" href="../api/generated/cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR.html#cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR" title="cultivars.multivariate.structural.factor_augmented.FactorAugmentedSVAR"><code class="xref py py-class docutils literal notranslate"><span class="pre">FactorAugmentedSVAR</span></code></a>
 factorizes <code class="docutils literal notranslate"><span class="pre">factors</span></code> recursively with the observed block last by
 default, or maps any point-identified structural result on
@@ -1560,8 +1561,8 @@ laws. The result stores <code class="docutils literal notranslate"><span class="
 <code class="docutils literal notranslate"><span class="pre">loadings</span></code> and <code class="docutils literal notranslate"><span class="pre">factors</span></code> are posterior-mean properties;
 <code class="docutils literal notranslate"><span class="pre">factor_volatility(j)</span></code> and <code class="docutils literal notranslate"><span class="pre">idiosyncratic_volatility(series)</span></code> return
 <code class="docutils literal notranslate"><span class="pre">(len(quantiles),</span> <span class="pre">T)</span></code> quantiles of the standard deviation;
-<code class="docutils literal notranslate"><span class="pre">conditional_covariance()</span></code> and <code class="docutils literal notranslate"><span class="pre">conditional_correlation()</span></code> are
-<code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">k,</span> <span class="pre">k)</span></code> posterior means; <code class="docutils literal notranslate"><span class="pre">communality()</span></code> is the time-averaged
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.conditional_covariance.html#cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.conditional_covariance" title="cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.conditional_covariance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">conditional_covariance()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">conditional_correlation()</span></code> are
+<code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">k,</span> <span class="pre">k)</span></code> posterior means; <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.communality.html#cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.communality" title="cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.communality"><code class="xref py py-meth docutils literal notranslate"><span class="pre">communality()</span></code></a> is the time-averaged
 factor share per series. The sampler does not use ancillarity-sufficiency
 interweaving (Kastner, Fruehwirth-Schnatter and Lopes 2017), so loadings
 and volatility paths mix slowly; read <code class="docutils literal notranslate"><span class="pre">convergence()</span></code> before the point
@@ -1718,7 +1719,7 @@ table equals <code class="docutils literal notranslate"><span class="pre">100</s
 has <code class="docutils literal notranslate"><span class="pre">table</span></code> (rows sum to 100; entry <code class="docutils literal notranslate"><span class="pre">[i,</span> <span class="pre">j]</span></code> is the share of <code class="docutils literal notranslate"><span class="pre">i</span></code>’s
 variance due to shocks to <code class="docutils literal notranslate"><span class="pre">j</span></code>), <code class="docutils literal notranslate"><span class="pre">total</span></code> (average off-diagonal mass,
 in percent), <code class="docutils literal notranslate"><span class="pre">to_others</span></code> (column sums), <code class="docutils literal notranslate"><span class="pre">from_others</span></code> (row sums),
-<code class="docutils literal notranslate"><span class="pre">net</span></code>, <code class="docutils literal notranslate"><span class="pre">net_pairwise</span></code> and <code class="docutils literal notranslate"><span class="pre">transmitters()</span></code> (names with positive
+<code class="docutils literal notranslate"><span class="pre">net</span></code>, <code class="docutils literal notranslate"><span class="pre">net_pairwise</span></code> and <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.spillover.SpilloverResult.transmitters.html#cultivars.multivariate.large_dim.spillover.SpilloverResult.transmitters" title="cultivars.multivariate.large_dim.spillover.SpilloverResult.transmitters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transmitters()</span></code></a> (names with positive
 <code class="docutils literal notranslate"><span class="pre">net</span></code>, largest first). Because generalized shocks are correlated the
 table is a relative attribution, not an additive decomposition. For the
 rolling-window picture, refit on each window and call <code class="docutils literal notranslate"><span class="pre">Spillover</span></code>
@@ -1793,8 +1794,8 @@ True
 <section id="how-the-pieces-connect">
 <h2><a class="toc-backref" href="#id9" role="doc-backlink">How the pieces connect</a><a class="headerlink" href="#how-the-pieces-connect" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Factor VARs are VARs.</strong> <code class="docutils literal notranslate"><span class="pre">DFMResult.factors</span></code> and
-<code class="docutils literal notranslate"><span class="pre">FAVARResult.factors</span></code> are ordinary <code class="docutils literal notranslate"><span class="pre">VARResult</span></code> objects: forecast,
+<li><p><strong>Factor VARs are VARs.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.dynamic_factor.DFMResult.factors.html#cultivars.multivariate.large_dim.dynamic_factor.DFMResult.factors" title="cultivars.multivariate.large_dim.dynamic_factor.DFMResult.factors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DFMResult.factors</span></code></a> and
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.factor_augmented.FAVARResult.factors.html#cultivars.multivariate.large_dim.factor_augmented.FAVARResult.factors" title="cultivars.multivariate.large_dim.factor_augmented.FAVARResult.factors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">FAVARResult.factors</span></code></a> are ordinary <code class="docutils literal notranslate"><span class="pre">VARResult</span></code> objects: forecast,
 <code class="docutils literal notranslate"><span class="pre">irf</span></code>, <code class="docutils literal notranslate"><span class="pre">fevd</span></code>, Granger tests, and every identification model on
 <a class="reference internal" href="structural_identification.html"><span class="doc">Structural identification</span></a> apply. <code class="docutils literal notranslate"><span class="pre">FactorAugmentedSVAR</span></code> maps
 the identified factor-space shocks onto all panel series.</p></li>
@@ -1802,11 +1803,11 @@ the identified factor-space shocks onto all panel series.</p></li>
 <code class="docutils literal notranslate"><span class="pre">GraphicalVARResult</span></code> expose <code class="docutils literal notranslate"><span class="pre">names</span></code>, <code class="docutils literal notranslate"><span class="pre">k_endog</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma_u</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ma_representation</span></code>, which is what <code class="docutils literal notranslate"><span class="pre">Spillover</span></code> and the structural
 layer read.</p></li>
-<li><p><strong>Bayesian tools.</strong> <code class="docutils literal notranslate"><span class="pre">FactorSVResult.convergence()</span></code> is the same
+<li><p><strong>Bayesian tools.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.convergence.html#cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.convergence" title="cultivars.multivariate.large_dim.factor_volatility.FactorSVResult.convergence"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FactorSVResult.convergence()</span></code></a> is the same
 diagnostic as on the Bayesian VARs (<a class="reference internal" href="bayesian_workflow.html"><span class="doc">The Bayesian workflow</span></a>). The
 penalized and two-step factor models have no posterior and no marginal
 likelihood.</p></li>
-<li><p><strong>Forecasting.</strong> <code class="docutils literal notranslate"><span class="pre">DFMResult.forecast</span></code> gives point paths for the
+<li><p><strong>Forecasting.</strong> <a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.dynamic_factor.DFMResult.forecast.html#cultivars.multivariate.large_dim.dynamic_factor.DFMResult.forecast" title="cultivars.multivariate.large_dim.dynamic_factor.DFMResult.forecast"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DFMResult.forecast()</span></code></a> gives point paths for the
 whole panel; the factor VAR’s <code class="docutils literal notranslate"><span class="pre">forecast</span></code> gives the factor paths. For
 predictive densities on a wide system use <code class="docutils literal notranslate"><span class="pre">BVAR.forecast_paths</span></code>
 (<a class="reference internal" href="bayesian_vars.html"><span class="doc">Bayesian VARs</span></a>, <a class="reference internal" href="forecasting.html"><span class="doc">Forecasting and forecast evaluation</span></a>).</p></li>
@@ -1826,7 +1827,7 @@ observed block by a constant changes <code class="docutils literal notranslate">
 <code class="docutils literal notranslate"><span class="pre">common_component()</span></code>. Demean the observed variables before passing
 them if you read the observation equation.</p></li>
 <li><p><strong>Inconsistent accessors across the factor results.</strong>
-<code class="docutils literal notranslate"><span class="pre">DFMResult.common_component</span></code> is a property and <code class="docutils literal notranslate"><span class="pre">r_squared()</span></code> a
+<a class="reference internal" href="../api/generated/cultivars.multivariate.large_dim.dynamic_factor.DFMResult.common_component.html#cultivars.multivariate.large_dim.dynamic_factor.DFMResult.common_component" title="cultivars.multivariate.large_dim.dynamic_factor.DFMResult.common_component"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DFMResult.common_component</span></code></a> is a property and <code class="docutils literal notranslate"><span class="pre">r_squared()</span></code> a
 method returning a dict; <code class="docutils literal notranslate"><span class="pre">FAVARResult.common_component()</span></code> is a method
 and <code class="docutils literal notranslate"><span class="pre">r2</span></code> an array attribute. The panel labels are <code class="docutils literal notranslate"><span class="pre">series_names</span></code> on
 <code class="docutils literal notranslate"><span class="pre">DFM</span></code> and <code class="docutils literal notranslate"><span class="pre">FactorSV</span></code> and <code class="docutils literal notranslate"><span class="pre">panel_names</span></code> on <code class="docutils literal notranslate"><span class="pre">FAVAR</span></code>.</p></li>
@@ -1971,9 +1972,9 @@ including <code class="docutils literal notranslate"><span class="pre">FactorAug
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2132,7 +2133,7 @@ including <code class="docutils literal notranslate"><span class="pre">FactorAug
           registered trademark of the Federal Reserve Bank of St. Louis.
         </p>
         <p class="cv-footer__build">
-          cultivars 1.0.0a11 &middot; updated 2026-12-09 &middot; built with
+          cultivars 1.0.0a11 &middot; updated 2026-12-30 &middot; built with
           <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0
           and the
           <a href="https://pydata-sphinx-theme.readthedocs.io/"
